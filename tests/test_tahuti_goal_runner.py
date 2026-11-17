@@ -364,7 +364,7 @@ def _approval_goal(tmp_path, monkeypatch, transcript, outcome, calls):
 
     def fake_model(text, goal_id=None, effort=None):
         calls.append(text)
-        return "done it", "fake-model", "1s"
+        return "done it", "fake-model", "1s", None, "model"
 
     monkeypatch.setattr(runner, "_call_model", fake_model)
     monkeypatch.setattr(runner, "_present_approval", lambda *a, **k: outcome)
@@ -427,7 +427,7 @@ def test_present_approval_maps_avatar_verdicts(tmp_path, monkeypatch):
     stub = tmp_path / "presenter.py"
     for spoken, expected in (
         ("once", "once"),
-        ("always", "session"),
+        ("always", "always"),
         ("session", "session"),
         ("deny", "deny"),
         ("garbage", "deny"),
@@ -452,7 +452,7 @@ def test_present_approval_headless_has_no_card(monkeypatch):
 def test_approval_box_always_saves_a_grant(tmp_path, monkeypatch):
     calls = []
     goal_path = _approval_goal(
-        tmp_path, monkeypatch, "run the backup please", "session", calls
+        tmp_path, monkeypatch, "run the backup please", "always", calls
     )
     runner._process_goal(goal_path)
     assert calls == ["run the backup please"]
@@ -744,7 +744,8 @@ def test_open_url_bridge_down_fails_without_a_bare_tab(monkeypatch):
     assert "MCP tab" in result["error"]
 
 
-def test_open_url_session_approval_saves_grant(monkeypatch):
+def test_open_url_session_approval_does_not_save_grant(monkeypatch):
+    """Session approval is in-memory only and must not persist to grants.json."""
     import mcp_tabs
 
     saved = []
@@ -754,7 +755,7 @@ def test_open_url_session_approval_saves_grant(monkeypatch):
     monkeypatch.setattr(mcp_tabs, "open_tab", lambda u: {"ok": True})
     result = runner._open_url_tool("g1", "example.com")
     assert result["ok"] is True
-    assert saved == ["tahuti:open_url:background"]
+    assert saved == []
 
 
 def test_open_url_denied_by_operator(monkeypatch):

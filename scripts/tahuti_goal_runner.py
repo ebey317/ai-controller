@@ -1503,15 +1503,16 @@ def _write_file_tool(goal_id: str, path: str, content: str, reason: str = "") ->
         result_path = approval_path.with_name(
             approval_path.name.replace(".pending.json", ".resolved.json")
         )
+        scoped_key = _resource_pattern_key("tahuti:write_file:background", f"Write {resolved}")
         outcome = _present_approval(
-            "tahuti:write_file:background",
+            scoped_key,
             f"Write {resolved}",
             goal_id=goal_id,
             why=reason or "file write requested",
         )
-        if outcome in ("once", "session"):
-            if outcome == "session":
-                _save_grant("tahuti:write_file:background")
+        if outcome in ("once", "session", "always"):
+            if outcome == "always":
+                _save_grant(scoped_key)
             resolved.parent.mkdir(parents=True, exist_ok=True)
             wtmp = resolved.with_name(resolved.name + ".tmp")
             wtmp.write_text(content, encoding="utf-8")
@@ -3063,16 +3064,83 @@ def _verb_for_approval(transcript: str) -> str:
     return "action"
 
 
+def _resource_pattern_key(pattern_key: str, description: str) -> str:
+    """Return a resource-scoped pattern key for actions that target a specific
+    URL, app, or file. Broad category keys like ``tahuti:open_url:background``
+    are expanded to include the target resource, so a saved grant only covers
+    that exact resource and never implicitly covers every URL or app.
+
+    Slash commands already carry the command name in the key
+    (``tahuti:slash:git``) and are left as-is. write_file keys gain the
+    resolved path. Unknown keys pass through unchanged.
+    """
+    description = (description or "").strip()
+    lowered = description.lower()
+    if pattern_key == "tahuti:open_url:background":
+        # Explicit URL in the card/description wins first.
+        m = re.search(r"https?://([^/\s]+)", description)
+        if m:
+            host = m.group(1).lower().split("@")[-1]
+            if host.startswith("www."):
+                host = host[4:]
+            return f"{pattern_key}:{host}"
+        # Otherwise look for a bare domain or known site name in the text.
+        for token in re.findall(r"[a-z0-9-]+(?:\.[a-z0-9-]+)*\.[a-z]{2,}", lowered):
+            return f"{pattern_key}:{token}"
+        for word, url in _DIRECT_SITES.items():
+            if word in lowered:
+                host = re.sub(r"^https?://", "", url).split("/")[0]
+                return f"{pattern_key}:{host}"
+    if pattern_key == "tahuti:open_app:background":
+        # Description is usually "Open <app>" from _open_app_tool, or the
+        # user's transcript for model-requested approvals.
+        for name in sorted(
+            list(APP_COMMANDS.keys()) + list(APP_ALIASES.keys()) + list(_pin_commands().keys()),
+            key=len,
+            reverse=True,
+        ):
+            if re.search(rf"\b{re.escape(name)}\b", lowered):
+                return f"{pattern_key}:{name}"
+        m = re.search(r"\bopen\s+([a-z0-9_-]+)", lowered)
+        if m:
+            return f"{pattern_key}:{m.group(1)}"
+    if pattern_key == "tahuti:write_file:background":
+        # Description is "Write <path>" from _write_file_tool.
+        m = re.search(r"Write (.+)$", description)
+        if m:
+            path = Path(os.path.expanduser(m.group(1).strip())).resolve()
+            return f"{pattern_key}:{path}"
+        # Transcript-style "write <path>".
+        m = re.search(r"\bwrite\s+(?:to\s+)?([^\s].*?)(?:\s+(?:with|containing)\s+|$)", lowered)
+        if m:
+            path = Path(os.path.expanduser(m.group(1).strip())).resolve()
+            return f"{pattern_key}:{path}"
+    return pattern_key
+
+
+def _is_broad_pattern_key(pattern_key: str) -> bool:
+    """True for category-only keys that do not name a specific resource."""
+    return pattern_key in {
+        "tahuti:open_url:background",
+        "tahuti:open_app:background",
+        "tahuti:write_file:background",
+    }
+
+
 def _load_grants() -> dict:
     """Shared grants file (box writes, runner reads): {"patterns": {key: "always"}}.
 
     Master AI gate semantics: an "always" grant covers background headless runs.
+    Broad category grants are ignored because they would approve every URL/app/file.
     Missing/corrupt file = no grants (fail closed). Reloaded every goal.
     """
     try:
         data = json.loads(GRANTS_FILE.read_text(encoding="utf-8"))
         patterns = data.get("patterns", {})
-        return patterns if isinstance(patterns, dict) else {}
+        if not isinstance(patterns, dict):
+            return {}
+        # Drop broad category grants; they are unsafe.
+        return {k: v for k, v in patterns.items() if not _is_broad_pattern_key(k)}
     except Exception:
         return {}
 
@@ -3169,8 +3237,8 @@ def _next_line(lines: "queue.Queue[Optional[str]]", timeout: float) -> Optional[
 def _run_presenter(pattern_key: str, description: str, extra: dict) -> Optional[str]:
     """One presentation attempt through THIS product's one box.
 
-    Returns "once" | "session" | "deny", or None when no card could be
-    shown. The presenter (scripts/tahuti_approval_presenter.py) prints
+    Returns "once" | "session" | "always" | "deny", or None when no card
+    could be shown. The presenter (scripts/tahuti_approval_presenter.py) prints
     READY only once Tahuti's box is really about to appear; everything
     before that — no display, no GTK, box disabled in settings, box
     uncreatable — comes back UNAVAILABLE and this fails fast. A
@@ -3224,7 +3292,7 @@ def _run_presenter(pattern_key: str, description: str, extra: dict) -> Optional[
         return {
             "once": "once",
             "session": "session",
-            "always": "session",
+            "always": "always",
             "deny": "deny",
         }.get(verdict.strip().lower(), "deny")
     finally:
@@ -3245,9 +3313,10 @@ def _present_approval(
     The card lives in the avatar's own box, presented by this repo's
     tahuti_approval_presenter.py — never in a window owned by this
     daemon, and never in another product's overlay (the master-ai-cli
-    ninja subprocess this replaced timed out at 150s a call). Verdict:
-    "once" | "session" | "deny" ("always" maps to "session": the
-    runner's grants file is the persistent form of that grant).
+    ninja subprocess this replaced timed out at 150s a call).    Verdict:
+    "once" | "session" | "always" | "deny" — printed only after READY.
+    The box itself resolves an unanswered card to "deny" at its timeout, so
+    a verdict always means the card really was on screen.
 
     Results are cached per goal (see _ESCALATION_STATE): a goal never
     presents the same pattern twice, and once the presenter proves
@@ -3287,20 +3356,27 @@ def _kill_avatar_pulse(pidfile: str = "/tmp/tahuti-pulse.pid") -> bool:
 def _gate_desktop_action(
     goal_id: str, pattern_key: str, description: str, not_done: str
 ) -> Optional[dict]:
-    """Shared approval gate for desktop-affecting tools (open_url/open_app).
+    """Shared approval gate for desktop-affecting tools (open_url/open_app/slash).
 
-    Returns None when the action may proceed (approved once, approved
-    for the session, or covered by a saved grant), else the tool result
-    to hand back to the model: the action did NOT happen, and the result
-    says honestly why. Mirrors write_file's grant semantics exactly.
+    Returns None when the action may proceed (approved once, approved for
+    the session, or covered by a saved grant), else the tool result to hand
+    back to the model: the action did NOT happen, and the result says
+    honestly why. Mirrors write_file's grant semantics exactly.
+
+    Session approvals are in-memory only and never persist to grants.json.
+    Only an explicit "always" verdict writes a resource-specific grant.
     """
-    if _is_granted(pattern_key):
+    scoped_key = _resource_pattern_key(pattern_key, description)
+    if _is_granted(scoped_key):
         return None
-    outcome = _present_approval(pattern_key, description, goal_id=goal_id)
+    outcome = _present_approval(scoped_key, description, goal_id=goal_id)
     if outcome == "once":
         return None
     if outcome == "session":
-        _save_grant(pattern_key)
+        # In-memory/session only; do not write to grants.json.
+        return None
+    if outcome == "always":
+        _save_grant(scoped_key)
         return None
     if outcome == "deny":
         return {
@@ -3316,7 +3392,14 @@ def _gate_desktop_action(
 
 
 def _save_grant(pattern_key: str) -> None:
-    """Record an 'always' grant for pattern_key (the box's session verdict)."""
+    """Record an 'always' grant for a resource-specific pattern_key.
+
+    Broad category keys are refused; a saved grant must name the exact URL,
+    app, or file it covers.
+    """
+    if _is_broad_pattern_key(pattern_key):
+        logger.warning("refusing to save broad grant for %s", pattern_key)
+        return
     try:
         GRANTS_FILE.parent.mkdir(parents=True, exist_ok=True)
         data: dict = {}
@@ -3335,6 +3418,46 @@ def _save_grant(pattern_key: str) -> None:
         os.replace(tmp, GRANTS_FILE)
     except Exception as exc:
         logger.warning("grant save failed: %s", exc)
+
+
+def _is_described_action(transcript: str) -> bool:
+    """True when the user is *reporting* an action rather than requesting it.
+
+    Examples that must NOT be executed: "it keeps opening YouTube", "it opened
+    Facebook again", "the app keeps popping up", "every time I click it goes
+    to Google". These are observations/complaints, not commands.
+    """
+    text = (transcript or "").strip().lower()
+    if not text:
+        return False
+    # Third-person/descriptive subject + an action verb.
+    descriptive = re.search(
+        r"\b(it|this|that|the app|the phone|the system|thing|something)\s+"
+        r"(keeps?\s+)?(opening|opens?|launched?|launches|starts?|started|"
+        r"going|went|takes?|took|brings?|brought|pops?|showed?|shows?|"
+        r"sends?|sent|redirects?|redirected)\b",
+        text,
+    )
+    if descriptive:
+        return True
+    # Quoted/quoted-style report: "YouTube keeps opening", "Facebook opened".
+    if re.search(
+        r"\b(youtube|facebook|google|instagram|tiktok|twitter|x\.com|"
+        r"netflix|spotify|chrome|edge|safari)\s+(keeps?\s+)?(opening|opens?|"
+        r"pops?\s+up|showed?|shows?|starts?|started)\b",
+        text,
+    ):
+        return True
+    # User describing their own accidental action with regret/complaint.
+    if re.search(
+        r"\b(i\s+(didn't|did not|don't|do not)\s+(mean|want|intend)\s+to\s+"
+        r"(open|launch|start|go|visit))\b|"
+        r"\b(accidentally|by mistake|without asking)\s+(opened|launched|"
+        r"started|went|visited|it\s+opened)\b",
+        text,
+    ):
+        return True
+    return False
 
 
 def _needs_approval(transcript: str) -> bool:
@@ -3806,6 +3929,27 @@ def _process_goal(path: Path) -> None:
     logger.info("Processing goal %s: %r", goal_id, transcript[:120])
     _write_caption(transcript, "working")
 
+    # Quoted-speech / descriptive-action safety: describing an action is NOT a
+    # command. "It keeps opening YouTube" is a bug report, not a request to open
+    # YouTube. Respond with a clarification instead of routing to any tool.
+    if _is_described_action(transcript):
+        _routed()
+        response = (
+            "It sounds like you're describing something that happened, not asking "
+            "me to do it. Say 'open it anyway' or 'go ahead' if you want me to take "
+            "the action, or tell me what you'd like me to change."
+        )
+        _speak(response)
+        _archive(
+            claim_path,
+            goal_id,
+            "done",
+            response=response,
+            model="quoted-speech-guard",
+            stages=stages,
+        )
+        return
+
     # Deterministic intents bypass the model entirely: zero tokens, instant.
     if goal.get("type") == "show":
         _routed()
@@ -3942,17 +4086,22 @@ def _process_goal(path: Path) -> None:
     if approval:
         _routed()  # the approval lane IS the chosen route if it holds
         pattern = f"tahuti:{_verb_for_approval(transcript)}:background"
-        if _is_granted(pattern):
-            logger.info("grant covers %s — proceeding without the box", pattern)
+        scoped_pattern = _resource_pattern_key(pattern, transcript)
+        if _is_granted(scoped_pattern):
+            logger.info("grant covers %s — proceeding without the box", scoped_pattern)
             approval = False
         else:
             _write_approval_request(goal_id, goal)
-            outcome = _present_approval(pattern, transcript, goal_id=goal_id)
+            outcome = _present_approval(scoped_pattern, transcript, goal_id=goal_id)
             if outcome in ("once", "session"):
-                if outcome == "session":
-                    _save_grant(pattern)
                 logger.info(
-                    "approval box granted %s (%s) — proceeding", pattern, outcome
+                    "approval box granted %s (%s) — proceeding", scoped_pattern, outcome
+                )
+                approval = False
+            elif outcome == "always":
+                _save_grant(scoped_pattern)
+                logger.info(
+                    "approval box granted %s (always) — proceeding", scoped_pattern
                 )
                 approval = False
             elif outcome == "deny":
