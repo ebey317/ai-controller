@@ -2,6 +2,15 @@
 
 This document explains how to ship AI Controller to buyers and keep them updated.
 
+## v1.0.1 — Tahuti consumer-safety (2026-11-17)
+
+- Scoped approval grants: an "always" approval now covers only the specific URL, app, or file it was given for, not every action of that type.
+- Session approvals stay in-memory only and never persist to `grants.json`.
+- Quoted-speech / descriptive-action guard: saying "it keeps opening YouTube" is treated as a report, not a command to open YouTube.
+- Approval presenter preserves distinct `once` / `session` / `always` / `deny` verdicts.
+- Expanded consumer-approval security tests (5 cases, all passing).
+- First-use guidance verified: install.sh offers avatar/voice setup wizard; `slash help` opens a 22-page voice command guide.
+
 ## The model
 
 - **Private dev repo**: `ebey317/ai-controller` (this repo) — where you develop.
