@@ -1962,6 +1962,10 @@ def _run_evdev_listener():
     import select as _select
     import struct as _struct
 
+    # Without this the Ctrl state below stays local to this thread and L+R
+    # (Ctrl+F13) is taken as plain dictation.
+    global _ctrl_held
+
     f13 = _make_fake_key()
     backoff = 1.0
     while True:

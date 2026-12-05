@@ -618,6 +618,9 @@ def _sensei_process_exists(session: Optional[str] = None) -> bool:
     ).stdout.split()
     for p in pids:
         m = re.search(r"^TMUX=([^,]*),(\d+),", _proc_environ(int(p)), re.M)
+        # Tahuti's own agent is a master_ai.py too, but not the operator's.
+        if "MASTER_AI_AGENT_DIR=" in _proc_environ(int(p)):
+            continue
         if m and m.group(2) == server:
             return True
     return False

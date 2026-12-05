@@ -678,6 +678,11 @@ class SlideKeyboard(Gtk.Window):
         )
         self._apply_input_passthrough(True)
 
+        # The screen can change size after we start (a TV settling its mode at
+        # boot, a resolution change), which left the keyboard parked off-screen.
+        screen.connect("size-changed", self._remeasure_screen)
+        screen.connect("monitors-changed", self._remeasure_screen)
+
         # Poll typing state from ptt_pynput.py so the keyboard can transform
         # into a typing indicator while Unicode modes emit.
         self._typing_poll_id = GLib.timeout_add(100, self._check_typing_state)
@@ -1209,12 +1214,32 @@ class SlideKeyboard(Gtk.Window):
             daemon=True,
         ).start()
 
+    def _remeasure_screen(self, screen=None):
+        """Recenter if the screen size differs from what we last measured.
+        An unchanged size keeps wherever the user dragged the keyboard."""
+        screen = screen or self.get_screen()
+        size = (screen.get_width(), screen.get_height())
+        if size == (self.sw, self.sh):
+            return
+        self.sw, self.sh = size
+        self.center_x = (self.sw - self.WIDTH) // 2
+        self.center_y = (self.sh - self.HEIGHT) // 2
+        self.hidden_y = self.center_y + self.POP_OFFSET
+        # Typing mode returns to this anchor afterwards; the old one is stale.
+        self._anchor_x, self._anchor_y = self.center_x, self.center_y
+        if self._anim_id:
+            GLib.source_remove(self._anim_id)
+            self._anim_id = None
+        self.move(self.center_x, self.center_y if self.visible_state else self.hidden_y)
+        self.set_opacity(1.0 if self.visible_state else 0.0)
+
     def toggle(self):
         GLib.idle_add(self._toggle_main_thread)
 
     def _toggle_main_thread(self):
         opening = not self.visible_state
         if opening:
+            self._remeasure_screen()  # in case a change signal was missed
             # Snapshot whatever's focused right now -- this is where every
             # keystroke should land for as long as the keyboard stays open,
             # since the keyboard itself never takes focus (set_accept_focus).

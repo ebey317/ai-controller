@@ -45,6 +45,7 @@ if SCRIPT_DIR not in sys.path:
     sys.path.insert(0, SCRIPT_DIR)
 
 import ai_controller_paths
+import tahuti_agent_pane  # noqa: E402  (his own headless Master AI)
 import sensei_model  # noqa: E402  (answer with the model selected in Sensei)
 import sensei_slash  # noqa: E402  (live Sensei TUI driver: slash commands)
 import tahuti_operator  # noqa: E402  (what Tahuti already knows: city, folders)
@@ -2119,6 +2120,67 @@ def _write_to_agent_thread(name: str, args: dict, result: dict) -> bool:
         return False
 
 
+# "pain" is how speech-to-text usually hears "pane".
+_SHOW_PANE_RE = re.compile(
+    r"^\W*(?:(?:hey|ok|okay)\W+)?(?:tahuti\W+)?(?:(?:can|could) (?:you|i)\W+)?"
+    r"(?:please\W+)?(?:show(?: me)?|let me see|see|open|pull up|bring up)\W+"
+    r"(?:your|tahuti(?:'?s)?|his)\W+(?:pane|pain|thread|terminal)(?:\W+please)?\W*$",
+    re.IGNORECASE,
+)
+
+
+def _show_pane() -> str:
+    """Open a terminal on Tahuti's own agent, or else on its window in Sensei's
+    tmux session with the recent conversation printed into it. Returns what to say."""
+    if tahuti_agent_pane.enabled():
+        try:
+            tahuti_agent_pane.ensure()
+        except Exception as exc:
+            logger.warning("could not start the pane agent: %s", exc)
+            return "I couldn't start my agent."
+        return _open_terminal(
+            f"tmux attach -t ={tahuti_agent_pane.SESSION}",
+            f"My pane is the {tahuti_agent_pane.SESSION} tmux session.",
+        )
+    session = _agent_session_name()
+    if not _tmux_session_exists(session):
+        return "My pane lives inside Sensei, and Sensei isn't running."
+    turns = _read_history_file()
+    lines = [
+        f"{'You' if m.get('role') == 'user' else 'Tahuti'}: {m.get('content', '')}"
+        for m in turns
+    ]
+    recap = "\n\n".join(lines) or "Nothing said yet."
+    if not _write_to_agent_thread("conversation", {}, {"ok": True, "output": recap}):
+        return "I couldn't write to my pane."
+    # A grouped session, so choosing my window doesn't move anyone else's view.
+    view = f"tahuti-view-{int(time.time())}"
+    attach = (
+        f"tmux new-session -t {shlex.quote(session)} -s {view} "
+        f"\\; set-option destroy-unattached on "
+        f"\\; select-window -t {_AGENT_THREAD_WINDOW}"
+    )
+    return _open_terminal(
+        attach, f"My pane is the {_AGENT_THREAD_WINDOW} window in the {session} session."
+    )
+
+
+def _open_terminal(command: str, headless_answer: str) -> str:
+    if not os.environ.get("DISPLAY"):
+        return headless_answer
+    try:
+        subprocess.Popen(
+            ["gnome-terminal", "--title=Tahuti's pane", "--", "bash", "-c", command],
+            stdout=subprocess.DEVNULL,
+            stderr=subprocess.DEVNULL,
+            start_new_session=True,
+        )
+    except Exception as exc:
+        logger.warning("could not open pane: %s", exc)
+        return "I couldn't open a terminal for my pane."
+    return "Here's my pane."
+
+
 def _write_answer_to_thread(transcript: str, route: str, text: str) -> None:
     """Land the model's FINAL synthesized answer in the thread, not just
     each tool's raw result. Without this, a task that reads a file and
@@ -2456,29 +2518,60 @@ def _execute_file_tool(goal_id: str, call: dict, allowed_names: set) -> dict:
             _pop_text_terminal(name, _format_tool_result_for_thread(name, args, result))
     except Exception as exc:
         logger.warning("agent-thread dispatch failed: %s", exc)
+    if name in _PRIVATE_TOOLS and result.get("ok"):
+        global _turn_private
+        _turn_private = True
     return result
 
 
-def _load_conversation_history() -> list[dict]:
+# Set while a turn is being answered if private content went into it: a private
+# tool succeeded, or the model was shown earlier private turns.
+_turn_private = False
+
+
+def _read_history_file() -> list[dict]:
     try:
         data = json.loads(CONVERSATION_HISTORY_FILE.read_text(encoding="utf-8"))
         if isinstance(data, list):
-            return data
+            return [m for m in data if isinstance(m, dict)]
     except Exception:
         pass
     return []
 
 
-def _save_conversation_turn(user_text: str, assistant_text: str) -> None:
+def _as_messages(entries: list[dict]) -> list[dict]:
+    return [{"role": m.get("role"), "content": m.get("content")} for m in entries]
+
+
+def _load_conversation_history() -> list[dict]:
+    """Every earlier turn, for a model allowed to see private content."""
+    global _turn_private
+    entries = _read_history_file()
+    if any(m.get("private") is not False for m in entries):
+        _turn_private = True
+    return _as_messages(entries)
+
+
+def _shareable_history() -> list[dict]:
+    """Only turns explicitly saved as holding nothing private; unmarked (older)
+    turns stay on this computer."""
+    return _as_messages([m for m in _read_history_file() if m.get("private") is False])
+
+
+def _save_conversation_turn(
+    user_text: str, assistant_text: str, private: bool = False
+) -> None:
     """Append this exchange and trim to the last CONVERSATION_HISTORY_MAX_TURNS
     turns. Best-effort -- memory is a convenience, never a reason to fail a
     goal that already has its real answer."""
     if not user_text or not assistant_text:
         return
     try:
-        history = _load_conversation_history()
-        history.append({"role": "user", "content": user_text})
-        history.append({"role": "assistant", "content": assistant_text})
+        history = _read_history_file()
+        history.append({"role": "user", "content": user_text, "private": private})
+        history.append(
+            {"role": "assistant", "content": assistant_text, "private": private}
+        )
         history = history[-(CONVERSATION_HISTORY_MAX_TURNS * 2) :]
         CONVERSATION_HISTORY_FILE.parent.mkdir(parents=True, exist_ok=True)
         tmp = CONVERSATION_HISTORY_FILE.with_suffix(".tmp")
@@ -2567,13 +2660,11 @@ def _call_pinned_model(
 
     try:
         # Round-3 review #5: conversation history may carry private content
-        # PULLED by earlier turns (files, mail) that a trusted LOCAL model ran
-        # for the operator. Replaying it to an untrusted pinned provider would
-        # leak it without that provider ever running a private tool — so an
-        # untrusted pin gets NO prior history at all. The operator's own
-        # transcript this turn is freely given and stays.
+        # PULLED by earlier turns (files, mail). An untrusted pinned provider
+        # only gets the turns saved as holding nothing private, so it can still
+        # follow the conversation without ever being replayed that content.
         trusted = pin[0].lower() in _trusted_providers()
-        history = _load_conversation_history() if trusted else []
+        history = _load_conversation_history() if trusted else _shareable_history()
         text = sensei_model.run(
             pin, system, history, transcript, tools, execute=_execute
         )
@@ -2588,12 +2679,41 @@ def _call_pinned_model(
     return text, label, f"{elapsed_s:.1f}s", elapsed_s, "sensei-pinned"
 
 
+def _call_pane_agent(transcript: str, t0: float) -> tuple[str, str, str, float, str]:
+    """Tahuti's own headless Master AI answers, and remembers, in its pane."""
+    global _turn_private
+    try:
+        text = tahuti_agent_pane.ask(transcript)
+        if text is None:
+            text = (
+                "I'm still on that. I may be waiting for your okay. "
+                "Say show me your pane."
+            )
+    except tahuti_agent_pane.Busy:
+        text = (
+            "I'm still on your last request, so I didn't take that one. "
+            "Say show me your pane."
+        )
+    # It can read files and mail on its own, so its answers never go to the
+    # direct path's outside models.
+    _turn_private = True
+    elapsed_s = time.time() - t0
+    return text, "master-ai-pane", f"{elapsed_s:.1f}s", elapsed_s, "pane-agent"
+
+
 def _call_model(
     transcript: str, goal_id: str = "", effort: str = ""
 ) -> tuple[str, str, str, float, str]:
     """The model selected in Sensei answers; if Sensei is on AUTO (no pin) or the
     pinned provider can't answer, fall back to Muse and SAY so."""
+    global _turn_private
+    _turn_private = False
     t0 = time.time()
+    if tahuti_agent_pane.enabled():
+        try:
+            return _call_pane_agent(transcript, t0)
+        except tahuti_agent_pane.NotDelivered as exc:
+            logger.warning("pane agent unavailable (%s); answering directly", exc)
     pin = sensei_model.active_pin()
     note = ""
     # A Meta/Muse pin IS Tahuti's native model — use its full path (web search etc.).
@@ -3950,6 +4070,22 @@ def _process_goal(path: Path) -> None:
         )
         return
 
+    # "Show me your pane": deterministic, no model, nothing leaves this computer.
+    if _SHOW_PANE_RE.match(transcript):
+        _routed()
+        response = _show_pane()
+        _speak(response)
+        _write_caption(response, "done")
+        _archive(
+            claim_path,
+            goal_id,
+            "done",
+            response=response,
+            model="deterministic-pane",
+            stages=stages,
+        )
+        return
+
     # Deterministic intents bypass the model entirely: zero tokens, instant.
     if goal.get("type") == "show":
         _routed()
@@ -3981,6 +4117,7 @@ def _process_goal(path: Path) -> None:
         _routed()
         response = _process_time()
         worker = "tahuti-runner-v1 (time)"
+        _save_conversation_turn(transcript, response)
         _speak(response)
         _notify("Goal done", response, urgency="normal", sound=True)
         _archive(
@@ -4002,6 +4139,7 @@ def _process_goal(path: Path) -> None:
             tahuti_operator.weather_line()
             or f"I couldn't reach the weather service for {tahuti_operator.city()} just now."
         )
+        _save_conversation_turn(transcript, response)
         _speak(response)
         _notify("Goal done", response, urgency="normal", sound=True)
         _archive(
@@ -4120,7 +4258,7 @@ def _process_goal(path: Path) -> None:
                 transcript, goal_id=goal_id, effort=_effort_for_goal(goal, transcript)
             )
             worker = f"tahuti-runner-v1 ({elapsed} {route})"
-            _save_conversation_turn(transcript, response)
+            _save_conversation_turn(transcript, response, private=_turn_private)
         except Exception as exc:
             logger.exception("Model call failed for goal %s", goal_id)
             response = f"I ran into a problem: {exc}"
