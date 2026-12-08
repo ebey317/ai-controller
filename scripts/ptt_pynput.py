@@ -37,10 +37,27 @@ HEADLESS = os.environ.get("AI_CONTROLLER_HEADLESS", "").strip().lower() in (
     "on",
 )
 
+
+def _import_keyboard(attempts: int = 60, delay: float = 1.0):
+    """pynput's keyboard module. Right after boot the X display often refuses
+    connections for a few seconds, so keep trying before giving up."""
+    for attempt in range(attempts):
+        try:
+            from pynput import keyboard as module
+
+            return module
+        except Exception:
+            if attempt == attempts - 1:
+                raise
+            for name in [m for m in sys.modules if m.split(".")[0] == "pynput"]:
+                del sys.modules[name]
+            time.sleep(delay)
+
+
 try:
     if HEADLESS:
         raise ImportError("headless: pynput X11 listener disabled")
-    from pynput import keyboard
+    keyboard = _import_keyboard()
 except Exception:
     # Minimal stub so the evdev path (which synthesizes its own F13 key
     # object via _make_fake_key) keeps working without the X11 client
@@ -2127,8 +2144,8 @@ _evdev_thread.start()
 # Headless: no X server to grab from and no pynput listener to run — the evdev
 # thread above is the whole trigger path. Park the main thread so the daemon
 # threads stay alive.
-if HEADLESS:
-    log.info("skipping X11 F13 grab + pynput listener (headless: evdev only)")
+if HEADLESS or not hasattr(keyboard, "Listener"):
+    log.info("skipping X11 F13 grab + pynput listener (no X listener: evdev only)")
     try:
         _thr.Event().wait()
     except KeyboardInterrupt:
