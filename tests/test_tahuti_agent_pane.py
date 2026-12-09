@@ -49,15 +49,44 @@ def test_delivered_but_unfinished_returns_none(agent):
     assert pane.ask("long job", timeout=1) is None
 
 
-def test_unavailable_agent_falls_back_to_direct_answer(monkeypatch):
+def test_a_pane_that_will_not_answer_is_restarted_once_then_reported(monkeypatch):
+    calls = {"ask": 0, "restart": 0}
+
     def down(_text):
+        calls["ask"] += 1
         raise pane.NotDelivered("down")
 
-    monkeypatch.setenv("TAHUTI_PANE_AGENT", "1")
+    monkeypatch.delenv("TAHUTI_PANE_AGENT", raising=False)  # on by default
     monkeypatch.setattr(pane, "ask", down)
-    monkeypatch.setattr(runner.sensei_model, "active_pin", lambda: None)
+    monkeypatch.setattr(pane, "restart", lambda: calls.__setitem__("restart", calls["restart"] + 1))
     monkeypatch.setattr(runner, "_call_model_muse", lambda *a: ("direct", "m", "", 0, "r"))
-    assert runner._call_model("hello")[0] == "direct"
+    monkeypatch.setattr(runner.sensei_model, "active_pin", lambda: ("opencode-go", "x"))
+    text, _model, _t, _s, route = runner._call_model("hello")
+    assert route == "pane-unavailable" and "pane" in text.lower()  # not "direct"
+    assert calls == {"ask": 2, "restart": 1}
+    assert runner._turn_private is True
+
+
+def test_a_restarted_pane_gets_the_message(monkeypatch):
+    answers = iter([pane.NotDelivered("down"), "back again"])
+
+    def ask(_text):
+        got = next(answers)
+        if isinstance(got, Exception):
+            raise got
+        return got
+
+    monkeypatch.delenv("TAHUTI_PANE_AGENT", raising=False)
+    monkeypatch.setattr(pane, "ask", ask)
+    monkeypatch.setattr(pane, "restart", lambda: None)
+    assert runner._call_model("hello")[0] == "back again"
+
+
+def test_the_pane_is_on_unless_switched_off(monkeypatch):
+    monkeypatch.delenv("TAHUTI_PANE_AGENT", raising=False)
+    assert pane.enabled() is True
+    monkeypatch.setenv("TAHUTI_PANE_AGENT", "0")
+    assert pane.enabled() is False
 
 
 def test_enabled_agent_answers_and_turn_stays_private(monkeypatch):

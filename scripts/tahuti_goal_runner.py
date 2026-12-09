@@ -2710,10 +2710,28 @@ def _call_model(
     _turn_private = False
     t0 = time.time()
     if tahuti_agent_pane.enabled():
+        # The pane answers everything. If it will not take a message, bring it
+        # back once; if it still will not, say so. Never answer around it: his
+        # memory, his approvals and his private turns all live in that pane.
         try:
             return _call_pane_agent(transcript, t0)
         except tahuti_agent_pane.NotDelivered as exc:
-            logger.warning("pane agent unavailable (%s); answering directly", exc)
+            logger.warning("pane agent unavailable (%s); restarting it", exc)
+        try:
+            tahuti_agent_pane.restart()
+            return _call_pane_agent(transcript, t0)
+        except Exception as exc:
+            logger.warning("pane agent did not come back (%s)", exc)
+        _turn_private = True
+        elapsed_s = time.time() - t0
+        return (
+            "My pane isn't answering and I couldn't bring it back. "
+            "I won't answer without it. Say show me your pane.",
+            "master-ai-pane",
+            f"{elapsed_s:.1f}s",
+            elapsed_s,
+            "pane-unavailable",
+        )
     pin = sensei_model.active_pin()
     note = ""
     # A Meta/Muse pin IS Tahuti's native model — use its full path (web search etc.).

@@ -33,7 +33,15 @@ class Busy(Exception):
 
 
 def enabled() -> bool:
-    return os.environ.get("TAHUTI_PANE_AGENT") == "1"
+    """Every goal goes to his own pane. Only an explicit TAHUTI_PANE_AGENT=0
+    turns that off."""
+    return os.environ.get("TAHUTI_PANE_AGENT", "1") != "0"
+
+
+def restart() -> None:
+    """Take the pane down and bring it back up, for a pane that will not answer."""
+    _tmux("kill-session", "-t", f"={SESSION}")
+    ensure()
 
 
 def _tmux(*args: str) -> subprocess.CompletedProcess:
