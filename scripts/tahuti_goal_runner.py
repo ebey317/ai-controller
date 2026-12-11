@@ -2526,6 +2526,7 @@ def _execute_file_tool(goal_id: str, call: dict, allowed_names: set) -> dict:
 # Set while a turn is being answered if private content went into it: a private
 # tool succeeded, or the model was shown earlier private turns.
 _turn_private = threading.local()
+_history_lock = threading.Lock()
 
 
 def _read_history_file() -> list[dict]:
@@ -2564,19 +2565,23 @@ def _save_conversation_turn(
     goal that already has its real answer."""
     if not user_text or not assistant_text:
         return
-    try:
-        history = _read_history_file()
-        history.append({"role": "user", "content": user_text, "private": private})
-        history.append(
-            {"role": "assistant", "content": assistant_text, "private": private}
-        )
-        history = history[-(CONVERSATION_HISTORY_MAX_TURNS * 2) :]
-        CONVERSATION_HISTORY_FILE.parent.mkdir(parents=True, exist_ok=True)
-        tmp = CONVERSATION_HISTORY_FILE.with_suffix(".tmp")
-        tmp.write_text(json.dumps(history, ensure_ascii=False), encoding="utf-8")
-        os.replace(tmp, CONVERSATION_HISTORY_FILE)
-    except Exception as exc:
-        logger.warning("conversation history save failed: %s", exc)
+    with _history_lock:
+        try:
+            history = _read_history_file()
+            history.append({"role": "user", "content": user_text, "private": private})
+            history.append(
+                {"role": "assistant", "content": assistant_text, "private": private}
+            )
+            history = history[-(CONVERSATION_HISTORY_MAX_TURNS * 2) :]
+            CONVERSATION_HISTORY_FILE.parent.mkdir(parents=True, exist_ok=True)
+            tmp = CONVERSATION_HISTORY_FILE.with_name(
+                f"{CONVERSATION_HISTORY_FILE.name}.{os.getpid()}."
+                f"{threading.get_ident()}.tmp"
+            )
+            tmp.write_text(json.dumps(history, ensure_ascii=False), encoding="utf-8")
+            os.replace(tmp, CONVERSATION_HISTORY_FILE)
+        except Exception as exc:
+            logger.warning("conversation history save failed: %s", exc)
 
 
 # Tools that only look. If the pinned model dies after running one of THESE, starting

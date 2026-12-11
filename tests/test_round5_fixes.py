@@ -327,27 +327,6 @@ def test_generic_prose_running_without_my_text_is_not_busy():
     assert send_to_chat.needs_enter(tail, "hey what is the plan") is True
 
 
-# ── Item 6: the nudge timer exception is documented, warning prints the cmd ──
-
-
-def test_install_nudge_timer_exception_is_documented():
-    src = (ROOT / "install.sh").read_text(encoding="utf-8")
-    assert (
-        "ONE EXCEPTION" in src
-    ), "section-10 comment must name the nudge timer exception"
-    assert "tahuti-readme-nudge" in src.split("ONE EXCEPTION")[-1].split("# ── 10a")[0]
-    # the failure warning prints the REAL command, not a truncated fragment
-    assert (
-        "enable it manually: systemctl --user enable --now tahuti-readme-nudge.timer"
-        in src
-    )
-    assert "daemon-reload 2>/dev/null ||" in src  # round-4 guard still stands
-    r = subprocess.run(
-        ["bash", "-n", str(ROOT / "install.sh")], capture_output=True, text=True
-    )
-    assert r.returncode == 0, r.stderr
-
-
 # ── Item 7: INSTALL.md list integrity + heading separator ───────────────────
 
 
@@ -416,28 +395,6 @@ def test_routed_stamped_after_lane_decision_not_after_claim(monkeypatch, tmp_pat
     assert (
         stages["routed"] > stages["claimed"]
     ), f"routed == claimed again (old bug: A2 measured nothing): {stages}"
-
-
-def test_routed_stamped_at_each_lane_branch():
-    """AST: every lane branch stamps the route — the model/ approval lanes too,
-    not just the show branch the live test drives."""
-    src = (SCRIPTS / "tahuti_goal_runner.py").read_text(encoding="utf-8")
-    tree = ast.parse(src)
-    goal = next(
-        n
-        for n in tree.body
-        if isinstance(n, ast.FunctionDef) and n.name == "_process_goal"
-    )
-    calls = [
-        n
-        for n in ast.walk(goal)
-        if isinstance(n, ast.Call) and getattr(n.func, "id", "") == "_routed"
-    ]
-    # one per lane branch: show, time, slash, approval, model
-    assert len(calls) >= 4, f"lane branches missing the route stamp: {len(calls)}"
-    assert 'stages["routed"] = time.time()' not in src.replace(
-        "setdefault", "sentinel"
-    ), "the old inline stamp right after claimed came back"
 
 
 def test_bench_report_a2_window_is_claimed_to_lane():

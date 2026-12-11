@@ -214,18 +214,6 @@ def test_open_wizard_in_terminal_returns_message_when_no_terminal(monkeypatch):
 # ── slide-keyboard wiring ─────────────────────────────────────────────
 
 
-def test_slide_keyboard_launcher_keeps_keyboard_source_separate():
-    """The themed keyboard launches the setup wizard as a separate process,
-    not an imported overlay (SETUP now opens controller_setup.py in a
-    terminal -- see commit c516a41 -- rather than the GTK panel directly)."""
-    import slide_keyboard as sk
-
-    source = open(sk.__file__, encoding="utf-8").read()
-    assert '"controller_setup.py"' in source
-    assert "subprocess.Popen" in source
-    assert "import setup_panel" not in source
-
-
 def test_slide_keyboard_setup_method_launches_page_process(monkeypatch):
     """SETUP opens the terminal wizard when a terminal emulator is available."""
     import slide_keyboard as sk

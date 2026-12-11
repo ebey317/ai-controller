@@ -1,6 +1,8 @@
 """Follow-up questions keep context; private turns stay home; the pane opens on request."""
 
+import json
 import sys
+import threading
 from pathlib import Path
 
 import pytest
@@ -74,3 +76,22 @@ def test_pane_requests_match(said):
 )
 def test_other_speech_does_not_open_the_pane(said):
     assert not runner._SHOW_PANE_RE.match(said)
+
+
+def test_concurrent_saves_keep_every_turn(history):
+    n = 5
+    barrier = threading.Barrier(n)
+
+    def save(i):
+        barrier.wait()
+        runner._save_conversation_turn(f"user {i}", f"reply {i}")
+
+    threads = [threading.Thread(target=save, args=(i,)) for i in range(n)]
+    for t in threads:
+        t.start()
+    for t in threads:
+        t.join()
+
+    contents = {m["content"] for m in json.loads(history.read_text())}
+    assert {f"user {i}" for i in range(n)} <= contents
+    assert {f"reply {i}" for i in range(n)} <= contents

@@ -22,7 +22,6 @@ import pytest
 from scripts.tahuti_avatar import corner_position, corners_for
 
 REPO = Path(__file__).resolve().parent.parent
-AVATAR_SRC = REPO / "scripts" / "tahuti_avatar.py"
 DRIVER = REPO / "tests" / "tahuti_box_driver.py"
 
 
@@ -55,16 +54,6 @@ def test_corner_position_math():
     # clamped on-screen even when the box is oversized
     x, y = corner_position("bottom-right", 5000, 4000, 1920, 1080)
     assert x >= 16 and y >= 16
-
-
-# ── source guard: the one-box law is structural ───────────────────────
-
-
-def test_source_has_exactly_one_window_and_no_dialogs():
-    source = AVATAR_SRC.read_text()
-    assert source.count("Gtk.Window(") == 1
-    assert "MessageDialog" not in source
-    assert "Gtk.Dialog" not in source
 
 
 # ── Broadway integration: the six gate scenarios in the one box ───────

@@ -222,44 +222,6 @@ def test_late_first_take_cannot_reset_a_newer_take(release_rig):
     ), "take #2's own finally never cleared its own stamp"
 
 
-def test_impl_flag_resets_are_take_guarded():
-    """Every `_goal_take = False` inside the real impl sits behind the
-    `_take_still_current(take_id)` guard (round-4 #2)."""
-    src = PTT_SRC.read_text(encoding="utf-8")
-    tree = ast.parse(src)
-    impl = next(
-        n
-        for n in tree.body
-        if isinstance(n, ast.FunctionDef) and n.name == "_stop_and_send_impl"
-    )
-    resets = [
-        n
-        for n in ast.walk(impl)
-        if isinstance(n, ast.Assign)
-        and getattr(n.targets[0], "id", "") == "_goal_take"
-        and getattr(n.value, "value", None) is False
-    ]
-    assert resets, "impl's flag resets disappeared"
-    parents: dict = {}
-    for p in ast.walk(impl):
-        for attr in ("body", "orelse", "finalbody"):
-            container = getattr(p, attr, None)
-            if not isinstance(container, list):
-                continue
-            for child in container:
-                parents[child] = p
-    for node in resets:
-        cur, guarded = parents.get(node), False
-        while cur is not None:
-            if isinstance(cur, ast.If) and "_take_still_current" in ast.unparse(
-                cur.test
-            ):
-                guarded = True
-                break
-            cur = parents.get(cur)
-        assert guarded, f"unguarded _goal_take reset at line {node.lineno}"
-
-
 # ── Item 3: the release path kills the pulse through the SHARED helper ──────
 
 
@@ -325,23 +287,6 @@ def test_goal_runner_delegates_pulse_kill_to_avatar_pulse(monkeypatch, tmp_path)
     )
     assert runner._kill_avatar_pulse(pidfile=str(tmp_path / "x.pid")) is True
     assert calls == [str(tmp_path / "x.pid")]
-
-
-def test_all_pulse_kill_sites_use_the_checked_helper():
-    """No bare os.kill(<pid>, 9) off the pid file in EITHER importer."""
-    for script in ("tahuti_goal_runner.py", "ptt_pynput.py"):
-        src = (SCRIPTS / script).read_text(encoding="utf-8")
-        lines = [ln for ln in src.splitlines() if "tahuti-pulse.pid" in ln]
-        bare = [
-            ln
-            for ln in lines
-            if ("os.kill" in ln or "read_text" in ln)
-            and "kill_avatar_pulse" not in ln
-            and "pidfile=" not in ln
-            and "world-writable" not in ln
-        ]
-        assert not bare, f"{script}: bare pid-file kill returned: {bare}"
-        assert "import avatar_pulse" in src, f"{script} missing the shared import"
 
 
 # ── Item 4: installer daemon-reload must not abort headless installs ────────

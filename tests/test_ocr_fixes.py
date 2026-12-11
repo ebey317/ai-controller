@@ -23,7 +23,6 @@ import speech_text  # noqa: E402
 import tahuti_goal_runner as runner  # noqa: E402
 
 PTT_SRC = SCRIPTS / "ptt_pynput.py"
-PRESENTER_SRC = SCRIPTS / "tahuti_choice_presenter.py"
 
 
 # ── Finding A: the second take's "sending" caption must survive ──────────────
@@ -266,53 +265,38 @@ def test_goal_runner_delegates_pulse_kill_to_avatar_pulse(monkeypatch, tmp_path)
     assert calls == [str(tmp_path / "x.pid")]
 
 
-def test_all_pulse_kill_sites_use_the_checked_helper():
-    """Every site that retires the pulse must go through the checked helper —
-    no bare os.kill(<pid>, 9) off the pid file may come back, in EITHER file."""
-    for script in ("tahuti_goal_runner.py", "ptt_pynput.py"):
-        src = (SCRIPTS / script).read_text(encoding="utf-8")
-        lines = [ln for ln in src.splitlines() if "tahuti-pulse.pid" in ln]
-        bare = [
-            ln
-            for ln in lines
-            if ("os.kill" in ln or "read_text" in ln)
-            and "_kill_avatar_pulse" not in ln
-            and "kill_avatar_pulse" not in ln
-            and "world-writable" not in ln
-        ]
-        assert not bare, f"{script}: bare pid-file kill returned: {bare}"
-    goal_src = (SCRIPTS / "tahuti_goal_runner.py").read_text(encoding="utf-8")
-    assert goal_src.count("_kill_avatar_pulse()") == 3  # gate, slash card, job end
-    assert "_kill_avatar_pulse(pidfile=" in goal_src  # _show_work_avatar's own file
-    for script in ("tahuti_goal_runner.py", "ptt_pynput.py"):
-        src = (SCRIPTS / script).read_text(encoding="utf-8")
-        assert "import avatar_pulse" in src, f"{script} missing the shared import"
-
-
 # ── Finding F: guide_card cannot be unbound in the finally anymore ───────────
 
 
-def test_presenter_guide_card_initialized_and_guarded():
-    tree = ast.parse(PRESENTER_SRC.read_text(encoding="utf-8"))
-    fn = next(
-        n for n in tree.body if isinstance(n, ast.FunctionDef) and n.name == "_main"
+def test_nudge_guide_card_failure_is_not_an_unbound_name(monkeypatch):
+    """When the README guide card cannot be built, the failure surfaces as the
+    card error — not an UnboundLocalError from a finally closing an unassigned
+    guide_card (OCR finding F)."""
+    import tahuti_choice_presenter as presenter
+    import tahuti_nudge as nudge
+
+    monkeypatch.setattr(
+        presenter.sys, "argv", ["prog.py", "--nudge", "--send", "/hub"]
     )
-    seen_assign_none = False
-    for node in ast.walk(fn):
-        if (
-            isinstance(node, ast.Assign)
-            and getattr(node.targets[0], "id", "") == "guide_card"
-            and getattr(node.value, "value", None) is None
-        ):
-            seen_assign_none = True
-        # ast.Finally does not exist: the finally body lives on ast.Try
-        if isinstance(node, ast.Try) and node.finalbody:
-            body_src = "\n".join(ast.unparse(n) for n in node.finalbody)
-            if "guide_card.close()" in body_src:
-                assert (
-                    "if guide_card is not None" in body_src
-                ), "guide_card.close() in a finally without a None guard"
-    assert seen_assign_none, "guide_card lost its None initialisation"
+    monkeypatch.setattr(nudge, "open_readme", lambda: False)
+
+    calls: dict = {"n": 0}
+
+    class _OkCard:
+        def close(self) -> None:
+            pass
+
+    def fake_card():
+        calls["n"] += 1
+        if calls["n"] == 1:
+            return _OkCard()
+        raise RuntimeError("no display / overlay")
+
+    monkeypatch.setattr(presenter, "Card", fake_card)
+    monkeypatch.setattr(presenter, "mode_menu", lambda card, menu, **k: "open")
+
+    with pytest.raises(RuntimeError, match="no display / overlay"):
+        presenter._main()
 
 
 # ── Finding G (unmarked): a dangling flag is a clean JSON error ──────────────

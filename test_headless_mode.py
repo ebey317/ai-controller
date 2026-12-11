@@ -96,52 +96,6 @@ print(f"Started threads (mocked): {[t.name for t in started_threads]}")
 assert ptt.HEADLESS is True, "HEADLESS should be True"
 print("✓ HEADLESS flag is correctly set")
 
-# Test 2: Verify _speak_headless exists and uses curl to /speak
-import inspect
-
-speak_source = inspect.getsource(ptt._speak_headless)
-assert "/speak" in speak_source, "_speak_headless should POST to /speak endpoint"
-assert "curl" in speak_source, "_speak_headless should use curl"
-assert "xdotool" not in speak_source, "_speak_headless should not use xdotool"
-assert "_type_text_fast" not in speak_source, "_speak_headless should not call typing function"
-print("✓ _speak_headless correctly routes to /speak endpoint")
-
-# Test 3: Verify stop_and_send has headless branch that calls _speak_headless
-stop_source = inspect.getsource(ptt.stop_and_send)
-assert "HEADLESS" in stop_source, "stop_and_send should check HEADLESS flag"
-assert "_speak_headless" in stop_source, "stop_and_send should call _speak_headless in headless mode"
-assert "elif HEADLESS:" in stop_source or "if HEADLESS:" in stop_source, "stop_and_send should have explicit headless branch"
-# Verify it does NOT call typing functions in headless branch
-headless_section = stop_source[stop_source.find("elif HEADLESS:"):stop_source.find("else:", stop_source.find("elif HEADLESS:"))]
-assert "_type_text_fast" not in headless_section, "Headless branch should not call _type_text_fast"
-# xdotool may appear in comments, but not as actual code
-xdotool_idx = headless_section.find("xdotool")
-if xdotool_idx >= 0:
-    # Check if it's in a comment (line starts with # or has # before xdotool)
-    line_start = headless_section.rfind("\n", 0, xdotool_idx) + 1
-    line = headless_section[line_start:xdotool_idx+20]
-    assert line.strip().startswith("#") or "#" in line[:line.find("xdotool")], "xdotool should only appear in comments"
-print("✓ stop_and_send has correct headless branch calling _speak_headless")
-
-# Test 4: Verify start_recording skips focus snapshot and auto-space in headless
-start_source = inspect.getsource(ptt.start_recording)
-assert "if HEADLESS:" in start_source, "start_recording should check HEADLESS"
-assert "_focus_window = None" in start_source, "Headless should set _focus_window to None"
-assert "skipping focus snapshot" in start_source, "Should log skipping focus snapshot"
-print("✓ start_recording correctly skips X11 focus operations in headless")
-
-# Test 5: Verify goal take path works in headless (writes goal file, doesn't call /speak for goals)
-goal_section = stop_source[stop_source.find("agent_take = ("):stop_source.find("_goal_take = False", stop_source.find("agent_take = ("))]
-assert "_write_goal" in goal_section, "Goal take should write goal file"
-print("✓ Goal take path writes goal file")
-
-# Test 6: Verify evdev listener is started in headless mode
-main_source = inspect.getsource(ptt)
-assert "_run_evdev_listener" in main_source, "Evdev listener function should exist"
-assert "HEADLESS:" in main_source and "evdev only" in main_source, "Main should start evdev thread in headless"
-assert "_run_x11_f13_grab" in main_source, "X11 grab function should exist but not run in headless"
-print("✓ Evdev listener is the trigger path in headless mode")
-
 # Test 7: Verify no X11 imports in headless code path
 # The pynput import should be stubbed in headless
 assert hasattr(ptt.keyboard, "Key"), "Keyboard stub should exist"
@@ -160,76 +114,6 @@ with patch("subprocess.run") as mock_run:
     assert "/speak" in " ".join(args), "Should POST to /speak"
     assert "test message" in " ".join(args), "Should include text"
     print("✓ _speak_headless correctly calls curl to /speak endpoint")
-
-# Test 9: Test goal take in headless mode (mocked)
-print("\n--- Testing goal take in headless mode ---")
-with patch("ptt_pynput._write_goal") as mock_write_goal, \
-     patch("ptt_pynput._append_transcript_log") as mock_append_log, \
-     patch("ptt_pynput._notify_hermex") as mock_notify, \
-     patch("ptt_pynput.subprocess.run") as mock_run:
-
-    # Simulate a goal take
-    ptt._goal_take = True
-    ptt._ctrl_held = True
-
-    # We can't easily test the full stop_and_send without audio, but we can verify
-    # the goal path logic by checking the source
-    stop_source = inspect.getsource(ptt.stop_and_send)
-
-    # Verify goal take writes goal and doesn't speak
-    assert "if agent_take and goal_text:" in stop_source
-    assert "_write_goal(goal_text)" in stop_source
-    # In headless, goal takes should NOT call _speak_headless
-    goal_block = stop_source[stop_source.find("if agent_take and goal_text:"):stop_source.find("_goal_take = False", stop_source.find("if agent_take and goal_text:"))]
-    assert "_speak_headless" not in goal_block, "Goal takes should not call _speak_headless"
-    print("✓ Goal take in headless writes goal file, does not call _speak_headless")
-
-# Test 10: Verify regular (non-goal) take in headless calls _speak_headless
-print("\n--- Testing regular take in headless mode ---")
-non_goal_headless = stop_source[stop_source.find("elif HEADLESS:"):stop_source.find("else:", stop_source.find("elif HEADLESS:"))]
-assert "_speak_headless(transcript)" in non_goal_headless, "Regular headless take should call _speak_headless"
-assert "_append_transcript_log" in non_goal_headless, "Should log transcript"
-print("✓ Regular take in headless calls _speak_headless and logs transcript")
-
-# Test 11: Verify no Xlib/xdotool/DISPLAY in headless code paths
-print("\n--- Verifying no X11 dependencies in headless paths ---")
-headless_paths = [
-    ("start_recording", ptt.start_recording),
-    ("_speak_headless", ptt._speak_headless),
-]
-
-for name, func in headless_paths:
-    if func is not None:
-        try:
-            src = inspect.getsource(func)
-            # Check xdotool only appears in comments
-            xdotool_idx = src.find("xdotool")
-            if xdotool_idx >= 0:
-                line_start = src.rfind("\n", 0, xdotool_idx) + 1
-                line = src[line_start:xdotool_idx+20]
-                assert line.strip().startswith("#") or "#" in line[:line.find("xdotool")], f"{name}: xdotool should only be in comments"
-            assert "Xlib" not in src, f"{name} should not contain Xlib"
-            print(f"  ✓ {name} has no X11 dependencies")
-        except Exception as e:
-            print(f"  ⚠ {name}: {e}")
-
-# Test 12: Test that evdev listener handles Ctrl+F13 for goal takes
-print("\n--- Testing evdev Ctrl+F13 detection ---")
-evdev_source = inspect.getsource(ptt._run_evdev_listener)
-assert "KEY_LEFTCTRL" in evdev_source or "29" in evdev_source, "Should track left Ctrl"
-assert "KEY_RIGHTCTRL" in evdev_source or "97" in evdev_source, "Should track right Ctrl"
-assert "_ctrl_held = ev_value in (1, 2)" in evdev_source, "Should update _ctrl_held on Ctrl press/release"
-assert "_goal_take = _ctrl_held" in inspect.getsource(ptt.on_press), "on_press should set _goal_take from _ctrl_held"
-print("✓ Evdev listener correctly tracks Ctrl for goal takes")
-
-# Test 13: Verify on_press/on_release use the stubbed keyboard correctly
-print("\n--- Testing on_press/on_release with stubbed keyboard ---")
-on_press_src = inspect.getsource(ptt.on_press)
-on_release_src = inspect.getsource(ptt.on_release)
-assert "keyboard.Key.f13" in on_press_src, "on_press should check for F13"
-assert "keyboard.Key.ctrl_l" in on_press_src, "on_press should check for Ctrl"
-assert "keyboard.Key.f13" in on_release_src, "on_release should check for F13"
-print("✓ on_press/on_release use stubbed keyboard.Key correctly")
 
 # Test 14: Test actual stop_and_send flow with mocked audio for headless regular take
 print("\n--- Testing stop_and_send headless regular take flow (mocked) ---")

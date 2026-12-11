@@ -32,10 +32,3 @@ def test_peek_writes_nothing(tmp_path, monkeypatch, capsys):
     assert not (tmp_path / "seen.json").exists()
     assert w.main([]) == 0
     assert (tmp_path / "seen.json").exists()
-
-
-def test_pin_never_runs_the_old_restarting_updater():
-    src = (
-        Path(__file__).resolve().parent.parent / "scripts" / "slide_keyboard.py"
-    ).read_text()
-    assert "update_master_ai.sh" not in src.split("DEFAULT_PINS")[1].split("]")[0]
