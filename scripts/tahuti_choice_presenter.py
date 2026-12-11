@@ -41,6 +41,7 @@ sys.path.insert(0, str(HERE))
 sys.path.insert(0, os.path.expanduser("~/master-ai-cli"))
 
 import sensei_slash as sb  # noqa: E402
+import tahuti_stop  # noqa: E402
 
 OVERALL_TIMEOUT_S = 180
 # The README reminder waits for a real answer: it stays up until you pick an
@@ -750,7 +751,9 @@ def mode_output(card: Card, pane: str, send: str, output: str) -> dict:
 
     card.text(f"{send}\n\n{body or '(no output)'}")
 
-    def on_button(_k: str) -> None:
+    def on_button(k: str) -> None:
+        if k == "stop":
+            tahuti_stop.stop()
         state["done"] = True
         _stop(card)
 
@@ -763,7 +766,7 @@ def mode_output(card: Card, pane: str, send: str, output: str) -> dict:
         return False
 
     card.on_key = out_key
-    card.buttons({"done": "Esc ✕ Close"}, on_button)
+    card.buttons({"stop": "⏹ STOP", "done": "Esc ✕ Close"}, on_button)
     spoken = speak(digest)
 
     def tick() -> bool:
