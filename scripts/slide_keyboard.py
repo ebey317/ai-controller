@@ -31,7 +31,7 @@ import warnings
 
 import httpx
 
-logging.basicConfig(level=logging.WARNING)
+logging.basicConfig(level=logging.INFO)
 log = logging.getLogger(__name__)
 
 # GTK3 deprecation noise is not useful in production.
@@ -251,6 +251,23 @@ def _window_wm_classes(window_id):
     return {s.lower() for s in re.findall(r'"([^"]+)"', out)}
 
 
+def _window_exists(window_id):
+    """True if the X window id is still alive (xwininfo fails for a gone one)."""
+    try:
+        return (
+            subprocess.run(
+                ["xwininfo", "-id", str(window_id)],
+                env={**os.environ, "DISPLAY": os.environ.get("DISPLAY", ":0")},
+                stdout=subprocess.DEVNULL,
+                stderr=subprocess.DEVNULL,
+                timeout=2,
+            ).returncode
+            == 0
+        )
+    except Exception:
+        return True  # can't tell: keep the old behaviour
+
+
 def _resolve_target(frozen_win):
     """If a recognized security prompt has become active since the keyboard
     opened, retarget to it instead of chasing the stale snapshot.
@@ -266,6 +283,18 @@ def _resolve_target(frozen_win):
     PTT dictation path.
     """
     current = focus_guard.active_window()
+    # The window captured at open can be gone by the time a key is tapped (a
+    # short-lived popup such as Tahuti's run card was active when the keyboard
+    # opened). Every key then failed with "could not focus" and nothing typed
+    # for days (confirmed live 2026-12-11). Follow the user's real window.
+    if (
+        current
+        and frozen_win
+        and current != frozen_win
+        and not _window_exists(frozen_win)
+    ):
+        log.info(f"Typing target {frozen_win} is gone — retargeting to {current}")
+        return current
     if not current or current == frozen_win:
         return frozen_win
     matched = _window_wm_classes(current) & _AUTH_PROMPT_CLASSES
@@ -291,6 +320,12 @@ def send(key, ctrl=False, alt=False, shift=False, target_win=None):
     """
     if key == "shift":
         return
+    log.info(
+        "tap key=%r target=%s active=%s",
+        key,
+        target_win,
+        focus_guard.active_window(),
+    )
     try:
         if ctrl or alt or shift:
             prefix = (
