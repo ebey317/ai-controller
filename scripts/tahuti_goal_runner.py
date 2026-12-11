@@ -1465,9 +1465,10 @@ def _write_file_tool(goal_id: str, path: str, content: str, reason: str = "") ->
         }
     try:
         resolved = p.resolve()
+        scoped_key = _resource_pattern_key("tahuti:write_file:background", f"Write {resolved}")
         # Granted writes execute for real (Master AI ALWAYS semantics).
         # Everything else queues for the box.
-        if _is_granted("tahuti:write_file:background"):
+        if _is_granted(scoped_key):
             resolved.parent.mkdir(parents=True, exist_ok=True)
             tmp = resolved.with_name(resolved.name + ".tmp")
             tmp.write_text(content, encoding="utf-8")
@@ -1504,7 +1505,6 @@ def _write_file_tool(goal_id: str, path: str, content: str, reason: str = "") ->
         result_path = approval_path.with_name(
             approval_path.name.replace(".pending.json", ".resolved.json")
         )
-        scoped_key = _resource_pattern_key("tahuti:write_file:background", f"Write {resolved}")
         outcome = _present_approval(
             scoped_key,
             f"Write {resolved}",
@@ -2519,14 +2519,13 @@ def _execute_file_tool(goal_id: str, call: dict, allowed_names: set) -> dict:
     except Exception as exc:
         logger.warning("agent-thread dispatch failed: %s", exc)
     if name in _PRIVATE_TOOLS and result.get("ok"):
-        global _turn_private
-        _turn_private = True
+        _turn_private.value = True
     return result
 
 
 # Set while a turn is being answered if private content went into it: a private
 # tool succeeded, or the model was shown earlier private turns.
-_turn_private = False
+_turn_private = threading.local()
 
 
 def _read_history_file() -> list[dict]:
@@ -2545,10 +2544,9 @@ def _as_messages(entries: list[dict]) -> list[dict]:
 
 def _load_conversation_history() -> list[dict]:
     """Every earlier turn, for a model allowed to see private content."""
-    global _turn_private
     entries = _read_history_file()
     if any(m.get("private") is not False for m in entries):
-        _turn_private = True
+        _turn_private.value = True
     return _as_messages(entries)
 
 
@@ -2681,7 +2679,6 @@ def _call_pinned_model(
 
 def _call_pane_agent(transcript: str, t0: float) -> tuple[str, str, str, float, str]:
     """Tahuti's own headless Master AI answers, and remembers, in its pane."""
-    global _turn_private
     try:
         text = tahuti_agent_pane.ask(transcript)
         if text is None:
@@ -2696,7 +2693,7 @@ def _call_pane_agent(transcript: str, t0: float) -> tuple[str, str, str, float, 
         )
     # It can read files and mail on its own, so its answers never go to the
     # direct path's outside models.
-    _turn_private = True
+    _turn_private.value = True
     elapsed_s = time.time() - t0
     return text, "master-ai-pane", f"{elapsed_s:.1f}s", elapsed_s, "pane-agent"
 
@@ -2706,8 +2703,7 @@ def _call_model(
 ) -> tuple[str, str, str, float, str]:
     """The model selected in Sensei answers; if Sensei is on AUTO (no pin) or the
     pinned provider can't answer, fall back to Muse and SAY so."""
-    global _turn_private
-    _turn_private = False
+    _turn_private.value = False
     t0 = time.time()
     if tahuti_agent_pane.enabled():
         # The pane answers everything. If it will not take a message, bring it
@@ -2722,7 +2718,7 @@ def _call_model(
             return _call_pane_agent(transcript, t0)
         except Exception as exc:
             logger.warning("pane agent did not come back (%s)", exc)
-        _turn_private = True
+        _turn_private.value = True
         elapsed_s = time.time() - t0
         return (
             "My pane isn't answering and I couldn't bring it back. "
@@ -4276,7 +4272,7 @@ def _process_goal(path: Path) -> None:
                 transcript, goal_id=goal_id, effort=_effort_for_goal(goal, transcript)
             )
             worker = f"tahuti-runner-v1 ({elapsed} {route})"
-            _save_conversation_turn(transcript, response, private=_turn_private)
+            _save_conversation_turn(transcript, response, private=_turn_private.value)
         except Exception as exc:
             logger.exception("Model call failed for goal %s", goal_id)
             response = f"I ran into a problem: {exc}"

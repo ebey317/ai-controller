@@ -64,7 +64,7 @@ def test_a_pane_that_will_not_answer_is_restarted_once_then_reported(monkeypatch
     text, _model, _t, _s, route = runner._call_model("hello")
     assert route == "pane-unavailable" and "pane" in text.lower()  # not "direct"
     assert calls == {"ask": 2, "restart": 1}
-    assert runner._turn_private is True
+    assert runner._turn_private.value is True
 
 
 def test_a_restarted_pane_gets_the_message(monkeypatch):
@@ -93,4 +93,4 @@ def test_enabled_agent_answers_and_turn_stays_private(monkeypatch):
     monkeypatch.setenv("TAHUTI_PANE_AGENT", "1")
     monkeypatch.setattr(pane, "ask", lambda _t: "from the pane")
     assert runner._call_model("hello")[0] == "from the pane"
-    assert runner._turn_private is True
+    assert runner._turn_private.value is True

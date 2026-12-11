@@ -13,7 +13,7 @@ import tahuti_goal_runner as runner  # noqa: E402
 def history(tmp_path, monkeypatch):
     path = tmp_path / "history.json"
     monkeypatch.setattr(runner, "CONVERSATION_HISTORY_FILE", path)
-    monkeypatch.setattr(runner, "_turn_private", False)
+    runner._turn_private.value = False
     return path
 
 
@@ -52,7 +52,7 @@ def test_trusted_model_gets_everything(history, monkeypatch):
         "read my mail",
         "SECRET",
     ]
-    assert runner._turn_private is True
+    assert runner._turn_private.value is True
 
 
 @pytest.mark.parametrize(
