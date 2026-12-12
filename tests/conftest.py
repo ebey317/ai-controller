@@ -51,6 +51,8 @@ def _tahuti_runner_is_sandboxed(tmp_path_factory, monkeypatch):
     ):  # modules that cannot import in this env (e.g. no GTK) are skipped
         yield
         return
+    # Disable the pane agent so tests use the model path, not the headless pane.
+    monkeypatch.setenv("TAHUTI_PANE_AGENT", "0")
     monkeypatch.setattr(
         runner, "BRIDGE_URL", "http://127.0.0.1:9"
     )  # closed port: never speaks
