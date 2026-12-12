@@ -34,7 +34,5 @@ def test_live_pid_that_is_not_the_avatar_does_not_count_as_busy(monkeypatch, tmp
 
 def test_real_avatar_pid_still_counts_as_busy(monkeypatch, tmp_path):
     _point_pidfile_at(monkeypatch, tmp_path, os.getpid())
-    monkeypatch.setattr(
-        "avatar_pulse.avatar_pid_is_safe", lambda pid, cmd, uid: True
-    )
+    monkeypatch.setattr("avatar_pulse.avatar_pid_is_safe", lambda pid, cmd, uid: True)
     assert "avatar" in nudge._busy_reason()

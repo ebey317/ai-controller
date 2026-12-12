@@ -5,7 +5,7 @@ This document explains how to ship AI Controller to buyers and keep them updated
 ## v1.0.1 — Tahuti consumer-safety (2026-11-17)
 
 - Scoped approval grants: an "always" approval now covers only the specific URL, app, or file it was given for, not every action of that type.
-- Session approvals stay in-memory only and never persist to `grants.json`.
+- **Session approvals behave as single-call ("once"): the "session" verdict proceeds now but records no state, so the user is re-prompted on the next goal. This is fail-closed (over-asking, not a security issue).**
 - Quoted-speech / descriptive-action guard: saying "it keeps opening YouTube" is treated as a report, not a command to open YouTube.
 - Approval presenter preserves distinct `once` / `session` / `always` / `deny` verdicts.
 - Expanded consumer-approval security tests (5 cases, all passing).

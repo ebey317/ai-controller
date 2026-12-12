@@ -12,7 +12,9 @@ from pathlib import Path
 
 import pytest
 
-SCRIPT = Path(__file__).resolve().parents[1] / "scripts" / "a_button_double_tap_enter.py"
+SCRIPT = (
+    Path(__file__).resolve().parents[1] / "scripts" / "a_button_double_tap_enter.py"
+)
 
 
 def _load_module(monkeypatch):
@@ -56,7 +58,9 @@ def test_find_device_closes_non_matching_devices(monkeypatch):
             closed.append(self.name)
 
     devices = [FakeDev("Keyboard"), FakeDev("Microsoft Xbox Controller")]
-    monkeypatch.setattr(mod.evdev, "list_devices", lambda: ["/dev/input/event0", "/dev/input/event1"])
+    monkeypatch.setattr(
+        mod.evdev, "list_devices", lambda: ["/dev/input/event0", "/dev/input/event1"]
+    )
     monkeypatch.setattr(mod.evdev, "InputDevice", lambda path: devices[int(path[-1])])
 
     found = mod.find_device()

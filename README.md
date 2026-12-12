@@ -29,7 +29,7 @@ It is a real, daily-used accessibility product — not a prototype. Plug in the 
 | **Auto profile switching** | AntiMicroX layouts swap between desktop, browser, and YouTube TV based on the active window. |
 | **Voice responses (TTS)** | The voice bridge can speak answers back via edge-tts. |
 | **Systemd-managed services** | Start, stop, and opt-in autostart from the launcher app. |
-| **Talk to an AI agent (Tahuti)** | Hold **L + R** (or **F13**), ask anything, hear the answer spoken back in seconds. |
+| **Talk to an AI agent (Tahuti)** | Hold **L + R** (Ctrl+F13), ask anything, hear the answer spoken back in seconds. |
 | **Slash commands by voice** | Say **"slash"** + a command name — `slash mode`, `slash models`, `slash help` — commands run instantly, nothing is sent to an AI model. |
 | **Approval cards** | Anything that changes your desktop (open a website, launch an app) shows a yes/no card first. Unattended, it fails closed. |
 

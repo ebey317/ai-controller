@@ -24,7 +24,9 @@ sys.path.insert(0, str(SCRIPTS))
 
 import sensei_slash as sb  # noqa: E402
 
-FROZEN_REGISTRY = Path(__file__).resolve().parents[1] / "fixtures" / "command_registry.py"
+FROZEN_REGISTRY = (
+    Path(__file__).resolve().parents[1] / "fixtures" / "command_registry.py"
+)
 
 # The parser reads Sensei's registry from a file in ANOTHER repo
 # (master-ai-cli). CI does not check that repo out, so on the runner the

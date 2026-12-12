@@ -58,8 +58,12 @@ def test_a_pane_that_will_not_answer_is_restarted_once_then_reported(monkeypatch
 
     monkeypatch.delenv("TAHUTI_PANE_AGENT", raising=False)  # on by default
     monkeypatch.setattr(pane, "ask", down)
-    monkeypatch.setattr(pane, "restart", lambda: calls.__setitem__("restart", calls["restart"] + 1))
-    monkeypatch.setattr(runner, "_call_model_muse", lambda *a: ("direct", "m", "", 0, "r"))
+    monkeypatch.setattr(
+        pane, "restart", lambda: calls.__setitem__("restart", calls["restart"] + 1)
+    )
+    monkeypatch.setattr(
+        runner, "_call_model_muse", lambda *a: ("direct", "m", "", 0, "r")
+    )
     monkeypatch.setattr(runner.sensei_model, "active_pin", lambda: ("opencode-go", "x"))
     text, _model, _t, _s, route = runner._call_model("hello")
     assert route == "pane-unavailable" and "pane" in text.lower()  # not "direct"

@@ -45,9 +45,9 @@ if SCRIPT_DIR not in sys.path:
     sys.path.insert(0, SCRIPT_DIR)
 
 import ai_controller_paths
-import tahuti_agent_pane  # noqa: E402  (his own headless Master AI)
 import sensei_model  # noqa: E402  (answer with the model selected in Sensei)
 import sensei_slash  # noqa: E402  (live Sensei TUI driver: slash commands)
+import tahuti_agent_pane  # noqa: E402  (his own headless Master AI)
 import tahuti_operator  # noqa: E402  (what Tahuti already knows: city, folders)
 import voice_goal_schema as vgs  # noqa: E402
 from ptt_notify import notify_hermex as notify_hermex_bg
@@ -1465,7 +1465,9 @@ def _write_file_tool(goal_id: str, path: str, content: str, reason: str = "") ->
         }
     try:
         resolved = p.resolve()
-        scoped_key = _resource_pattern_key("tahuti:write_file:background", f"Write {resolved}")
+        scoped_key = _resource_pattern_key(
+            "tahuti:write_file:background", f"Write {resolved}"
+        )
         # Granted writes execute for real (Master AI ALWAYS semantics).
         # Everything else queues for the box.
         if _is_granted(scoped_key):
@@ -2161,7 +2163,8 @@ def _show_pane() -> str:
         f"\\; select-window -t {_AGENT_THREAD_WINDOW}"
     )
     return _open_terminal(
-        attach, f"My pane is the {_AGENT_THREAD_WINDOW} window in the {session} session."
+        attach,
+        f"My pane is the {_AGENT_THREAD_WINDOW} window in the {session} session.",
     )
 
 
@@ -3234,7 +3237,9 @@ def _resource_pattern_key(pattern_key: str, description: str) -> str:
         # Description is usually "Open <app>" from _open_app_tool, or the
         # user's transcript for model-requested approvals.
         for name in sorted(
-            list(APP_COMMANDS.keys()) + list(APP_ALIASES.keys()) + list(_pin_commands().keys()),
+            list(APP_COMMANDS.keys())
+            + list(APP_ALIASES.keys())
+            + list(_pin_commands().keys()),
             key=len,
             reverse=True,
         ):
@@ -3250,7 +3255,9 @@ def _resource_pattern_key(pattern_key: str, description: str) -> str:
             path = Path(os.path.expanduser(m.group(1).strip())).resolve()
             return f"{pattern_key}:{path}"
         # Transcript-style "write <path>".
-        m = re.search(r"\bwrite\s+(?:to\s+)?([^\s].*?)(?:\s+(?:with|containing)\s+|$)", lowered)
+        m = re.search(
+            r"\bwrite\s+(?:to\s+)?([^\s].*?)(?:\s+(?:with|containing)\s+|$)", lowered
+        )
         if m:
             path = Path(os.path.expanduser(m.group(1).strip())).resolve()
             return f"{pattern_key}:{path}"

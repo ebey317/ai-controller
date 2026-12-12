@@ -4,9 +4,12 @@
 
 ## 1. Talk to it
 
-- Hold the trigger (**L + R** on the controller, or **F13** on a keyboard) and speak. Let go when you are done.
-- The avatar appears while you talk, stays while it works, and goes away when it has finished speaking.
-- Ask anything: "What is two plus two?", "Open YouTube", "Give me the newest AI tools updates on a web page."
+Two triggers, two paths:
+
+- **Plain F13** (Right Trigger on the controller): hold, speak, release — your words are transcribed and typed into the focused window. This is **dictation**.
+- **Ctrl+F13** (hold **L + R** on the controller, or **Ctrl+F13** on a keyboard): hold, speak, release — your request goes to **Tahuti**, the voice agent. It thinks, acts (with your approval for desktop changes), and speaks the answer back. The avatar appears while you talk, stays while it works, and goes away when it has finished speaking.
+
+Ask Tahuti anything: "What is two plus two?", "Open YouTube", "Give me the newest AI tools updates on a web page."
 
 ## 2. Slash commands by voice
 
@@ -233,7 +236,35 @@ You can also click the buttons. When a card has more text than fits, the bottom 
 
 About every two hours the avatar asks if you want to learn more. Choose **Open README**, **Later**, or **Turn off**. Say **slash reminders on** to bring it back, **slash reminders off** to silence it, or **slash readme** to open this page any time.
 
-## 9. If something is wrong
+## 9. Conversation memory
+
+Tahuti remembers your conversation across turns. History is stored in `~/.tahuti/conversation_history.json` (last 10 exchanges by default). When you switch models, the new model can see the conversation — but **private content** (files, email, commits you asked it to read) is only shared with models you have explicitly trusted. See **Privacy** below.
+
+## 10. Persistent agent pane ("show me your pane")
+
+Tahuti runs its own headless Master AI in a tmux session named `tahuti-agent`. This pane has its own memory, mode, and approvals. Say **"show me your pane"** (or run `tahuti` from the terminal) to open it and see what it's doing. You can also type directly in that tmux session if you want to guide it manually.
+
+## 11. Stop button
+
+When Tahuti is speaking or working, the run card shows a **⏹ STOP** button. Pressing it (or saying "stop") immediately:
+- Kills any TTS playback
+- Writes a stop file to the agent's inbox (cancels its current work)
+- Clears pending goals
+- Resets the avatar caption to "idle"
+
+## 12. Privacy: `~/.tahuti/trusted_providers`
+
+Some tools return **your private content** — `read_file`, `list_dir`, `check_email`, `check_commits`. That content is only sent to a model you have explicitly trusted.
+
+- **Trusted by default:** models running **on this computer** (`local`, `ollama`).
+- **To trust a cloud provider** (e.g. a Meta or OpenRouter pin), add its name on its own line in `~/.tahuti/trusted_providers`:
+  ```bash
+  echo "meta models" >> ~/.tahuti/trusted_providers   # one name per line, # comments allowed
+  ```
+- Anything not in that file gets a clear refusal instead of your data — the agent tells you exactly which name to add if you want to allow it.
+- **Rule of thumb:** private files/mail go only to local models, or providers you have decided to trust for this machine.
+
+## 13. If something is wrong
 
 - No sound: check the HDMI port is the one your speakers use. Tahuti falls back to a built-in voice if the main voice is out of credits.
 - A card is stuck: press **Esc**. If that does not help, say **slash commands** to get a fresh one.

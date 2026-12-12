@@ -275,9 +275,7 @@ def test_nudge_guide_card_failure_is_not_an_unbound_name(monkeypatch):
     import tahuti_choice_presenter as presenter
     import tahuti_nudge as nudge
 
-    monkeypatch.setattr(
-        presenter.sys, "argv", ["prog.py", "--nudge", "--send", "/hub"]
-    )
+    monkeypatch.setattr(presenter.sys, "argv", ["prog.py", "--nudge", "--send", "/hub"])
     monkeypatch.setattr(nudge, "open_readme", lambda: False)
 
     calls: dict = {"n": 0}
