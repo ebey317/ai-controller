@@ -58,6 +58,8 @@ Full walkthrough (plain English, no jargon): **[docs/TAHUTI_README.md](docs/TAHU
 
 > *This is not another "download this instead of that" app. AI Controller does something most people don't have at all: a controller-native desktop experience with voice control.*
 
+> **Reviewers & hiring managers:** [ENGINEERING.md](ENGINEERING.md) is the "how it works and why it's hard" story, written for someone who has never met the author.
+
 ---
 
 ## Quick start
@@ -357,7 +359,7 @@ Use it, modify it, resell your own builds.
 
 ## Author
 
-**Elijah Wilkins** — GitHub: [@ebey317](https://github.com/ebey317)
+**Elijah Wilkins** — AI agent engineer (self-taught). GitHub: [@ebey317](https://github.com/ebey317)
 
 ### Related projects
 
