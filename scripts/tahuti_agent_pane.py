@@ -22,6 +22,29 @@ AGENT_DIR = Path.home() / ".tahuti" / "agent"
 PROFILE_DIR = Path.home() / ".master_ai_profiles" / PROFILE
 MASTER_AI = Path.home() / "scripts" / "master_ai.py"
 BOOT_TIMEOUT_S = 90.0
+# 2026-12-13: a job whose approval card was closed (or never shown) waits in
+# the pane forever, and every later goal bounced with "I'm still on your last
+# request" -- for a whole day once (Dec 11 15:34 -> Dec 12). Past this age a
+# job that is still blocking new goals counts as stuck.
+try:
+    STUCK_AFTER_S = float(os.environ.get("TAHUTI_STUCK_AFTER_S", "1800"))
+except ValueError:
+    STUCK_AFTER_S = 1800.0
+
+
+def _working_file() -> Path:
+    return AGENT_DIR / "working_since"
+
+
+def stuck_for() -> float:
+    """Seconds the pane has held its current job, if that is past STUCK_AFTER_S;
+    else 0. Only meaningful while the pane is refusing new messages."""
+    try:
+        since = float(_working_file().read_text(encoding="utf-8").strip())
+    except (OSError, ValueError):
+        return 0.0
+    age = time.time() - since
+    return age if age > STUCK_AFTER_S else 0.0
 
 
 class NotDelivered(Exception):
@@ -41,6 +64,7 @@ def enabled() -> bool:
 def restart() -> None:
     """Take the pane down and bring it back up, for a pane that will not answer."""
     _tmux("kill-session", "-t", f"={SESSION}")
+    _working_file().unlink(missing_ok=True)  # its old job died with it
     ensure()
 
 
@@ -110,11 +134,16 @@ def ask(text: str, timeout: float = 150.0) -> str | None:
 
     reply = outbox / name
     start = time.time()
+    picked_up = False
     while time.time() - start < timeout:
         if reply.exists():
             answer = json.loads(reply.read_text(encoding="utf-8")).get("reply", "")
             reply.unlink(missing_ok=True)
+            _working_file().unlink(missing_ok=True)
             return answer or "Done. The details are in my pane."
+        if not picked_up and not message.exists():
+            picked_up = True  # the pane took it: this is now its job
+            _working_file().write_text(str(time.time()), encoding="utf-8")
         # Still unread after a while: it is busy with something else. Take the
         # message back so it cannot run later, unannounced.
         if message.exists() and time.time() - start > 20:

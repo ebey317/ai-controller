@@ -98,3 +98,54 @@ def test_enabled_agent_answers_and_turn_stays_private(monkeypatch):
     monkeypatch.setattr(pane, "ask", lambda _t: "from the pane")
     assert runner._call_model("hello")[0] == "from the pane"
     assert runner._turn_private.value is True
+
+
+# 2026-12-13: a job stuck on a closed approval card refused every goal for a
+# day ("I'm still on your last request"). Past STUCK_AFTER_S the pane is
+# restarted and the new goal delivered.
+
+
+def test_pane_taking_a_job_records_it_and_answering_clears_it(agent):
+    _fake_agent(agent, "Found three.")
+    assert pane.ask("find trailer lots", timeout=5) == "Found three."
+    assert not (agent / "working_since").exists()
+
+
+def test_unfinished_job_stays_recorded(agent):
+    _fake_agent(agent, None)
+    assert pane.ask("long job", timeout=1) is None
+    assert (agent / "working_since").exists()
+
+
+def test_stuck_only_after_the_limit(agent, monkeypatch):
+    monkeypatch.setattr(pane, "STUCK_AFTER_S", 1800.0)
+    (agent / "working_since").write_text(str(time.time() - 600))
+    assert pane.stuck_for() == 0.0  # 10 minutes: a real job, leave it
+    (agent / "working_since").write_text(str(time.time() - 80000))
+    assert pane.stuck_for() > 79000
+
+
+def test_stuck_pane_is_restarted_and_new_goal_answered(monkeypatch):
+    calls = {"ask": 0, "restart": 0}
+
+    def ask(_text):
+        calls["ask"] += 1
+        if calls["ask"] == 1:
+            raise pane.Busy()
+        return "Kicked it."
+
+    monkeypatch.setattr(pane, "ask", ask)
+    monkeypatch.setattr(pane, "stuck_for", lambda: 80000.0)
+    monkeypatch.setattr(pane, "restart", lambda: calls.__setitem__("restart", calls["restart"] + 1))
+    text, *_ = runner._call_pane_agent("kick my master ai session", time.time())
+    assert calls["restart"] == 1
+    assert "stuck for about 22 hours" in text and text.endswith("Kicked it.")
+
+
+def test_busy_but_not_stuck_still_refuses_without_restarting(monkeypatch):
+    restarted = []
+    monkeypatch.setattr(pane, "ask", lambda _t: (_ for _ in ()).throw(pane.Busy()))
+    monkeypatch.setattr(pane, "stuck_for", lambda: 0.0)
+    monkeypatch.setattr(pane, "restart", lambda: restarted.append(1))
+    text, *_ = runner._call_pane_agent("thank you", time.time())
+    assert not restarted and "still on your last request" in text

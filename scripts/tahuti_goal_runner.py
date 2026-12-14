@@ -2685,6 +2685,17 @@ def _call_pinned_model(
     return text, label, f"{elapsed_s:.1f}s", elapsed_s, "sensei-pinned"
 
 
+def _spoken_duration(seconds: float) -> str:
+    """How long, the way it is said out loud: "about 40 minutes", "about 22 hours"."""
+    minutes = round(seconds / 60)
+    if minutes < 60:
+        return f"about {max(minutes, 1)} minute{'s' if minutes != 1 else ''}"
+    hours = round(seconds / 3600)
+    if hours < 48:
+        return f"about {hours} hour{'s' if hours != 1 else ''}"
+    return f"about {round(seconds / 86400)} days"
+
+
 def _call_pane_agent(transcript: str, t0: float) -> tuple[str, str, str, float, str]:
     """Tahuti's own headless Master AI answers, and remembers, in its pane."""
     try:
@@ -2695,10 +2706,27 @@ def _call_pane_agent(transcript: str, t0: float) -> tuple[str, str, str, float, 
                 "Say show me your pane."
             )
     except tahuti_agent_pane.Busy:
-        text = (
-            "I'm still on your last request, so I didn't take that one. "
-            "Say show me your pane."
-        )
+        stuck = tahuti_agent_pane.stuck_for()
+        if not stuck:
+            text = (
+                "I'm still on your last request, so I didn't take that one. "
+                "Say show me your pane."
+            )
+        else:
+            # The old job has blocked every goal for too long -- usually an
+            # approval card that was closed, so nobody can ever answer it.
+            # Clear it and take the new goal instead of refusing forever.
+            logger.warning("pane stuck %.0fs on one job; restarting it", stuck)
+            note = f"My last job was stuck for {_spoken_duration(stuck)}, so I restarted my pane. "
+            try:
+                tahuti_agent_pane.restart()
+                text = tahuti_agent_pane.ask(transcript)
+                text = note + (text if text is not None else "I'm on it now.")
+            except Exception as exc:
+                logger.warning("restart after stuck job failed (%s)", exc)
+                text = note.replace("so I restarted", "and I couldn't restart") + (
+                    "Say show me your pane."
+                )
     # It can read files and mail on its own, so its answers never go to the
     # direct path's outside models.
     _turn_private.value = True
