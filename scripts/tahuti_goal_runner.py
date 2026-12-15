@@ -48,6 +48,7 @@ import ai_controller_paths
 import sensei_model  # noqa: E402  (answer with the model selected in Sensei)
 import sensei_slash  # noqa: E402  (live Sensei TUI driver: slash commands)
 import tahuti_agent_pane  # noqa: E402  (his own headless Master AI)
+import tahuti_aoe  # noqa: E402  (supervising Agent of Empires sessions)
 import tahuti_operator  # noqa: E402  (what Tahuti already knows: city, folders)
 import voice_goal_schema as vgs  # noqa: E402
 from ptt_notify import notify_hermex as notify_hermex_bg
@@ -2698,8 +2699,10 @@ def _spoken_duration(seconds: float) -> str:
 
 def _call_pane_agent(transcript: str, t0: float) -> tuple[str, str, str, float, str]:
     """Tahuti's own headless Master AI answers, and remembers, in its pane."""
+    # A goal about agent sessions carries one line saying how to supervise them.
+    message = transcript + tahuti_aoe.hint_for(transcript)
     try:
-        text = tahuti_agent_pane.ask(transcript)
+        text = tahuti_agent_pane.ask(message)
         if text is None:
             text = (
                 "I'm still on that. I may be waiting for your okay. "
@@ -2720,7 +2723,7 @@ def _call_pane_agent(transcript: str, t0: float) -> tuple[str, str, str, float, 
             note = f"My last job was stuck for {_spoken_duration(stuck)}, so I restarted my pane. "
             try:
                 tahuti_agent_pane.restart()
-                text = tahuti_agent_pane.ask(transcript)
+                text = tahuti_agent_pane.ask(message)
                 text = note + (text if text is not None else "I'm on it now.")
             except Exception as exc:
                 logger.warning("restart after stuck job failed (%s)", exc)
