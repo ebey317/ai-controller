@@ -70,3 +70,31 @@ def _tahuti_runner_is_sandboxed(tmp_path_factory, monkeypatch):
         runner.sensei_model.active_pin, "__defaults__", (sandbox / "no_pin",)
     )
     yield
+
+
+# ── Tests must never open real windows ────────────────────────────────────────
+# 2026-12-15: the no-mistakes reviewer runs this suite from its own worktree with the
+# operator's screen available, and nine tests reach the real terminal launcher
+# (_pop_text_terminal, _open_terminal, the open-app table). Each pass opened 14-19
+# windows; three passes left 43 on the screen. Put a launcher that succeeds and
+# shows nothing first on PATH, so the code under test behaves as if a terminal
+# opened while no window ever appears. Tests that need to see the launch still
+# patch subprocess/shutil themselves; this only stops the real one from running.
+import stat  # noqa: E402
+
+QUIET_TERMINALS = ("gnome-terminal", "x-terminal-emulator", "xterm")
+
+
+@pytest.fixture(scope="session")
+def quiet_terminal_dir(tmp_path_factory):
+    folder = tmp_path_factory.mktemp("quiet-terminals")
+    for name in QUIET_TERMINALS:
+        stand_in = folder / name
+        stand_in.write_text("#!/bin/sh\nexit 0\n")
+        stand_in.chmod(stand_in.stat().st_mode | stat.S_IXUSR | stat.S_IXGRP | stat.S_IXOTH)
+    return folder
+
+
+@pytest.fixture(autouse=True)
+def _no_real_terminal_windows(monkeypatch, quiet_terminal_dir):
+    monkeypatch.setenv("PATH", f"{quiet_terminal_dir}{os.pathsep}{os.environ.get('PATH', '')}")
