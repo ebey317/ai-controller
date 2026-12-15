@@ -145,6 +145,9 @@ def _write_goal_file(transcript: str) -> Path:
 
 GROQ_STT_URL = "https://api.groq.com/openai/v1/audio/transcriptions"
 GROQ_TIMEOUT = float(os.environ.get("VOICE_BRIDGE_GROQ_TIMEOUT", "30"))
+# Groq counts free-tier requests per model per day (100 each, verified 2026-12-15).
+# When the first model is spent (HTTP 429) the next one still has its own allowance.
+GROQ_STT_MODELS = ("whisper-large-v3-turbo", "whisper-large-v3")
 CLAF_TIMEOUT = float(os.environ.get("VOICE_BRIDGE_CLAF_TIMEOUT", "120"))
 MAX_TRANSCRIPT_CHARS = int(os.environ.get("VOICE_BRIDGE_MAX_TRANSCRIPT_CHARS", "2000"))
 
@@ -446,6 +449,32 @@ def _extract_claf_text(payload: dict) -> str:
 # -----------------------------------------------------------------------------
 
 
+async def _groq_transcribe(client, fp, prompt: str):
+    """POST the audio to Groq STT, moving to the next model only on a 429.
+
+    Any other failure (and a 429 on the last model) raises exactly as a plain
+    post + raise_for_status would, so callers keep their error handling.
+    """
+    for index, model in enumerate(GROQ_STT_MODELS):
+        fp.seek(0)
+        logger.info("Sending audio to Groq STT (%s)", model)
+        r = await client.post(
+            GROQ_STT_URL,
+            headers={"Authorization": f"Bearer {GROQ_KEY}"},
+            files={"file": ("audio.wav", fp, "audio/wav")},
+            data={"model": model, "prompt": prompt},
+        )
+        if r.status_code == 429 and index + 1 < len(GROQ_STT_MODELS):
+            logger.warning(
+                "Groq STT %s is out of requests (HTTP 429); trying %s",
+                model,
+                GROQ_STT_MODELS[index + 1],
+            )
+            continue
+        r.raise_for_status()
+        return r
+
+
 @app.post("/voice")
 async def voice(
     request: Request,
@@ -468,25 +497,19 @@ async def voice(
             tmp = f.name
 
         try:
-            logger.info("Sending audio to Groq STT (whisper-large-v3-turbo)")
             async with httpx.AsyncClient(timeout=GROQ_TIMEOUT) as client:
                 with open(tmp, "rb") as fp:
                     try:
-                        r = await client.post(
-                            GROQ_STT_URL,
-                            headers={"Authorization": f"Bearer {GROQ_KEY}"},
-                            files={"file": ("audio.wav", fp, "audio/wav")},
-                            data={
-                                "model": "whisper-large-v3-turbo",
-                                "prompt": (
-                                    "Common terms: CLAF, Madam Mary, Hermes, Kimi, "
-                                    "Groq, Whisper, STT, TTS, PTT, Xbox, Microsoft, AI controller, "
-                                    "AI Desktop, Fair Chance, Command Center, Monday.com, Railway, "
-                                    "Meta, Facebook, Indeed, ZipRecruiter, Discord, Telegram, Sensei."
-                                ),
-                            },
+                        r = await _groq_transcribe(
+                            client,
+                            fp,
+                            prompt=(
+                                "Common terms: CLAF, Madam Mary, Hermes, Kimi, "
+                                "Groq, Whisper, STT, TTS, PTT, Xbox, Microsoft, AI controller, "
+                                "AI Desktop, Fair Chance, Command Center, Monday.com, Railway, "
+                                "Meta, Facebook, Indeed, ZipRecruiter, Discord, Telegram, Sensei."
+                            ),
                         )
-                        r.raise_for_status()
                     except httpx.HTTPStatusError as exc:
                         return JSONResponse(
                             {"error": f"Groq STT HTTP {exc.response.status_code}"},
