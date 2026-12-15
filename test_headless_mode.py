@@ -35,17 +35,21 @@ sys.path.insert(0, os.path.join(os.path.dirname(__file__), "scripts"))
 
 # Bypass singleton lock by mocking fcntl.flock BEFORE import
 original_flock = fcntl.flock
+
+
 def mock_flock(fd, op):
     if op & fcntl.LOCK_EX and op & fcntl.LOCK_NB:
         # Simulate successful lock acquisition
         return
     return original_flock(fd, op)
 
+
 fcntl.flock = mock_flock
 
 # Also mock threading.Thread.start to prevent evdev thread from actually running
 original_thread_start = threading.Thread.start
 started_threads = []
+
 
 def mock_thread_start(self):
     if self.name in ("evdev-f13", "x11-f13-grab"):
@@ -54,14 +58,19 @@ def mock_thread_start(self):
         return
     return original_thread_start(self)
 
+
 threading.Thread.start = mock_thread_start
 
 # Mock os.open for the lock file
 original_os_open = os.open
+
+
 def mock_os_open(path, flags, *args, **kwargs):
     if "ptt_pynput.lock" in path:
         return 999  # Fake fd
     return original_os_open(path, flags, *args, **kwargs)
+
+
 os.open = mock_os_open
 
 # Import the threading module as _thr (as ptt_pynput does) and mock it too
@@ -72,9 +81,13 @@ _thr.Thread.start = mock_thread_start
 
 # Mock _thr.Event().wait() to not block
 original_event_wait = _thr.Event.wait
+
+
 def mock_event_wait(self, timeout=None):
     # Return immediately instead of blocking
     return True
+
+
 _thr.Event.wait = mock_event_wait
 
 # Import after env is set and mocks are in place
@@ -117,21 +130,23 @@ with patch("subprocess.run") as mock_run:
 
 # Test 14: Test actual stop_and_send flow with mocked audio for headless regular take
 print("\n--- Testing stop_and_send headless regular take flow (mocked) ---")
-with patch("ptt_pynput._build_wav") as mock_build_wav, \
-     patch("ptt_pynput.os.path.exists") as mock_exists, \
-     patch("ptt_pynput.os.path.getsize") as mock_getsize, \
-     patch("ptt_pynput.os.unlink") as mock_unlink, \
-     patch("ptt_pynput._wav_stats") as mock_wav_stats, \
-     patch("ptt_pynput._is_silence") as mock_is_silence, \
-     patch("ptt_pynput.subprocess.run") as mock_subprocess_run, \
-     patch("ptt_pynput._speak_headless") as mock_speak_headless, \
-     patch("ptt_pynput._append_transcript_log") as mock_append_log, \
-     patch("ptt_pynput._notify_hermex") as mock_notify, \
-     patch("ptt_pynput._load_ptt_mode") as mock_load_mode, \
-     patch("ptt_pynput._load_dictation_target") as mock_load_dictation_target, \
-     patch("ptt_pynput._load_vocabulary") as mock_load_vocab, \
-     patch("ptt_pynput._apply_vocabulary", side_effect=lambda x: x), \
-     patch("ptt_pynput.time.sleep"):
+with (
+    patch("ptt_pynput._build_wav") as mock_build_wav,
+    patch("ptt_pynput.os.path.exists") as mock_exists,
+    patch("ptt_pynput.os.path.getsize") as mock_getsize,
+    patch("ptt_pynput.os.unlink") as mock_unlink,
+    patch("ptt_pynput._wav_stats") as mock_wav_stats,
+    patch("ptt_pynput._is_silence") as mock_is_silence,
+    patch("ptt_pynput.subprocess.run") as mock_subprocess_run,
+    patch("ptt_pynput._speak_headless") as mock_speak_headless,
+    patch("ptt_pynput._append_transcript_log") as mock_append_log,
+    patch("ptt_pynput._notify_hermex") as mock_notify,
+    patch("ptt_pynput._load_ptt_mode") as mock_load_mode,
+    patch("ptt_pynput._load_dictation_target") as mock_load_dictation_target,
+    patch("ptt_pynput._load_vocabulary") as mock_load_vocab,
+    patch("ptt_pynput._apply_vocabulary", side_effect=lambda x: x),
+    patch("ptt_pynput.time.sleep"),
+):
 
     # Setup mocks for a successful transcription
     ptt.rawfile = "/tmp/test.raw"
@@ -152,7 +167,7 @@ with patch("ptt_pynput._build_wav") as mock_build_wav, \
     mock_subprocess_run.return_value = MagicMock(
         stdout=json.dumps({"text": "hello world", "transcript": "hello world"}),
         stderr="",
-        returncode=0
+        returncode=0,
     )
 
     # Call stop_and_send
@@ -165,22 +180,24 @@ with patch("ptt_pynput._build_wav") as mock_build_wav, \
 
 # Test 15: Test stop_and_send headless goal take flow
 print("\n--- Testing stop_and_send headless goal take flow (mocked) ---")
-with patch("ptt_pynput._build_wav") as mock_build_wav, \
-     patch("ptt_pynput.os.path.exists") as mock_exists, \
-     patch("ptt_pynput.os.path.getsize") as mock_getsize, \
-     patch("ptt_pynput.os.unlink") as mock_unlink, \
-     patch("ptt_pynput._wav_stats") as mock_wav_stats, \
-     patch("ptt_pynput._is_silence") as mock_is_silence, \
-     patch("ptt_pynput.subprocess.run") as mock_subprocess_run, \
-     patch("ptt_pynput._speak_headless") as mock_speak_headless, \
-     patch("ptt_pynput._append_transcript_log") as mock_append_log, \
-     patch("ptt_pynput._notify_hermex") as mock_notify, \
-     patch("ptt_pynput._write_goal") as mock_write_goal, \
-     patch("ptt_pynput._load_ptt_mode") as mock_load_mode, \
-     patch("ptt_pynput._load_dictation_target") as mock_load_dictation_target, \
-     patch("ptt_pynput._load_vocabulary") as mock_load_vocab, \
-     patch("ptt_pynput._apply_vocabulary", side_effect=lambda x: x), \
-     patch("ptt_pynput.time.sleep"):
+with (
+    patch("ptt_pynput._build_wav") as mock_build_wav,
+    patch("ptt_pynput.os.path.exists") as mock_exists,
+    patch("ptt_pynput.os.path.getsize") as mock_getsize,
+    patch("ptt_pynput.os.unlink") as mock_unlink,
+    patch("ptt_pynput._wav_stats") as mock_wav_stats,
+    patch("ptt_pynput._is_silence") as mock_is_silence,
+    patch("ptt_pynput.subprocess.run") as mock_subprocess_run,
+    patch("ptt_pynput._speak_headless") as mock_speak_headless,
+    patch("ptt_pynput._append_transcript_log") as mock_append_log,
+    patch("ptt_pynput._notify_hermex") as mock_notify,
+    patch("ptt_pynput._write_goal") as mock_write_goal,
+    patch("ptt_pynput._load_ptt_mode") as mock_load_mode,
+    patch("ptt_pynput._load_dictation_target") as mock_load_dictation_target,
+    patch("ptt_pynput._load_vocabulary") as mock_load_vocab,
+    patch("ptt_pynput._apply_vocabulary", side_effect=lambda x: x),
+    patch("ptt_pynput.time.sleep"),
+):
 
     # Setup mocks for a successful transcription with goal take
     ptt.rawfile = "/tmp/test.raw"
@@ -201,9 +218,11 @@ with patch("ptt_pynput._build_wav") as mock_build_wav, \
     # For task verbs, the bridge writes the goal and returns routed="task"
     # In this case, ptt_pynput should NOT call _write_goal (duplicate prevention)
     mock_subprocess_run.return_value = MagicMock(
-        stdout=json.dumps({"transcript": "create a task", "response": "On it", "routed": "task"}),
+        stdout=json.dumps(
+            {"transcript": "create a task", "response": "On it", "routed": "task"}
+        ),
         stderr="",
-        returncode=0
+        returncode=0,
     )
 
     # Call stop_and_send
@@ -223,11 +242,13 @@ with patch("ptt_pynput._build_wav") as mock_build_wav, \
     mock_speak_headless.assert_not_called()
     # But transcript log should be called
     mock_append_log.assert_called_once()
-    print("✓ stop_and_send in headless mode skips _write_goal for task-routed goal takes (bridge handles it)")
+    print(
+        "✓ stop_and_send in headless mode skips _write_goal for task-routed goal takes (bridge handles it)"
+    )
 
-print("\n" + "="*60)
+print("\n" + "=" * 60)
 print("ALL HEADLESS MODE SMOKE TESTS PASSED")
-print("="*60)
+print("=" * 60)
 print("\nSummary:")
 print("  - HEADLESS flag correctly enables evdev-only path")
 print("  - _speak_headless routes output to voice bridge /speak")

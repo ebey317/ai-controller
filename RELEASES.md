@@ -5,7 +5,7 @@ This document explains how to ship AI Controller to buyers and keep them updated
 ## v1.0.1 — Tahuti consumer-safety (2026-11-17)
 
 - Scoped approval grants: an "always" approval now covers only the specific URL, app, or file it was given for, not every action of that type.
-- **Session approvals are remembered across goals for 8 hours (TAHUTI_SESSION_TTL_S): the "session" verdict proceeds now and is cached in-memory, so the user is not re-prompted for the same request within the TTL. "Always" is treated as "session" — never written to grants.json. This is fail-closed (over-asking, not a security issue).**
+- **Session approvals are remembered across goals for 8 hours (TAHUTI_SESSION_TTL_S): the "session" verdict proceeds now and is cached in-memory, so the user is not re-prompted for the same request within the TTL. An "always" verdict saves a resource-specific grant to `~/.tahuti/grants.json` so the same action auto-approves next time.**
 - Quoted-speech / descriptive-action guard: saying "it keeps opening YouTube" is treated as a report, not a command to open YouTube.
 - Approval presenter preserves distinct `once` / `session` / `always` / `deny` verdicts.
 - Expanded consumer-approval security tests (5 cases, all passing).
