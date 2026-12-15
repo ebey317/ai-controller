@@ -1515,9 +1515,8 @@ def _write_file_tool(goal_id: str, path: str, content: str, reason: str = "") ->
             why=reason or "file write requested",
         )
         if outcome in ("once", "session", "always"):
-            # "always" is treated as "session" — proceed but never persist a grant.
-            # The approval box has no "always" button; "Always for this session"
-            # returns "session". This branch handles the value defensively.
+            if outcome == "always":
+                _save_grant(scoped_key)
             resolved.parent.mkdir(parents=True, exist_ok=True)
             wtmp = resolved.with_name(resolved.name + ".tmp")
             wtmp.write_text(content, encoding="utf-8")
@@ -2434,13 +2433,10 @@ def _request_approval_tool(goal_id: str, action: str, reason: str) -> dict:
             "only with the tools you actually have this turn, "
             "and say so plainly if none can perform the action",
         }
-    if outcome in ("session", "always"):
-        # "always" is treated as "session" — in-memory only, no grant.
-        # The approval box has no "always" button; "Always for this session"
-        # returns "session". This branch handles the value defensively.
+    if outcome == "session":
         return {
             "ok": True,
-            "decision": outcome,
+            "decision": "session",
             "note": "the operator approved it for this session; proceed "
             "only with the tools you actually have this turn, "
             "and say so plainly if none can perform the action",
@@ -3603,9 +3599,7 @@ def _gate_desktop_action(
     honestly why. Mirrors write_file's grant semantics exactly.
 
     Session approvals are in-memory only and never persist to grants.json.
-    The approval box has no "always" button; "Always for this session"
-    returns "session". If "always" is ever returned, it is treated as
-    "session" — proceed but never persist a grant.
+    Only an explicit "always" verdict writes a resource-specific grant.
     """
     scoped_key = _resource_pattern_key(pattern_key, description)
     if _is_granted(scoped_key):
@@ -3613,8 +3607,11 @@ def _gate_desktop_action(
     outcome = _present_approval(scoped_key, description, goal_id=goal_id)
     if outcome == "once":
         return None
-    if outcome in ("session", "always"):
-        # "always" is treated as "session" — in-memory only, no grant.
+    if outcome == "session":
+        # In-memory/session only; do not write to grants.json.
+        return None
+    if outcome == "always":
+        _save_grant(scoped_key)
         return None
     if outcome == "deny":
         return {
@@ -4349,12 +4346,15 @@ def _process_goal(path: Path) -> None:
         else:
             _write_approval_request(goal_id, goal)
             outcome = _present_approval(scoped_pattern, transcript, goal_id=goal_id)
-            if outcome in ("once", "session", "always"):
-                # "always" is treated as "session" — proceed but never persist a grant.
-                # The approval box has no "always" button; "Always for this session"
-                # returns "session". This branch handles the value defensively.
+            if outcome in ("once", "session"):
                 logger.info(
                     "approval box granted %s (%s) — proceeding", scoped_pattern, outcome
+                )
+                approval = False
+            elif outcome == "always":
+                _save_grant(scoped_pattern)
+                logger.info(
+                    "approval box granted %s (always) — proceeding", scoped_pattern
                 )
                 approval = False
             elif outcome == "deny":

@@ -523,18 +523,15 @@ def test_present_approval_headless_has_no_card(monkeypatch):
     assert runner._present_approval("tahuti:run:background", "run it") is None
 
 
-def test_approval_box_always_is_treated_as_session_no_grant(tmp_path, monkeypatch):
-    """The approval box has no 'always' button; 'Always for this session'
-    returns 'session'. If 'always' is ever returned, it is treated as
-    'session' — proceed but never persist a grant."""
+def test_approval_box_always_saves_a_grant(tmp_path, monkeypatch):
     calls = []
     goal_path = _approval_goal(
         tmp_path, monkeypatch, "run the backup please", "always", calls
     )
     runner._process_goal(goal_path)
     assert calls == ["run the backup please"]
-    # 'always' should be treated as 'session' — no grant saved
-    assert not runner.GRANTS_FILE.exists()
+    grants = json.loads(runner.GRANTS_FILE.read_text(encoding="utf-8"))
+    assert grants["patterns"]["tahuti:run:background"] == "always"
 
 
 def test_all_tools_includes_web_search_for_questions():
