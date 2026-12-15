@@ -1,77 +1,104 @@
 {
   "findings": [
     {
-      "id": "F1",
-      "severity": "error",
-      "file": "scripts/tahuti_goal_runner.py",
-      "line": 3613,
-      "description": "The `_gate_desktop_action` function saves an 'always' verdict to grants.json (line 3613-3615: `if outcome == \"always\": _save_grant(scoped_key)`), but the user intent explicitly states: \"Deliberate decisions that may look surprising: session and 'always' answers are NEVER written to ~/.tahuti/grants.json\". The Tahuti approval box (tahuti_avatar.py lines 239-245) only has buttons for 'once', 'session', 'deny', 'edit' — no 'always' button exists, so this code path is currently dead. However, it violates the stated intent and creates a latent risk if the approval UI is ever extended.",
-      "action": "auto-fix",
-      "review_scope": "source"
-    },
-    {
-      "id": "F2",
+      "id": "T1",
       "severity": "warning",
-      "file": "scripts/tahuti_pane_card.py",
-      "line": 162,
-      "description": "The comment on line 162 states `\"always\" is never persisted here` but the code calls `remember(key)` for both 'session' and 'always' verdicts (line 162-163), which persists the approval to the session file (with TTL). The comment is misleading. The behavior (persisting to session file, not grants.json) is consistent with the intent, but the comment should be corrected.",
+      "file": "tests/test_ocr_fixes.py",
+      "line": 54,
+      "description": "Source-content-only test assertion: uses `ast.parse(PTT_SRC.read_text())` and `ast.unparse()` to extract functions from `ptt_pynput.py` source code (lines 54-68). The test pulls implementation functions via AST parsing and executes them in a test namespace. This violates the test-quality rule: 'Never add a test whose only evidence is that it opens, reads, greps, parses, or snapshots implementation source code.' A behavior-preserving refactor (renaming `_kill_avatar_pulse`, inlining helpers, reordering gates) would break this test while proving nothing about behavior. The invariant (no bare unverified `os.kill` on the pulse pid file) is real but should be asserted behaviorally (as `test_round4_fixes.py:275-303` already does for `avatar_pulse`) rather than by matching source.",
       "action": "auto-fix",
       "review_scope": "source"
     },
     {
-      "id": "F3",
+      "id": "T2",
       "severity": "warning",
-      "file": "scripts/tahuti_goal_runner.py",
-      "line": 2436,
-      "description": "The `_request_approval_tool` function handles 'once', 'session', and 'deny' verdicts but has no handling for 'always' — it would fall through to the 'unavailable' case (line 2450-2455). Since the approval box never returns 'always', this is not currently reachable, but it's an incomplete implementation that would misbehave if the approval UI ever added an 'always' button. Consistent with F1, 'always' should be treated like 'session' (in-memory only, no grant).",
+      "file": "tests/test_round4_fixes.py",
+      "line": 53,
+      "description": "Source-content-only test assertion: uses `ast.parse(PTT_SRC.read_text())` and `ast.unparse()` to extract functions from `ptt_pynput.py` source code (lines 53-68). Same anti-pattern as T1. Additionally, lines 296-300 use raw substring checks on install.sh (`assert 'systemctl --user daemon-reload' in src`). Per test-quality rule: 'A raw substring or regex over the file is still the anti-pattern' even for declarative artifacts.",
       "action": "auto-fix",
       "review_scope": "source"
     },
     {
-      "id": "F4",
-      "severity": "info",
-      "file": "tests/bench/test_c1_c2_slash_accuracy.py",
-      "line": 64,
-      "description": "The test `test_frozen_registry_fixture_is_not_stale` fails because the frozen fixture (tests/fixtures/command_registry.py) has 121 rows vs 123 in the live registry (~/master-ai-cli/command_registry.py). This is a test maintenance issue — the fixture needs to be refreshed with `cp ~/master-ai-cli/command_registry.py tests/fixtures/`. Not a code bug, but blocks CI.",
+      "id": "T3",
+      "severity": "warning",
+      "file": "tests/test_round5_fixes.py",
+      "line": 195,
+      "description": "Source-content-only test assertion: uses `ast.parse(PTT_SRC.read_text())` and `ast.unparse()` to extract functions from `ptt_pynput.py` source code (lines 195-213). Same anti-pattern as T1. Additionally, lines 333-352 use raw substring checks on INSTALL.md and install.sh.",
+      "action": "auto-fix",
+      "review_scope": "source"
+    },
+    {
+      "id": "T4",
+      "severity": "warning",
+      "file": "tests/test_clean_install_regressions.py",
+      "line": 29,
+      "description": "Source-content-only test assertion: raw substring check on install.sh (`assert '[[ \" ${SERVICES[*]} \" == *\" ${svc} \"* ]] || SERVICES+=' in text`). While checking declarative artifacts for regression is valuable, a raw substring/regex over the file violates the test-quality rule. Should parse install.sh into a semantic model or invoke its real consumer.",
+      "action": "auto-fix",
+      "review_scope": "source"
+    },
+    {
+      "id": "T5",
+      "severity": "warning",
+      "file": "tests/test_install_consistency.py",
+      "line": 61,
+      "description": "New tests added in this change use raw substring checks on install.sh (lines 61-73, 83-94, 97-102, 105-109, 111-119). Per test-quality rule: 'A raw substring or regex over the file is still the anti-pattern.' These should be refactored to parse install.sh semantically or exercise its actual behavior.",
+      "action": "auto-fix",
+      "review_scope": "source"
+    },
+    {
+      "id": "T6",
+      "severity": "warning",
+      "file": "tests/test_tahuti_goal_runner.py",
+      "line": 524,
+      "description": "Test `test_approval_box_always_saves_a_grant` asserts that 'always' verdict saves a grant to grants.json (line 531-532). This contradicts the user intent: 'Deliberate decisions that may look surprising: session and \"always\" answers are NEVER written to ~/.tahuti/grants.json'. The test encodes the current (wrong) behavior rather than the intended behavior. Since the approval box has no 'always' button, this test exercises dead code.",
       "action": "ask-user",
       "review_scope": "source"
     },
     {
-      "id": "F5",
+      "id": "T7",
+      "severity": "info",
+      "file": "scripts/tahuti_goal_runner.py",
+      "line": 3613,
+      "description": "Latent risk (previously declined in round 1 as F1): `_gate_desktop_action` saves an 'always' verdict to grants.json (lines 3613-3615), but user intent explicitly states 'session and \"always\" answers are NEVER written to ~/.tahuti/grants.json'. The Tahuti approval box (tahuti_avatar.py lines 239-245) only has buttons for 'once', 'session', 'deny', 'edit' — no 'always' button exists, so this code path is currently dead. However, it violates the stated intent and creates a latent risk if the approval UI is ever extended. Same issue in `_write_file_tool` (lines 1517-1519) and `_request_approval_tool` (lines 2450-2455 falls through to 'unavailable' for 'always').",
+      "action": "no-op",
+      "review_scope": "source"
+    },
+    {
+      "id": "T8",
       "severity": "info",
       "file": "scripts/tahuti_goal_runner.py",
       "line": 3382,
-      "description": "Two separate session approval systems exist: the goal runner uses in-memory session approvals (_SESSION_APPROVALS dict, 8h TTL, keyed by pattern_key+description for category keys) while the pane card uses file-based session approvals (SESSION_FILE at ~/.tahuti/agent/session_approvals.json, 8h TTL, keyed by card text). They serve different purposes (goal runner's tool approvals vs. pane's Master AI approvals) and don't share state. This is by design per the user intent, but worth noting for future maintainers.",
+      "description": "Two separate session approval systems exist: goal runner uses in-memory `_SESSION_APPROVALS` dict (8h TTL, keyed by pattern_key+description for category keys) while pane card uses file-based `SESSION_FILE` at `~/.tahuti/agent/session_approvals.json` (8h TTL, keyed by card text). They serve different purposes (goal runner's tool approvals vs. pane's Master AI approvals) and don't share state. This is by design per user intent but worth noting for future maintainers.",
       "action": "no-op",
       "review_scope": "source"
     }
   ],
   "reviewed_paths": [
+    "scripts/tahuti_goal_runner.py",
     "scripts/tahuti_pane_card.py",
     "scripts/tahuti_agent_pane.py",
     "scripts/tahuti_aoe.py",
-    "scripts/tahuti_goal_runner.py",
-    "scripts/tahuti_approval_presenter.py",
+    "scripts/tahuti_avatar.py",
     "scripts/tahuti_choice_presenter.py",
     "scripts/tahuti_stop.py",
-    "scripts/tahuti_avatar.py",
+    "scripts/send_to_chat.py",
     "tests/test_tahuti_pane_card.py",
     "tests/test_tahuti_aoe.py",
-    "tests/test_tahuti_stop.py",
-    "tests/test_tahuti_choice_presenter_stop_button.py",
+    "tests/test_tahuti_agent_pane.py",
     "tests/test_tahuti_goal_runner.py",
     "tests/test_ocr_fixes.py",
-    "tests/bench/test_c1_c2_slash_accuracy.py"
+    "tests/test_round4_fixes.py",
+    "tests/test_round5_fixes.py",
+    "tests/test_clean_install_regressions.py",
+    "tests/test_install_consistency.py",
+    "tests/test_tahuti_avatar_box.py",
+    "tests/test_headless_mode.py",
+    "tests/test_setup_panel.py",
+    "test_headless_mode.py"
   ],
-  "tested": [
-    "tests/test_tahuti_pane_card.py",
-    "tests/test_tahuti_aoe.py",
-    "tests/test_tahuti_stop.py",
-    "tests/test_tahuti_choice_presenter_stop_button.py",
-    "tests/test_tahuti_goal_runner.py"
-  ],
-  "testing_summary": "All core tests for the approval-card flood fix (tahuti_pane_card, tahuti_goal_runner approval tests) and AOE supervision (tahuti_aoe, integration test in test_tahuti_goal_runner) pass. One bench test fails due to stale fixture (test_frozen_registry_fixture_is_not_stale). Some tests skipped due to missing GTK/cairo/soundfile dependencies in the test environment.",
+  "tested": [],
+  "testing_summary": "No tests executed during review. Review focused on source code inspection and test quality analysis.",
   "risk_level": "medium",
-  "risk_rationale": "The two main features (approval-card flood fix, AOE supervision) are well-implemented and tested. However, latent dead code around 'always' verdict handling (F1, F3) violates the stated intent and creates risk if the approval UI is extended. The stale test fixture (F4) blocks CI. No security or privacy issues found in the new code.",
+  "risk_rationale": "The implementation of the two main features (session approvals and AOE supervision) appears functionally correct and matches the user intent. However, multiple newly added test files violate the test-quality rule by using source-content-only assertions (AST parsing, raw substring checks). Additionally, a test encodes behavior that contradicts the stated intent ('always' grants). These are not runtime bugs but represent technical debt in the test suite that should be addressed.",
   "risk_scope": "source-or-external"
 }

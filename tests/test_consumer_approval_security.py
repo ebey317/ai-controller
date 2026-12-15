@@ -33,7 +33,10 @@ def test_legacy_broad_grant_does_not_approve_other_url(monkeypatch, tmp_path):
     assert result is not None and result["status"] == "denied"
 
 
-def test_always_verdict_saves_resource_specific_grant(monkeypatch, tmp_path):
+def test_always_verdict_is_treated_as_session_no_grant(monkeypatch, tmp_path):
+    """The approval box has no 'always' button; 'Always for this session'
+    returns 'session'. If 'always' is ever returned, it is treated as
+    'session' — proceed but never persist a grant."""
     grants = tmp_path / "grants.json"
     monkeypatch.setattr(runner, "GRANTS_FILE", grants)
     monkeypatch.setattr(runner, "_present_approval", lambda *a, **k: "always")
@@ -43,9 +46,15 @@ def test_always_verdict_saves_resource_specific_grant(monkeypatch, tmp_path):
         )
         is None
     )
-    data = json.loads(grants.read_text())
-    assert data["patterns"] == {"tahuti:open_url:background:example.com": "always"}
-    # Same URL now auto-approves without presenting.
+    # 'always' should be treated as 'session' — no grant saved
+    assert not grants.exists()
+
+
+def test_existing_grant_still_works(monkeypatch, tmp_path):
+    """A pre-existing 'always' grant (from older behavior) still auto-approves."""
+    grants = tmp_path / "grants.json"
+    grants.write_text('{"patterns":{"tahuti:open_url:background:example.com":"always"}}')
+    monkeypatch.setattr(runner, "GRANTS_FILE", grants)
     calls = []
     monkeypatch.setattr(
         runner, "_present_approval", lambda *a, **k: calls.append(a) or "deny"
