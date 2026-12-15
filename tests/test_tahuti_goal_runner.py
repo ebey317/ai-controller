@@ -585,8 +585,8 @@ def test_request_approval_headless_unavailable(monkeypatch, tmp_path):
 
 def test_request_approval_session_never_persists_grant(monkeypatch, tmp_path):
     """A session verdict must not silently become a permanent grant: the
-    card's session and always buttons currently map to the same internal
-    value, so persisting here would turn 'session' into 'always'."""
+    card's only session-style button is 'Always for this session', which
+    returns 'session'; there is no separate 'always' button."""
     monkeypatch.setattr(runner, "GRANTS_FILE", tmp_path / "grants.json")
     monkeypatch.setattr(runner, "_present_approval", lambda *a, **k: "session")
     result = runner._request_approval_tool(

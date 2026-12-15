@@ -2393,11 +2393,10 @@ def _request_approval_tool(goal_id: str, action: str, reason: str) -> dict:
     so the model can only ever report the operator's real decision.
 
     A "session" verdict deliberately does NOT write a persistent grant:
-    the operator's card offers session and always as separate buttons but
-    _present_approval maps both to "session", so persisting here would
-    silently turn a session approval into a permanent one. Until that
-    mapping is fixed, this tool treats session as approved-for-this-call
-    only and never writes the grants file.
+    the operator's card offers Yes (once), Always for this session (session),
+    Deny, and Edit; there is no separate persistent-always button.
+    This tool treats session as approved-for-this-call only and never
+    writes the grants file.
     """
     action = (action or "").strip()
     reason = (reason or "").strip()

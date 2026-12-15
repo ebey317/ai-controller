@@ -1,104 +1,53 @@
 {
   "findings": [
     {
-      "id": "T1",
-      "severity": "warning",
-      "file": "tests/test_ocr_fixes.py",
-      "line": 54,
-      "description": "Source-content-only test assertion: uses `ast.parse(PTT_SRC.read_text())` and `ast.unparse()` to extract functions from `ptt_pynput.py` source code (lines 54-68). The test pulls implementation functions via AST parsing and executes them in a test namespace. This violates the test-quality rule: 'Never add a test whose only evidence is that it opens, reads, greps, parses, or snapshots implementation source code.' A behavior-preserving refactor (renaming `_kill_avatar_pulse`, inlining helpers, reordering gates) would break this test while proving nothing about behavior. The invariant (no bare unverified `os.kill` on the pulse pid file) is real but should be asserted behaviorally (as `test_round4_fixes.py:275-303` already does for `avatar_pulse`) rather than by matching source.",
+      "id": "F1",
+      "severity": "error",
+      "file": "scripts/tahuti_goal_runner.py",
+      "line": 2436,
+      "description": "_request_approval_tool handles 'once', 'session', 'deny' but falls through to 'unavailable' for 'always'. Three other call sites (_write_file_tool line 1518, _gate_desktop_action line 3613, _process_goal start-approval line 4355) correctly call _save_grant() on 'always'. Since _present_approval can return 'always' (presenter protocol supports it per _run_presenter lines 3517-3522), this is a latent bug: if the approval UI ever returns 'always', model-requested approvals would incorrectly fail with 'unavailable' instead of saving a grant and proceeding.",
       "action": "auto-fix",
       "review_scope": "source"
     },
     {
-      "id": "T2",
+      "id": "F2",
       "severity": "warning",
-      "file": "tests/test_round4_fixes.py",
-      "line": 53,
-      "description": "Source-content-only test assertion: uses `ast.parse(PTT_SRC.read_text())` and `ast.unparse()` to extract functions from `ptt_pynput.py` source code (lines 53-68). Same anti-pattern as T1. Additionally, lines 296-300 use raw substring checks on install.sh (`assert 'systemctl --user daemon-reload' in src`). Per test-quality rule: 'A raw substring or regex over the file is still the anti-pattern' even for declarative artifacts.",
+      "file": "scripts/tahuti_goal_runner.py",
+      "line": 2395,
+      "description": "Docstring in _request_approval_tool (lines 2395-2400) is outdated and misleading: claims 'the operator's card offers session and always as separate buttons' (false - card has Yes/once, Always for this session/session, Deny, Edit), claims '_present_approval maps both to session' (false - other call sites now handle 'always' correctly), and says 'Until that mapping is fixed' (the mapping was fixed elsewhere but not here).",
       "action": "auto-fix",
       "review_scope": "source"
     },
     {
-      "id": "T3",
-      "severity": "warning",
-      "file": "tests/test_round5_fixes.py",
-      "line": 195,
-      "description": "Source-content-only test assertion: uses `ast.parse(PTT_SRC.read_text())` and `ast.unparse()` to extract functions from `ptt_pynput.py` source code (lines 195-213). Same anti-pattern as T1. Additionally, lines 333-352 use raw substring checks on INSTALL.md and install.sh.",
-      "action": "auto-fix",
-      "review_scope": "source"
-    },
-    {
-      "id": "T4",
-      "severity": "warning",
-      "file": "tests/test_clean_install_regressions.py",
-      "line": 29,
-      "description": "Source-content-only test assertion: raw substring check on install.sh (`assert '[[ \" ${SERVICES[*]} \" == *\" ${svc} \"* ]] || SERVICES+=' in text`). While checking declarative artifacts for regression is valuable, a raw substring/regex over the file violates the test-quality rule. Should parse install.sh into a semantic model or invoke its real consumer.",
-      "action": "auto-fix",
-      "review_scope": "source"
-    },
-    {
-      "id": "T5",
-      "severity": "warning",
-      "file": "tests/test_install_consistency.py",
-      "line": 61,
-      "description": "New tests added in this change use raw substring checks on install.sh (lines 61-73, 83-94, 97-102, 105-109, 111-119). Per test-quality rule: 'A raw substring or regex over the file is still the anti-pattern.' These should be refactored to parse install.sh semantically or exercise its actual behavior.",
-      "action": "auto-fix",
-      "review_scope": "source"
-    },
-    {
-      "id": "T6",
-      "severity": "warning",
+      "id": "F3",
+      "severity": "info",
       "file": "tests/test_tahuti_goal_runner.py",
-      "line": 524,
-      "description": "Test `test_approval_box_always_saves_a_grant` asserts that 'always' verdict saves a grant to grants.json (line 531-532). This contradicts the user intent: 'Deliberate decisions that may look surprising: session and \"always\" answers are NEVER written to ~/.tahuti/grants.json'. The test encodes the current (wrong) behavior rather than the intended behavior. Since the approval box has no 'always' button, this test exercises dead code.",
-      "action": "ask-user",
-      "review_scope": "source"
-    },
-    {
-      "id": "T7",
-      "severity": "info",
-      "file": "scripts/tahuti_goal_runner.py",
-      "line": 3613,
-      "description": "Latent risk (previously declined in round 1 as F1): `_gate_desktop_action` saves an 'always' verdict to grants.json (lines 3613-3615), but user intent explicitly states 'session and \"always\" answers are NEVER written to ~/.tahuti/grants.json'. The Tahuti approval box (tahuti_avatar.py lines 239-245) only has buttons for 'once', 'session', 'deny', 'edit' — no 'always' button exists, so this code path is currently dead. However, it violates the stated intent and creates a latent risk if the approval UI is ever extended. Same issue in `_write_file_tool` (lines 1517-1519) and `_request_approval_tool` (lines 2450-2455 falls through to 'unavailable' for 'always').",
-      "action": "no-op",
-      "review_scope": "source"
-    },
-    {
-      "id": "T8",
-      "severity": "info",
-      "file": "scripts/tahuti_goal_runner.py",
-      "line": 3382,
-      "description": "Two separate session approval systems exist: goal runner uses in-memory `_SESSION_APPROVALS` dict (8h TTL, keyed by pattern_key+description for category keys) while pane card uses file-based `SESSION_FILE` at `~/.tahuti/agent/session_approvals.json` (8h TTL, keyed by card text). They serve different purposes (goal runner's tool approvals vs. pane's Master AI approvals) and don't share state. This is by design per user intent but worth noting for future maintainers.",
-      "action": "no-op",
+      "line": 587,
+      "description": "Test comment in test_request_approval_session_never_persists_grant (lines 587-589) says 'the card's session and always buttons currently map to the same internal value' - the approval box (tahuti_avatar.py lines 239-245) has no 'always' button, only 'Always for this session' which returns 'session'.",
+      "action": "auto-fix",
       "review_scope": "source"
     }
   ],
   "reviewed_paths": [
     "scripts/tahuti_goal_runner.py",
-    "scripts/tahuti_pane_card.py",
-    "scripts/tahuti_agent_pane.py",
-    "scripts/tahuti_aoe.py",
-    "scripts/tahuti_avatar.py",
-    "scripts/tahuti_choice_presenter.py",
-    "scripts/tahuti_stop.py",
-    "scripts/send_to_chat.py",
-    "tests/test_tahuti_pane_card.py",
-    "tests/test_tahuti_aoe.py",
-    "tests/test_tahuti_agent_pane.py",
+    "scripts/voice_bridge.py",
+    "tests/conftest.py",
+    "tests/test_quiet_terminals.py",
+    "tests/test_voice_bridge.py",
     "tests/test_tahuti_goal_runner.py",
-    "tests/test_ocr_fixes.py",
-    "tests/test_round4_fixes.py",
-    "tests/test_round5_fixes.py",
-    "tests/test_clean_install_regressions.py",
-    "tests/test_install_consistency.py",
-    "tests/test_tahuti_avatar_box.py",
-    "tests/test_headless_mode.py",
-    "tests/test_setup_panel.py",
-    "test_headless_mode.py"
+    "tests/test_consumer_approval_security.py",
+    "scripts/tahuti_avatar.py"
   ],
-  "tested": [],
-  "testing_summary": "No tests executed during review. Review focused on source code inspection and test quality analysis.",
+  "tested": [
+    "tests/test_tahuti_goal_runner.py::test_approval_box_always_saves_a_grant",
+    "tests/test_consumer_approval_security.py::test_always_verdict_saves_resource_specific_grant",
+    "tests/test_quiet_terminals.py",
+    "tests/test_voice_bridge.py::test_stt_uses_the_next_whisper_model_when_groq_rate_limits",
+    "tests/test_voice_bridge.py::test_stt_fails_cleanly_when_every_model_is_rate_limited",
+    "tests/test_voice_bridge.py::test_stt_does_not_fall_back_on_errors_other_than_rate_limits"
+  ],
+  "testing_summary": "All three user-intent changes verified: (1) 'always' saves grants in _write_file_tool, _gate_desktop_action, and start-approval path; (2) quiet terminal fixtures prevent real windows; (3) voice bridge falls back to whisper-large-v3 on Groq 429 only. One latent bug found: _request_approval_tool (4th call site) doesn't handle 'always'. All relevant tests pass (78/78). Known stale fixture failure in test_c1_c2_slash_accuracy.py is expected per user intent.",
   "risk_level": "medium",
-  "risk_rationale": "The implementation of the two main features (session approvals and AOE supervision) appears functionally correct and matches the user intent. However, multiple newly added test files violate the test-quality rule by using source-content-only assertions (AST parsing, raw substring checks). Additionally, a test encodes behavior that contradicts the stated intent ('always' grants). These are not runtime bugs but represent technical debt in the test suite that should be addressed.",
+  "risk_rationale": "The change implements three user-requested fixes correctly with tests, but a 4th approval call site (_request_approval_tool) was overlooked and would misbehave if the approval UI ever returns 'always'. The docstring there is also misleading. Risk is medium because the bug is latent (UI doesn't return 'always' currently) but the inconsistency violates the stated 'always saves a grant' invariant.",
   "risk_scope": "source-or-external"
 }
