@@ -44,7 +44,9 @@ class FakeAoe:
         if args[:2] == ("session", "capture"):
             return subprocess.CompletedProcess(args, 0, self.capture_out, "")
         if args[:1] == ("ps",):
-            return subprocess.CompletedProcess(args, 0, "SESSION  STATE\n33b583ba  idle\n", "")
+            return subprocess.CompletedProcess(
+                args, 0, "SESSION  STATE\n33b583ba  idle\n", ""
+            )
         raise AssertionError(f"unexpected aoe call {args}")
 
 
@@ -94,7 +96,9 @@ def test_unknown_session_is_said_plainly(fake):
 def test_empty_name_never_reaches_aoe(fake):
     with pytest.raises(aoe.AoeError):
         aoe.resolve("  ")
-    assert fake.calls == []  # `aoe session show` with no name would guess the wrong pane
+    assert (
+        fake.calls == []
+    )  # `aoe session show` with no name would guess the wrong pane
 
 
 def test_missing_aoe_binary_is_said_plainly(monkeypatch):
@@ -111,8 +115,14 @@ def test_missing_aoe_binary_is_said_plainly(monkeypatch):
 
 def test_send_goes_through_the_verified_sender(fake, monkeypatch):
     sent = []
-    monkeypatch.setattr(aoe.send_to_chat, "send", lambda sid, msg: sent.append((sid, msg)) or "sent and submitted")
-    assert aoe.send("Review chat", "please review voice_bridge.py") == "sent and submitted"
+    monkeypatch.setattr(
+        aoe.send_to_chat,
+        "send",
+        lambda sid, msg: sent.append((sid, msg)) or "sent and submitted",
+    )
+    assert (
+        aoe.send("Review chat", "please review voice_bridge.py") == "sent and submitted"
+    )
     assert sent == [(SID, "please review voice_bridge.py")]
 
 
@@ -134,7 +144,11 @@ def test_wait_waits_for_the_start_before_waiting_for_the_end(fake):
 
 @pytest.mark.parametrize(
     ("status", "said"),
-    [("idle", "finished"), ("waiting", "waiting on someone"), ("error", "hit an error")],
+    [
+        ("idle", "finished"),
+        ("waiting", "waiting on someone"),
+        ("error", "hit an error"),
+    ],
 )
 def test_wait_says_which_way_it_ended(fake, status, said):
     fake.status = status
@@ -184,15 +198,21 @@ def test_read_of_an_empty_pane_says_so(fake):
 def test_show_opens_the_pane_view_only(fake, monkeypatch):
     opened = []
     monkeypatch.setenv("DISPLAY", ":0")
-    monkeypatch.setattr(aoe.send_to_chat, "tmux_session_for", lambda sid: "aoe_Review_33b583ba")
+    monkeypatch.setattr(
+        aoe.send_to_chat, "tmux_session_for", lambda sid: "aoe_Review_33b583ba"
+    )
     monkeypatch.setattr(subprocess, "Popen", lambda cmd, **kw: opened.append(cmd))
     assert aoe.show("Review chat") == "Here's Review chat, view only."
-    assert "tmux attach-session -r -t =aoe_Review_33b583ba" in opened[0][-1]  # -r: it cannot type
+    assert (
+        "tmux attach-session -r -t =aoe_Review_33b583ba" in opened[0][-1]
+    )  # -r: it cannot type
 
 
 def test_show_without_a_screen_gives_the_command(fake, monkeypatch):
     monkeypatch.delenv("DISPLAY", raising=False)
-    monkeypatch.setattr(aoe.send_to_chat, "tmux_session_for", lambda sid: "aoe_Review_33b583ba")
+    monkeypatch.setattr(
+        aoe.send_to_chat, "tmux_session_for", lambda sid: "aoe_Review_33b583ba"
+    )
     assert "tmux attach-session -r -t =aoe_Review_33b583ba" in aoe.show("Review chat")
 
 
@@ -222,8 +242,12 @@ def test_the_goal_runner_hands_the_pane_the_hint(monkeypatch):
     import tahuti_goal_runner as runner
 
     seen = []
-    monkeypatch.setattr(runner.tahuti_agent_pane, "ask", lambda text, **k: seen.append(text) or "ok")
+    monkeypatch.setattr(
+        runner.tahuti_agent_pane, "ask", lambda text, **k: seen.append(text) or "ok"
+    )
     runner._call_pane_agent("open a session and run a code review", 0.0)
     runner._call_pane_agent("what's the weather", 0.0)
-    assert "tahuti_aoe.py" in seen[0] and seen[0].startswith("open a session and run a code review")
+    assert "tahuti_aoe.py" in seen[0] and seen[0].startswith(
+        "open a session and run a code review"
+    )
     assert seen[1] == "what's the weather"  # other goals are untouched

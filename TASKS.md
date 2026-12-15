@@ -23,8 +23,9 @@
 - [ ] **First-run onboarding** — one-time guided card sequence (RT-dictation, Guide legend,
   View keyboard, "slash help"); building blocks exist in `tahuti_choice_presenter.py`/`tahuti_nudge.py`.
 - [ ] **README screenshots** — avatar + approval card + slash-help card as real screenshots.
-- [ ] **Quoted-speech fence** — transcripts quoting an action ("it keeps opening YouTube")
-  must never become tool calls (design task; see handoff 2026-11-02).
+- [x] **Quoted-speech fence** — transcripts quoting an action ("it keeps opening YouTube")
+  must never become tool calls (design task; see handoff 2026-11-02). Implemented in
+  `tahuti_goal_runner.py:_is_described_action` (2026-12-15).
 - [ ] **Skills registry** — `~/.sensei/skills` is empty; scaffolding real skills lights up
   the Tahuti↔Sensei handshake.
 

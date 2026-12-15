@@ -1,1 +1,113 @@
-{"summary": "Fix misleading comment in tahuti_pane_card.py: 'always' verdicts are session-only, not never persisted"}
+{
+  "findings": [
+    {
+      "id": "DOC-1",
+      "severity": "warning",
+      "file": "RELEASES.md",
+      "line": 8,
+      "description": "Stale release note claimed session approvals behave as single-call ('once') with no state recorded, causing re-prompts. Actually fixed in this change: session approvals are now remembered across goals for 8 hours (TAHUTI_SESSION_TTL_S) via in-memory cache.",
+      "action": "auto-fix",
+      "category": "documentation"
+    },
+    {
+      "id": "DOC-2",
+      "severity": "info",
+      "file": "TASKS.md",
+      "line": 26,
+      "description": "Task 'Quoted-speech fence' was marked as pending but has been implemented in tahuti_goal_runner.py:_is_described_action (2026-12-15).",
+      "action": "auto-fix",
+      "category": "documentation"
+    },
+    {
+      "id": "LINT-1",
+      "severity": "warning",
+      "file": "tests/test_consumer_approval_security.py",
+      "line": 3,
+      "description": "Unused import 'json' (F401)",
+      "action": "auto-fix",
+      "category": "lint"
+    },
+    {
+      "id": "LINT-2",
+      "severity": "warning",
+      "file": "tests/test_tahuti_pane_card.py",
+      "line": 97,
+      "description": "Blank line contains whitespace (W293)",
+      "action": "auto-fix",
+      "category": "lint"
+    },
+    {
+      "id": "LINT-3",
+      "severity": "warning",
+      "file": "tests/test_tahuti_pane_card.py",
+      "line": 100,
+      "description": "Blank line contains whitespace (W293)",
+      "action": "auto-fix",
+      "category": "lint"
+    },
+    {
+      "id": "FMT-1",
+      "severity": "info",
+      "file": "scripts/tahuti_aoe.py",
+      "line": 1,
+      "description": "Black formatting applied (7 files reformatted)",
+      "action": "auto-fix",
+      "category": "lint"
+    },
+    {
+      "id": "FMT-2",
+      "severity": "info",
+      "file": "scripts/tahuti_pane_card.py",
+      "line": 1,
+      "description": "Black formatting applied",
+      "action": "auto-fix",
+      "category": "lint"
+    },
+    {
+      "id": "FMT-3",
+      "severity": "info",
+      "file": "tests/test_consumer_approval_security.py",
+      "line": 1,
+      "description": "Black formatting applied",
+      "action": "auto-fix",
+      "category": "lint"
+    },
+    {
+      "id": "FMT-4",
+      "severity": "info",
+      "file": "tests/test_tahuti_agent_pane.py",
+      "line": 1,
+      "description": "Black formatting applied",
+      "action": "auto-fix",
+      "category": "lint"
+    },
+    {
+      "id": "FMT-5",
+      "severity": "info",
+      "file": "tests/test_tahuti_aoe.py",
+      "line": 1,
+      "description": "Black formatting applied",
+      "action": "auto-fix",
+      "category": "lint"
+    },
+    {
+      "id": "FMT-6",
+      "severity": "info",
+      "file": "tests/test_tahuti_goal_runner.py",
+      "line": 1,
+      "description": "Black formatting applied",
+      "action": "auto-fix",
+      "category": "lint"
+    },
+    {
+      "id": "FMT-7",
+      "severity": "info",
+      "file": "tests/test_tahuti_pane_card.py",
+      "line": 1,
+      "description": "Black formatting applied",
+      "action": "auto-fix",
+      "category": "lint"
+    }
+  ],
+  "summary": "Fixed stale docs (RELEASES.md session approvals, TASKS.md quoted-speech fence) and applied ruff/black lint fixes"
+}

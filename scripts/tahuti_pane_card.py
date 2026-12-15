@@ -159,7 +159,10 @@ def main(argv: list[str]) -> int:
     verdict = present(card)
     if verdict is None:
         return fallback(card, reads)
-    if verdict in ("session", "always"):  # both are session-only (session file with TTL), never grants.json
+    if verdict in (
+        "session",
+        "always",
+    ):  # both are session-only (session file with TTL), never grants.json
         remember(key)
         print("reads" if reads else "once", flush=True)
     elif verdict == "once":

@@ -136,7 +136,9 @@ def test_stuck_pane_is_restarted_and_new_goal_answered(monkeypatch):
 
     monkeypatch.setattr(pane, "ask", ask)
     monkeypatch.setattr(pane, "stuck_for", lambda: 80000.0)
-    monkeypatch.setattr(pane, "restart", lambda: calls.__setitem__("restart", calls["restart"] + 1))
+    monkeypatch.setattr(
+        pane, "restart", lambda: calls.__setitem__("restart", calls["restart"] + 1)
+    )
     text, *_ = runner._call_pane_agent("kick my master ai session", time.time())
     assert calls["restart"] == 1
     assert "stuck for about 22 hours" in text and text.endswith("Kicked it.")

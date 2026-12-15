@@ -21,7 +21,9 @@ CLOUD_A = (
 )
 CLOUD_A_OTHER_TERM = CLOUD_A.replace("RUN git -C ~/a log", "READ ~/notes.txt")
 CLOUD_B = CLOUD_A.replace("nvidia/nemotron:free", "other/provider")
-RUN_CARD = "▍ Run a command\n\n  $ git log --oneline -10\n\n  Read-only: nothing will change."
+RUN_CARD = (
+    "▍ Run a command\n\n  $ git log --oneline -10\n\n  Read-only: nothing will change."
+)
 EDIT_CARD = "▍ Change a file\n\n  ~/a.py\n\n  Only the lines marked + and - change."
 
 
@@ -45,7 +47,9 @@ def _run(monkeypatch, capsys, text, verdict, *flags):
 
 
 def test_session_keys_scope_what_a_yes_covers():
-    assert card.session_key(CLOUD_A, False) == card.session_key(CLOUD_A_OTHER_TERM, False)
+    assert card.session_key(CLOUD_A, False) == card.session_key(
+        CLOUD_A_OTHER_TERM, False
+    )
     assert card.session_key(CLOUD_A, False) != card.session_key(CLOUD_B, False)
     assert card.session_key(RUN_CARD, True) == "reads::any"
     # anything else is only the identical card, whitespace and case aside
@@ -94,10 +98,10 @@ def test_always_is_treated_as_session_and_never_a_grant(monkeypatch, capsys, tmp
     # Point the session file to a temp location so we don't touch the real ~/.tahuti/
     session_file = tmp_path / "session_approvals.json"
     monkeypatch.setattr(card, "SESSION_FILE", session_file)
-    
+
     assert _run(monkeypatch, capsys, EDIT_CARD, "always")[0] == "once"
     assert card.covered(card.session_key(EDIT_CARD, False))
-    
+
     # The pane card never writes to grants.json - only the goal runner does
     # Verify no grants.json was created anywhere under our temp path
     grants_files = list(tmp_path.rglob("grants.json"))

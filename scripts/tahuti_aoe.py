@@ -78,7 +78,8 @@ def _aoe(*args: str, timeout: float = 30) -> subprocess.CompletedProcess:
 
 def resolve(name: str) -> dict:
     """The session's details, or AoeError. An empty name is refused: `aoe session show`
-    with no name guesses from the caller's own tmux, which here would be the wrong pane."""
+    with no name guesses from the caller's own tmux, which here would be the wrong pane.
+    """
     name = (name or "").strip()
     if not name:
         raise AoeError("which session? give its id or title")
@@ -114,16 +115,32 @@ def wait(name: str, timeout_s: float = 100) -> str:
     info = resolve(name)
     sid, title = info["id"], info.get("title") or name
     # Ignore the answer: a session that never shows "running" is just already finished.
-    _aoe("session", "wait", sid, "--until", "running",
-         "--timeout", str(START_WAIT_S * 1000), timeout=START_WAIT_S + 10)
+    _aoe(
+        "session",
+        "wait",
+        sid,
+        "--until",
+        "running",
+        "--timeout",
+        str(START_WAIT_S * 1000),
+        timeout=START_WAIT_S + 10,
+    )
     ms = max(1, int(timeout_s * 1000))
-    cmd = ["session", "wait", sid, *[a for s in ENDED for a in ("--until", s)],
-           "--timeout", str(ms)]
+    cmd = [
+        "session",
+        "wait",
+        sid,
+        *[a for s in ENDED for a in ("--until", s)],
+        "--timeout",
+        str(ms),
+    ]
     r = _aoe(*cmd, timeout=timeout_s + 15)
     if r.returncode == 0:
         state = resolve(sid).get("status", "idle")
         if state == "waiting":
-            return f"{title} stopped and is waiting on someone -- read it to see what for."
+            return (
+                f"{title} stopped and is waiting on someone -- read it to see what for."
+            )
         if state == "error":
             return f"{title} hit an error -- read it to see what."
         return f"{title} is finished and idle -- read it for the result."
@@ -138,7 +155,9 @@ def read(name: str, lines: int = 80) -> str:
     info = resolve(name)
     r = _aoe("session", "capture", info["id"], "--strip-ansi", "-n", str(max(1, lines)))
     if r.returncode != 0:
-        raise AoeError(f"I couldn't read {name}: {(r.stderr or r.stdout).strip()[:120]}")
+        raise AoeError(
+            f"I couldn't read {name}: {(r.stderr or r.stdout).strip()[:120]}"
+        )
     text = "\n".join(ln.rstrip() for ln in r.stdout.splitlines()).strip()
     if len(text) > READ_CHARS:
         text = "...\n" + text[-READ_CHARS:]

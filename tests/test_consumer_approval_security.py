@@ -1,7 +1,5 @@
 """Consumer approval-scope regression tests; all side effects are stubbed."""
 
-import json
-
 import tahuti_goal_runner as runner
 
 
@@ -53,7 +51,9 @@ def test_always_verdict_is_treated_as_session_no_grant(monkeypatch, tmp_path):
 def test_existing_grant_still_works(monkeypatch, tmp_path):
     """A pre-existing 'always' grant (from older behavior) still auto-approves."""
     grants = tmp_path / "grants.json"
-    grants.write_text('{"patterns":{"tahuti:open_url:background:example.com":"always"}}')
+    grants.write_text(
+        '{"patterns":{"tahuti:open_url:background:example.com":"always"}}'
+    )
     monkeypatch.setattr(runner, "GRANTS_FILE", grants)
     calls = []
     monkeypatch.setattr(

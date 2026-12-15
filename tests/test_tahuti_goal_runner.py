@@ -473,7 +473,9 @@ def test_session_verdict_carries_across_goals(monkeypatch):
     calls = _counting_presenter(monkeypatch, "session")
     key = "tahuti:slash:git"
     assert runner._present_approval(key, "show commits", goal_id="g1") == "session"
-    assert runner._present_approval(key, "show commits again", goal_id="g2") == "session"
+    assert (
+        runner._present_approval(key, "show commits again", goal_id="g2") == "session"
+    )
     assert len(calls) == 1
 
 
