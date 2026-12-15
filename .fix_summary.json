@@ -1,1 +1,1 @@
-{"summary": "Fixed test_tahuti_pane_card.py to be hermetic by using tmp_path instead of real home directory"}
+{"summary": "Fix misleading comment in tahuti_pane_card.py: 'always' verdicts are session-only, not never persisted"}
