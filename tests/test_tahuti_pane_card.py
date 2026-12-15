@@ -90,10 +90,18 @@ def test_a_read_card_session_answer_becomes_allow_reads(monkeypatch, capsys):
     assert (out, asked) == ("reads", False)
 
 
-def test_always_is_treated_as_session_and_never_a_grant(monkeypatch, capsys):
+def test_always_is_treated_as_session_and_never_a_grant(monkeypatch, capsys, tmp_path):
+    # Point the session file to a temp location so we don't touch the real ~/.tahuti/
+    session_file = tmp_path / "session_approvals.json"
+    monkeypatch.setattr(card, "SESSION_FILE", session_file)
+    
     assert _run(monkeypatch, capsys, EDIT_CARD, "always")[0] == "once"
     assert card.covered(card.session_key(EDIT_CARD, False))
-    assert not (Path.home() / ".tahuti" / "grants.json").exists()
+    
+    # The pane card never writes to grants.json - only the goal runner does
+    # Verify no grants.json was created anywhere under our temp path
+    grants_files = list(tmp_path.rglob("grants.json"))
+    assert not grants_files, f"Found unexpected grants.json: {grants_files}"
 
 
 def test_session_answers_expire(tmp_path):

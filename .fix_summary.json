@@ -1,1 +1,1 @@
-{"summary": "Wired STOP button in run card to call tahuti_stop.stop()"}
+{"summary": "Fixed test_tahuti_pane_card.py to be hermetic by using tmp_path instead of real home directory"}

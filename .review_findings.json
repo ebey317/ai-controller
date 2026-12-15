@@ -1,0 +1,45 @@
+{
+  "findings": [
+    {
+      "id": "F1",
+      "severity": "warning",
+      "file": "tests/test_tahuti_pane_card.py",
+      "line": 96,
+      "description": "Test `test_always_is_treated_as_session_and_never_a_grant` asserts that `grants.json` doesn't exist in the user's actual home directory (`Path.home() / \".tahuti\" / \"grants.json\"`). However, the pane card (`tahuti_pane_card.py`) never writes to `grants.json` - it only writes to `session_approvals.json`. The `grants.json` file is created by the goal runner (`tahuti_goal_runner.py`), not by the pane card. The test is checking the wrong path and asserting on something outside the code under test's control. The pane card's behavior is correct: \"always\" verdict is treated as \"session\" and remembered in the session file only, never persisted to grants.json.",
+      "action": "auto-fix",
+      "review_scope": "source"
+    }
+  ],
+  "reviewed_paths": [
+    "scripts/tahuti_goal_runner.py",
+    "scripts/tahuti_pane_card.py",
+    "scripts/tahuti_agent_pane.py",
+    "scripts/tahuti_aoe.py",
+    "scripts/tahuti_choice_presenter.py",
+    "scripts/tahuti_stop.py",
+    "scripts/send_to_chat.py",
+    "scripts/tahuti_approval_presenter.py",
+    "tests/test_tahuti_pane_card.py",
+    "tests/test_tahuti_aoe.py",
+    "tests/test_tahuti_goal_runner.py",
+    "tests/test_consumer_approval_security.py",
+    "tests/test_slash_review_fixes.py",
+    "tests/test_ocr_fixes.py",
+    "tests/test_round5_fixes.py",
+    "tests/test_tahuti_choice_presenter_stop_button.py"
+  ],
+  "tested": [
+    "tests/test_tahuti_goal_runner.py",
+    "tests/test_tahuti_aoe.py",
+    "tests/test_consumer_approval_security.py",
+    "tests/test_slash_review_fixes.py",
+    "tests/test_ocr_fixes.py",
+    "tests/test_round5_fixes.py",
+    "tests/test_tahuti_choice_presenter_stop_button.py",
+    "tests/test_tahuti_pane_card.py"
+  ],
+  "testing_summary": "All tests pass except for one test bug in test_tahuti_pane_card.py::test_always_is_treated_as_session_and_never_a_grant which asserts on the user's actual home directory grants.json file (created by goal runner, not pane card). The pane card correctly treats \"always\" as \"session\" and never writes to grants.json. 548 tests passed, 7 skipped (missing deps), 1 failed (test bug).",
+  "risk_level": "low",
+  "risk_rationale": "The implementation correctly addresses both user intent items: (1) approval-card flood fix with session approvals remembered for 8 hours scoped to identical requests, and (2) AOE session supervision with tahuti_aoe.py providing list/send/wait/read/show commands. All previously identified concurrency bugs (_turn_private, _write_file_tool scoped keys, _save_conversation_turn race) are fixed. The only issue is a test bug asserting on the wrong file path.",
+  "risk_scope": "source-or-external"
+}
