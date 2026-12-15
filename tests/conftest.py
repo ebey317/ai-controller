@@ -91,10 +91,14 @@ def quiet_terminal_dir(tmp_path_factory):
     for name in QUIET_TERMINALS:
         stand_in = folder / name
         stand_in.write_text("#!/bin/sh\nexit 0\n")
-        stand_in.chmod(stand_in.stat().st_mode | stat.S_IXUSR | stat.S_IXGRP | stat.S_IXOTH)
+        stand_in.chmod(
+            stand_in.stat().st_mode | stat.S_IXUSR | stat.S_IXGRP | stat.S_IXOTH
+        )
     return folder
 
 
 @pytest.fixture(autouse=True)
 def _no_real_terminal_windows(monkeypatch, quiet_terminal_dir):
-    monkeypatch.setenv("PATH", f"{quiet_terminal_dir}{os.pathsep}{os.environ.get('PATH', '')}")
+    monkeypatch.setenv(
+        "PATH", f"{quiet_terminal_dir}{os.pathsep}{os.environ.get('PATH', '')}"
+    )
