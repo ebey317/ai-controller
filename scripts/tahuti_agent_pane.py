@@ -21,6 +21,7 @@ PROFILE = "tahuti"
 AGENT_DIR = Path.home() / ".tahuti" / "agent"
 PROFILE_DIR = Path.home() / ".master_ai_profiles" / PROFILE
 MASTER_AI = Path.home() / "scripts" / "master_ai.py"
+CARD_PROGRAM = Path(__file__).resolve().parent / "tahuti_pane_card.py"
 BOOT_TIMEOUT_S = 90.0
 # 2026-12-13: a job whose approval card was closed (or never shown) waits in
 # the pane forever, and every later goal bounced with "I'm still on your last
@@ -88,6 +89,9 @@ def _prepare_profile() -> None:
 def _command() -> str:
     run = (
         f"env MASTER_AI_PROFILE={PROFILE} MASTER_AI_AGENT_DIR={shlex.quote(str(AGENT_DIR))} "
+        # Tahuti's own one-box card (session memory) instead of Master AI's
+        # once-only one. See tahuti_pane_card.py.
+        f"MASTER_AI_APPROVAL_CARD={shlex.quote(str(CARD_PROGRAM))} "
         f"/usr/bin/python3 {shlex.quote(str(MASTER_AI))}"
     )
     # Same restart loop as the main Sensei: 99 is a deliberate quit.

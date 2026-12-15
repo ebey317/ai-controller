@@ -3376,6 +3376,54 @@ def _escalation_forget(goal_id: str) -> None:
             _ESCALATION_STATE.pop(goal_id, None)
 
 
+# "Always for this session" (2026-12-15): the box's button promised the whole
+# session but the answer died with the goal, so one prompt could raise ten
+# cards. A "session" verdict is now remembered across goals, in memory only
+# (never written to grants.json), and expires after _SESSION_TTL_S so a
+# runner that stays up for days cannot carry an old yes forever. 0 turns it off.
+try:
+    _SESSION_TTL_S = float(os.environ.get("TAHUTI_SESSION_TTL_S", "28800"))  # 8h
+except ValueError:
+    _SESSION_TTL_S = 28800.0
+_SESSION_APPROVALS: dict[str, float] = {}  # session key -> time.monotonic() expiry
+_CATEGORY_KEY = re.compile(r"tahuti:[a-z_]+:background")
+
+
+def _session_key(pattern_key: str, description: str) -> str:
+    """What a session approval is remembered under.
+
+    A resource-specific key (a host, a file path, a slash command) already
+    names what the operator approved. A bare category key such as
+    ``tahuti:run:background`` does not, so it is tied to the exact words of
+    the request -- otherwise one yes to "run the backup" would also cover
+    every later "run ...".
+    """
+    if _CATEGORY_KEY.fullmatch(pattern_key):
+        return f"{pattern_key}::{' '.join((description or '').lower().split())}"
+    return pattern_key
+
+
+def _session_covers(pattern_key: str, description: str) -> bool:
+    key = _session_key(pattern_key, description)
+    with _ESCALATION_LOCK:
+        expiry = _SESSION_APPROVALS.get(key)
+        if expiry is None:
+            return False
+        if time.monotonic() >= expiry:
+            del _SESSION_APPROVALS[key]
+            return False
+        return True
+
+
+def _session_remember(pattern_key: str, description: str) -> None:
+    if _SESSION_TTL_S <= 0:
+        return
+    with _ESCALATION_LOCK:
+        _SESSION_APPROVALS[_session_key(pattern_key, description)] = (
+            time.monotonic() + _SESSION_TTL_S
+        )
+
+
 def _box_timeout_seconds() -> float:
     try:
         import tahuti_avatar
@@ -3497,6 +3545,14 @@ def _present_approval(
     unavailable the goal stops escalating entirely. Escalation is
     bounded, quick to fail, and the runner moves to the next goal.
     """
+    # A session approval needs no box, so it is checked before the per-goal
+    # state (which also remembers "the box is unavailable").
+    if _session_covers(pattern_key, description):
+        logger.info(
+            "approval for %s already approved for this session; not re-presenting",
+            pattern_key,
+        )
+        return "session"
     hit, cached = _escalation_cached(goal_id, pattern_key)
     if hit:
         logger.info(
@@ -3507,6 +3563,8 @@ def _present_approval(
         return cached
     outcome = _run_presenter(pattern_key, description, extra)
     _escalation_record(goal_id, pattern_key, outcome)
+    if outcome == "session":
+        _session_remember(pattern_key, description)
     return outcome
 
 

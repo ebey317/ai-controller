@@ -83,6 +83,17 @@ def _stub_meta_key(monkeypatch):
     monkeypatch.setattr(runner, "META_KEY", "fake-key-long-enough-for-the-check")
 
 
+@pytest.fixture(autouse=True)
+def _clean_approval_memory():
+    """Approval answers live in module memory (per goal and per session);
+    keep tests from leaking them into each other."""
+    runner._SESSION_APPROVALS.clear()
+    runner._ESCALATION_STATE.clear()
+    yield
+    runner._SESSION_APPROVALS.clear()
+    runner._ESCALATION_STATE.clear()
+
+
 # ──────────────────────────────────────────────────────────────────────
 # Read-only file tools
 # ──────────────────────────────────────────────────────────────────────
@@ -438,10 +449,71 @@ def test_present_approval_maps_avatar_verdicts(tmp_path, monkeypatch):
             encoding="utf-8",
         )
         monkeypatch.setattr(runner, "_PRESENTER", stub)
+        runner._SESSION_APPROVALS.clear()  # this test checks mapping, not memory
         assert runner._present_approval("tahuti:run:background", "run it") == expected
+    runner._SESSION_APPROVALS.clear()
     stub.write_text("print('garbage')\n", encoding="utf-8")
     monkeypatch.setattr(runner, "_PRESENTER", stub)
     assert runner._present_approval("tahuti:run:background", "run it") is None
+
+
+def _counting_presenter(monkeypatch, verdict):
+    calls = []
+
+    def fake(pattern_key, description, extra):
+        calls.append((pattern_key, description))
+        return verdict
+
+    monkeypatch.setattr(runner, "_run_presenter", fake)
+    return calls
+
+
+def test_session_verdict_carries_across_goals(monkeypatch):
+    """One 'Always for this session' answer stops the cards for later goals."""
+    calls = _counting_presenter(monkeypatch, "session")
+    key = "tahuti:slash:git"
+    assert runner._present_approval(key, "show commits", goal_id="g1") == "session"
+    assert runner._present_approval(key, "show commits again", goal_id="g2") == "session"
+    assert len(calls) == 1
+
+
+def test_once_and_deny_are_not_remembered(monkeypatch):
+    for verdict in ("once", "deny"):
+        runner._SESSION_APPROVALS.clear()
+        runner._ESCALATION_STATE.clear()
+        calls = _counting_presenter(monkeypatch, verdict)
+        runner._present_approval("tahuti:slash:git", "x", goal_id="g1")
+        runner._present_approval("tahuti:slash:git", "x", goal_id="g2")
+        assert len(calls) == 2, verdict
+
+
+def test_session_for_a_category_key_covers_only_the_same_request(monkeypatch):
+    """A yes to 'run the backup' must not cover a later, different 'run ...'."""
+    calls = _counting_presenter(monkeypatch, "session")
+    key = "tahuti:run:background"
+    runner._present_approval(key, "Run the backup", goal_id="g1")
+    runner._present_approval(key, "  run   THE backup ", goal_id="g2")  # same words
+    assert len(calls) == 1
+    runner._present_approval(key, "Run rm -rf the downloads", goal_id="g3")
+    assert len(calls) == 2
+
+
+def test_session_approval_expires(monkeypatch):
+    calls = _counting_presenter(monkeypatch, "session")
+    key = "tahuti:slash:git"
+    runner._present_approval(key, "x", goal_id="g1")
+    for k in list(runner._SESSION_APPROVALS):
+        runner._SESSION_APPROVALS[k] = runner.time.monotonic() - 1  # already expired
+    runner._present_approval(key, "x", goal_id="g2")
+    assert len(calls) == 2
+
+
+def test_session_approval_never_touches_the_grants_file(tmp_path, monkeypatch):
+    grants = tmp_path / "grants.json"
+    monkeypatch.setattr(runner, "GRANTS_FILE", grants)
+    _counting_presenter(monkeypatch, "session")
+    runner._present_approval("tahuti:slash:git", "x", goal_id="g1")
+    assert not grants.exists()
 
 
 def test_present_approval_headless_has_no_card(monkeypatch):
