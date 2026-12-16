@@ -632,6 +632,8 @@ _CASUAL_EMOJIS = ["👋🏿", "☕", "😊", "✌🏿️", "🙌🏿", "🤙🏿
 # Fitzpatrick type-6 (dark) skin tone modifier for hand/person emojis.
 # Face emojis (😊, 😎, etc.) do not support skin tones in Unicode.
 _SKIN_TONE = "🏿"
+# All five Fitzpatrick modifiers (U+1F3FB..U+1F3FF): light to dark.
+_FITZPATRICK = {chr(c) for c in range(0x1F3FB, 0x1F400)}
 _TONEABLE_BASES = {
     "\U0001f44b",  # 👋🏿 waving hand
     "\u270c",  # ✌🏿 victory hand
@@ -655,13 +657,17 @@ def _apply_skin_tone(emoji: str) -> str:
         ch = chars[i]
         if ch in _TONEABLE_BASES:
             out.append(ch)
+            j = i + 1
+            # Already toned (the maps hold pre-toned emoji like \ud83d\udc4b\ud83c\udfff)? Keep exactly one tone,
+            # never add a second: a lone extra modifier renders as a loose colored box.
+            while j < len(chars) and chars[j] in _FITZPATRICK:  # swallow ALL existing tones (even doubled)
+                j += 1
             out.append(_SKIN_TONE)
             # Keep any emoji-variation selector after the tone.
-            if i + 1 < len(chars) and chars[i + 1] == "\ufe0f":
+            if j < len(chars) and chars[j] == "\ufe0f":
                 out.append("\ufe0f")
-                i += 2
-                continue
-            i += 1
+                j += 1
+            i = j
             continue
         out.append(ch)
         i += 1
@@ -680,6 +686,60 @@ def _casual_emoji_boost(text: str) -> str:
     return f"{text} {random.choice(_CASUAL_EMOJIS)}"
 
 
+# Casual mode: an emoji next to EVERY matching word (position/cap/words come from the editable
+# ~/.config/ai-controller/emoji_keywords.json — see emoji_inline.py). Re-read when the file changes.
+try:
+    import emoji_inline as _emoji_inline
+except Exception:  # never let a styling module break dictation
+    _emoji_inline = None
+_INLINE_STATE = {"mtime": None, "data": None}
+
+
+def _inline_config():
+    path = _emoji_inline.USER_PATH
+    try:
+        mtime = path.stat().st_mtime
+    except OSError:
+        mtime = None
+    if _INLINE_STATE["data"] is None or mtime != _INLINE_STATE["mtime"]:
+        _INLINE_STATE["data"] = _emoji_inline.load()
+        try:
+            _INLINE_STATE["mtime"] = path.stat().st_mtime
+        except OSError:
+            _INLINE_STATE["mtime"] = None
+    return _INLINE_STATE["data"]
+
+
+def _apply_replacements(text: str, mode: str) -> str:
+    """Filtered words (see "replace" in emoji_keywords.json) become an emoji and the word is removed.
+    Runs before any style, so a word can never leak through cursive/bold/etc. Pro mode stays raw."""
+    if _emoji_inline is None:
+        return text
+    try:
+        cfg = _inline_config()
+        if mode in cfg.replace_modes and cfg.replace:
+            return _emoji_inline.replace_words(text, cfg.replace, random)[0]
+    except Exception:
+        pass
+    return text
+
+
+def _casual_text(text: str) -> str:
+    """Lowercase, then put emoji by every keyword. Old end-of-sentence behavior is the fallback."""
+    lowered = text.lower()
+    if _emoji_inline is not None:
+        try:
+            cfg = _inline_config()
+            out, n = _emoji_inline.add_inline(lowered, cfg.words, random, cfg.max_per_text, cfg.position,
+                                                cfg.replace_emoji)
+            if n:
+                return out
+        except Exception:
+            pass
+    return _casual_emoji_boost(_add_emojis(lowered))
+
+
+
 def _transform_text(text: str, mode: str) -> str:
     """Apply style to transcript based on active mode.
 
@@ -690,6 +750,9 @@ def _transform_text(text: str, mode: str) -> str:
     """
     if mode == "pro":
         return text
+    text = _apply_replacements(text, mode)
+    if mode == "casual":
+        return _casual_text(text)
     text = _add_emojis(text)
     if mode == "bubbly":
         # 2026-09-07: was _to_italic() -- sans-serif italic, not cursive at
@@ -701,8 +764,6 @@ def _transform_text(text: str, mode: str) -> str:
         # known gaps for B/E/F/H/I/L/M/R and e/g/o. It just was never
         # wired into the mode dispatch.
         text = _to_cursive(text)
-    elif mode == "casual":
-        text = _casual_emoji_boost(text.lower())
     elif mode == "bold":
         text = _to_bold(text)
     elif mode == "big":

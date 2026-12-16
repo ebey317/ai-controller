@@ -1,0 +1,13778 @@
+{
+"settings": {
+"max_per_text": 0,
+"position": "before",
+"replace_modes": [
+"casual",
+"bubbly",
+"bold",
+"big"
+],
+"_note": "max_per_text 0 = an emoji for EVERY matching word. position: before | after | mix. replace_modes = modes where the 'replace' rules run (pro stays raw)."
+},
+"replace": [
+{
+"name": "n-word, any spelling -> ninja (word removed)",
+"patterns": [
+"\\bn+[i1!y]+g{2,}(?:[aeu]+r?h?|et)?(?:'?[sz])*\\b"
+],
+"emoji": [
+"🥷"
+]
+},
+{
+"name": "bullshit -> bull + smiling poo (word removed); listed BEFORE the plain s-word rule",
+"patterns": [
+"\\bbull[\\s-]?sh[i1!]+t(?:s|ty|ting|ted|ter|ters)?\\b"
+],
+"emoji": [
+"🐂💩"
+]
+},
+{
+"name": "s-word -> smiling poo (word removed)",
+"patterns": [
+"\\bsh[i1!]+t(?:s|ty|ting|ted|head|heads|show)?\\b"
+],
+"emoji": [
+"💩"
+]
+},
+{
+"name": "female dog",
+"patterns": [
+"\\bb[i1!]tch(?:es|y|ing|ed)?\\b"
+],
+"emoji": [
+"🐕",
+"🐩"
+]
+},
+{
+"name": "dike/dyke: a ditch or embankment holding water",
+"patterns": [
+"\\bd[iy]kes?\\b"
+],
+"emoji": [
+"🌊",
+"💧",
+"🏞️"
+]
+},
+{
+"name": "stud: a two-by-four in a wall frame",
+"patterns": [
+"\\bstuds?\\b"
+],
+"emoji": [
+"🪵",
+"📏",
+"🪚"
+]
+},
+{
+"name": "fagot/faggot: a bundle of sticks (and, in British use, a cigarette)",
+"patterns": [
+"\\bf[a@]gg?[o0i]ts?\\b"
+],
+"emoji": [
+"🪵",
+"🚬"
+]
+},
+{
+"name": "fag: a cigarette",
+"patterns": [
+"\\bfags?\\b"
+],
+"emoji": [
+"🚬"
+]
+},
+{
+"name": "f-word family incl. motherfucker -> cursing face",
+"patterns": [
+"\\b(?:mother[\\s-]?)?f+u+c+k(?:s|ed|er|ers|ing|in'?|head|heads|wit|face)?\\b"
+],
+"emoji": [
+"🤬"
+]
+},
+{
+"name": "c-word -> speak-no-evil monkey",
+"patterns": [
+"\\bc+u+n+t(?:s|y)?\\b"
+],
+"emoji": [
+"🙊"
+]
+},
+{
+"name": "cracker: the snack",
+"patterns": [
+"\\bcrackers?\\b"
+],
+"emoji": [
+"🍪"
+]
+},
+{
+"name": "ass / asshole: the donkey",
+"patterns": [
+"\\bass(?:es)?\\b",
+"\\bass[\\s-]?holes?\\b"
+],
+"emoji": [
+"🫏"
+]
+},
+{
+"name": "cock: the rooster",
+"patterns": [
+"\\bcocks?\\b"
+],
+"emoji": [
+"🐓"
+]
+},
+{
+"name": "pussy: the cat",
+"patterns": [
+"\\bpuss(?:y|ies)\\b"
+],
+"emoji": [
+"🐱"
+]
+},
+{
+"name": "dick: a detective",
+"patterns": [
+"\\bdicks?\\b"
+],
+"emoji": [
+"🕵️"
+]
+},
+{
+"name": "prick: a thorn",
+"patterns": [
+"\\bpricks?\\b"
+],
+"emoji": [
+"🌵"
+]
+},
+{
+"name": "piss: liquid",
+"patterns": [
+"\\bpiss(?:ed|es|ing)?\\b"
+],
+"emoji": [
+"💦"
+]
+},
+{
+"name": "crap -> poo",
+"patterns": [
+"\\bcrap(?:s|py|ping)?\\b"
+],
+"emoji": [
+"💩"
+]
+},
+{
+"name": "damn / goddamn -> cursing face",
+"patterns": [
+"\\b(?:god[\\s-]?)?damn(?:ed|it)?\\b"
+],
+"emoji": [
+"🤬"
+]
+},
+{
+"name": "hell: fire",
+"patterns": [
+"\\bhell\\b"
+],
+"emoji": [
+"🔥"
+]
+},
+{
+"name": "whore / slut / twat -> speak-no-evil monkey",
+"patterns": [
+"\\bwhores?\\b",
+"\\bsluts?\\b",
+"\\btwats?\\b"
+],
+"emoji": [
+"🙊"
+]
+}
+],
+"words": {
+"abacus": [
+"🧮"
+],
+"abc": [
+"🔤"
+],
+"abcd": [
+"🔠",
+"🔡"
+],
+"absolutely": [
+"👊"
+],
+"absorbing": [
+"🧽"
+],
+"acceptable": [
+"🉑"
+],
+"access": [
+"♿️"
+],
+"accident": [
+"🫗"
+],
+"accordion": [
+"🪗"
+],
+"accounting": [
+"🧾"
+],
+"act": [
+"🤹"
+],
+"action": [
+"🎬️"
+],
+"active": [
+"🤸"
+],
+"actor": [
+"🎭️"
+],
+"actress": [
+"🎭️"
+],
+"address": [
+"📢"
+],
+"adhesive": [
+"🩹"
+],
+"adhesive bandage": [
+"🩹"
+],
+"admiration": [
+"🥹"
+],
+"admission": [
+"🎟️",
+"🎫"
+],
+"admission tickets": [
+"🎟️"
+],
+"adorable": [
+"🩷"
+],
+"adorbs": [
+"🐶",
+"💘",
+"💞",
+"😘"
+],
+"adore": [
+"🥰"
+],
+"adult": [
+"👨",
+"👩",
+"👴",
+"👵",
+"🧑",
+"🧓"
+],
+"aerial": [
+"🚡"
+],
+"aerial tramway": [
+"🚡"
+],
+"aeroplane": [
+"✈️",
+"🛩️",
+"🛫",
+"🛬"
+],
+"aesculapius": [
+"⚕️"
+],
+"afraid": [
+"😨"
+],
+"africa": [
+"🌍️"
+],
+"afro": [
+"🦱",
+"🪮"
+],
+"age": [
+"🔞"
+],
+"agree": [
+"👊",
+"💯"
+],
+"agreement": [
+"🤝"
+],
+"ai": [
+"🤖",
+"🧠"
+],
+"aid": [
+"🦻",
+"⛑️",
+"🩼"
+],
+"air": [
+"🪟"
+],
+"airplane": [
+"✈️",
+"🛩️",
+"🛫",
+"🛬"
+],
+"airplane arrival": [
+"🛬"
+],
+"airplane departure": [
+"🛫"
+],
+"alarm": [
+"⏰️",
+"🚨"
+],
+"alarm clock": [
+"⏰️"
+],
+"alces": [
+"🫎"
+],
+"alcohol": [
+"🍷",
+"🍸️",
+"🍹",
+"🍺",
+"🍻"
+],
+"ale": [
+"🍺"
+],
+"alembic": [
+"⚗️"
+],
+"alert": [
+"🚨"
+],
+"alien": [
+"👽️",
+"👾"
+],
+"alien monster": [
+"👾"
+],
+"aliens": [
+"📡",
+"🛸"
+],
+"almond": [
+"🌰"
+],
+"alpaca": [
+"🦙"
+],
+"alpha": [
+"🦁"
+],
+"alphabet": [
+"🔤"
+],
+"alternation": [
+"〽️"
+],
+"amazed": [
+"😳"
+],
+"amazement": [
+"🫢"
+],
+"amazing": [
+"🤩"
+],
+"amble": [
+"🚶"
+],
+"ambulance": [
+"🚑️"
+],
+"american": [
+"🏈"
+],
+"american football": [
+"🏈"
+],
+"americas": [
+"🌎️"
+],
+"amoeba": [
+"🦠"
+],
+"amount": [
+"🈷️",
+"🤏"
+],
+"amphora": [
+"🏺"
+],
+"amulet": [
+"🧿",
+"🪬"
+],
+"amusement": [
+"🎡",
+"🎢",
+"🛝"
+],
+"anatomical": [
+"🫀"
+],
+"anatomical heart": [
+"🫀"
+],
+"anchor": [
+"⚓️",
+"🔱"
+],
+"angel": [
+"👼",
+"😇"
+],
+"angelic": [
+"😇",
+"🪽"
+],
+"angels": [
+"😇"
+],
+"anger": [
+"💢",
+"🗯️",
+"😠",
+"😡",
+"😤"
+],
+"anger symbol": [
+"💢"
+],
+"angle": [
+"📏",
+"📐"
+],
+"angry": [
+"😠",
+"👿",
+"👺",
+"💢",
+"🗯️",
+"😡"
+],
+"angry face": [
+"😠"
+],
+"anguished": [
+"😧"
+],
+"anguished face": [
+"😧"
+],
+"animals": [
+"🐁",
+"🐂",
+"🐄",
+"🐈️",
+"🐕️"
+],
+"ankle": [
+"🦶"
+],
+"annelid": [
+"🪱"
+],
+"anniversary": [
+"💏",
+"💐",
+"💑",
+"💕",
+"💝",
+"💞"
+],
+"annoyed": [
+"😖",
+"🙍"
+],
+"answer": [
+"🟰"
+],
+"ant": [
+"🐜"
+],
+"antarctica": [
+"🐧"
+],
+"antenna": [
+"📡",
+"📶"
+],
+"antenna bars": [
+"📶"
+],
+"anticlockwise": [
+"🔄"
+],
+"antlers": [
+"🫎"
+],
+"anxious": [
+"😰",
+"😟",
+"😥",
+"😨",
+"🫦"
+],
+"ape": [
+"🦧"
+],
+"apocalypse": [
+"🧟"
+],
+"apologize": [
+"🙇🏿"
+],
+"apology": [
+"🙇"
+],
+"applause": [
+"👏"
+],
+"apple": [
+"🍎",
+"🍏",
+"🥧"
+],
+"application": [
+"🈸"
+],
+"appreciate": [
+"🙏"
+],
+"apprehend": [
+"👮"
+],
+"approval": [
+"👏"
+],
+"aquarium": [
+"🪼"
+],
+"aquarius": [
+"♒️",
+"🏺"
+],
+"archer": [
+"♐️",
+"🏹"
+],
+"archery": [
+"🏹"
+],
+"arepa": [
+"🫓"
+],
+"aries": [
+"♈️",
+"🐏"
+],
+"arm": [
+"🦾",
+"💪"
+],
+"army": [
+"🪖"
+],
+"arrest": [
+"👮"
+],
+"arrival": [
+"🛬"
+],
+"arrivals": [
+"🛬"
+],
+"arrived": [
+"🚆",
+"🚈",
+"🛄"
+],
+"arriving": [
+"🛬"
+],
+"arrows": [
+"🔃",
+"🔄"
+],
+"art": [
+"🎨",
+"🎭️",
+"🖼️"
+],
+"articulated": [
+"🚛"
+],
+"articulated lorry": [
+"🚛"
+],
+"artist": [
+"🎨"
+],
+"artist palette": [
+"🎨"
+],
+"arts": [
+"🎭️",
+"🥋"
+],
+"artsy": [
+"🎨"
+],
+"arty": [
+"🎨"
+],
+"ascend": [
+"🪽"
+],
+"ashes": [
+"⚱️"
+],
+"asia": [
+"🌏️"
+],
+"ass": [
+"🫏"
+],
+"assassin": [
+"🥷"
+],
+"asterisk": [
+"*️",
+"✳️"
+],
+"astonished": [
+"😲"
+],
+"astonished face": [
+"😲"
+],
+"astronomy": [
+"⭐️"
+],
+"atheist": [
+"⚛️"
+],
+"athletic": [
+"⛹️",
+"👟"
+],
+"athletics": [
+"🎽",
+"🤾"
+],
+"atm": [
+"🏧"
+],
+"atm sign": [
+"🏧"
+],
+"atom": [
+"⚛️"
+],
+"atom symbol": [
+"⚛️"
+],
+"attraction": [
+"🧲"
+],
+"aubergine": [
+"🍆"
+],
+"australia": [
+"🌏️",
+"🐨"
+],
+"auto": [
+"🛺"
+],
+"auto rickshaw": [
+"🛺"
+],
+"automated": [
+"🏧"
+],
+"automobile": [
+"🚗",
+"🚘️",
+"🛻"
+],
+"autumn": [
+"🍂",
+"🥮"
+],
+"aviation": [
+"🪽"
+],
+"avocado": [
+"🥑"
+],
+"award": [
+"🎖️",
+"🏅"
+],
+"awe": [
+"🫢"
+],
+"awesome": [
+"🤩",
+"🎉",
+"👌",
+"👏",
+"😃",
+"😎",
+"😛"
+],
+"awful": [
+"😔",
+"😞",
+"😢"
+],
+"awk": [
+"😬"
+],
+"awkward": [
+"😐️",
+"😑",
+"😬",
+"😳",
+"😶"
+],
+"aww": [
+"🥹"
+],
+"axe": [
+"🪓"
+],
+"baa": [
+"🐑"
+],
+"babe": [
+"💏",
+"💑"
+],
+"babies": [
+"🍼",
+"👶"
+],
+"babooshka": [
+"🪆"
+],
+"baboushka": [
+"🪆"
+],
+"babushka": [
+"🪆"
+],
+"baby": [
+"👶",
+"🍼",
+"🐤",
+"🐥",
+"👼",
+"🚼️"
+],
+"baby angel": [
+"👼"
+],
+"baby bottle": [
+"🍼"
+],
+"baby chick": [
+"🐤"
+],
+"baby symbol": [
+"🚼️"
+],
+"back arrow": [
+"🔙"
+],
+"backhand": [
+"👆️",
+"👇️",
+"👈️",
+"👉️",
+"🤚"
+],
+"backpack": [
+"🎒"
+],
+"backpacking": [
+"🎒",
+"🥾"
+],
+"bacon": [
+"🥓",
+"🐖",
+"🐷"
+],
+"bacteria": [
+"🦠",
+"🧫"
+],
+"bactrian": [
+"🐫"
+],
+"bad": [
+"👎🏿",
+"👎️",
+"🦹"
+],
+"badge": [
+"📛"
+],
+"badger": [
+"🦡"
+],
+"badminton": [
+"🏸"
+],
+"bae": [
+"👫",
+"👬",
+"👭",
+"💏",
+"💑",
+"😍"
+],
+"bag": [
+"👝",
+"💰️",
+"🎒",
+"👜",
+"🛍️",
+"🧳"
+],
+"bagel": [
+"🥯"
+],
+"baggage": [
+"🛄",
+"🛅"
+],
+"baggage claim": [
+"🛄"
+],
+"bags": [
+"🛍️",
+"🫩",
+"🛄"
+],
+"baguette": [
+"🥖"
+],
+"baguette bread": [
+"🥖"
+],
+"bait": [
+"🪤"
+],
+"bakery": [
+"🥯",
+"🧁"
+],
+"balance": [
+"⚖️",
+"♎️",
+"🤹"
+],
+"balance scale": [
+"⚖️"
+],
+"balancing": [
+"🤹"
+],
+"bald": [
+"🦲",
+"👴"
+],
+"ballet": [
+"🩰",
+"🥿"
+],
+"ballet shoes": [
+"🩰"
+],
+"balloon": [
+"🎈",
+"💬",
+"💭",
+"🗨️",
+"🗯️"
+],
+"ballot": [
+"🗳️",
+"☑️"
+],
+"ballpoint": [
+"🖊️"
+],
+"bamboo": [
+"🎍",
+"🐼"
+],
+"banana": [
+"🍌",
+"🐒",
+"🐵"
+],
+"band": [
+"🪈"
+],
+"bandage": [
+"🩹",
+"🤕"
+],
+"bandana": [
+"🧕"
+],
+"bang": [
+"❕️",
+"❗️",
+"❣️"
+],
+"bangbang": [
+"‼️"
+],
+"banjo": [
+"🪕"
+],
+"bank": [
+"🏦",
+"🏧",
+"💰️",
+"💱",
+"💳️",
+"💴"
+],
+"banknote": [
+"💴",
+"💵",
+"💶",
+"💷",
+"💸"
+],
+"banner": [
+"🎋"
+],
+"bar chart": [
+"📊"
+],
+"barbell": [
+"🏋️"
+],
+"barber": [
+"💈",
+"💇"
+],
+"barber pole": [
+"💈"
+],
+"bare": [
+"🪾"
+],
+"barefoot": [
+"👣"
+],
+"barf": [
+"🤮"
+],
+"bargain": [
+"🉐"
+],
+"barrel": [
+"🍯"
+],
+"barren": [
+"🪾"
+],
+"barrier": [
+"🚧"
+],
+"bars": [
+"📶"
+],
+"baseball": [
+"⚾️",
+"🧢"
+],
+"basket": [
+"🧺"
+],
+"basketball": [
+"🏀",
+"⛹️"
+],
+"bat": [
+"🦇",
+"🏏",
+"🏓"
+],
+"bath": [
+"🛀",
+"🛁"
+],
+"bathing": [
+"👙",
+"🧼",
+"🩱",
+"🩲",
+"🩳"
+],
+"bathroom": [
+"🚹️",
+"🚺️",
+"🚻",
+"🚽",
+"🚾",
+"🪥"
+],
+"bathtub": [
+"🛁",
+"🛀"
+],
+"battery": [
+"🔋",
+"🪫"
+],
+"bawling": [
+"😭"
+],
+"bday": [
+"🎂",
+"🥳"
+],
+"beach with umbrella": [
+"🏖️"
+],
+"beacon": [
+"🚨"
+],
+"bead": [
+"🧿"
+],
+"beads": [
+"📿"
+],
+"beaming": [
+"😁"
+],
+"beans": [
+"🫘",
+"🫛"
+],
+"beanstalk": [
+"🫛"
+],
+"bear": [
+"🐻",
+"🧸",
+"🍯",
+"🐨"
+],
+"beard": [
+"🧔"
+],
+"bearded": [
+"🧔"
+],
+"bearer": [
+"♒️",
+"⛎️",
+"🐍"
+],
+"beast": [
+"💪"
+],
+"beat": [
+"🪘",
+"🫀"
+],
+"beating": [
+"💓"
+],
+"beating heart": [
+"💓"
+],
+"beauty": [
+"🌹",
+"👄",
+"💇",
+"🪷"
+],
+"beaver": [
+"🦫"
+],
+"beckon": [
+"🫴"
+],
+"bed": [
+"🛏️",
+"🛌",
+"😴"
+],
+"bedtime": [
+"😴",
+"🛌",
+"🥱"
+],
+"bee": [
+"🐝"
+],
+"beer": [
+"🍺",
+"🍻",
+"🫚"
+],
+"beer mug": [
+"🍺"
+],
+"beet": [
+"🫜"
+],
+"beetle": [
+"🪲",
+"🐞"
+],
+"befuddled": [
+"😕"
+],
+"beg": [
+"🙇",
+"🙏"
+],
+"begging": [
+"🥺"
+],
+"beginner": [
+"🔰"
+],
+"believe": [
+"😮"
+],
+"bell": [
+"🔔",
+"🔕",
+"🛎️",
+"🫑",
+"🎐"
+],
+"bell pepper": [
+"🫑"
+],
+"bell with slash": [
+"🔕"
+],
+"bellhop": [
+"🛎️"
+],
+"bellhop bell": [
+"🛎️"
+],
+"belly": [
+"🫃",
+"🫄"
+],
+"bench": [
+"💪"
+],
+"bent": [
+"🦵",
+"🧢"
+],
+"bento": [
+"🍱"
+],
+"bento box": [
+"🍱"
+],
+"berries": [
+"🍒",
+"🫐"
+],
+"berry": [
+"🍓",
+"🫐"
+],
+"bestest": [
+"💜"
+],
+"bestie": [
+"👫",
+"👬",
+"👭",
+"👯"
+],
+"bet": [
+"👌",
+"💰️"
+],
+"beverage": [
+"☕️",
+"🧃",
+"🍵",
+"🍶",
+"🍷"
+],
+"beverage box": [
+"🧃"
+],
+"bewilder": [
+"🤦"
+],
+"bff": [
+"👥",
+"👫",
+"👬",
+"👭",
+"👯"
+],
+"biceps": [
+"💪"
+],
+"bicycle": [
+"🚲️",
+"🚳",
+"🚴",
+"🚵"
+],
+"bicycles": [
+"🚳"
+],
+"bicyclist": [
+"🚴",
+"🚵"
+],
+"bike": [
+"🔐",
+"🚲️",
+"🚳",
+"🚴",
+"🚵"
+],
+"biking": [
+"🚴",
+"🚵"
+],
+"bikini": [
+"👙"
+],
+"bilberry": [
+"🫐"
+],
+"bill": [
+"💴",
+"💵",
+"💶",
+"💷",
+"💸"
+],
+"billed": [
+"🧢"
+],
+"billed cap": [
+"🧢"
+],
+"billiard": [
+"🎱"
+],
+"billion": [
+"💰️",
+"💲",
+"💷",
+"💸"
+],
+"billionaire": [
+"🚤"
+],
+"bin": [
+"🚮"
+],
+"biohazard": [
+"☣️"
+],
+"biologist": [
+"🧫",
+"🧬"
+],
+"biology": [
+"🧫"
+],
+"bird": [
+"🐦️",
+"🐓",
+"🐔",
+"🐣",
+"🐤",
+"🐥"
+],
+"birdie": [
+"🏌️",
+"🏸"
+],
+"birth": [
+"🍼"
+],
+"birthday": [
+"🎂",
+"🎉",
+"🎁",
+"🎈",
+"💐",
+"🥳"
+],
+"birthday cake": [
+"🎂"
+],
+"bison": [
+"🦬"
+],
+"bisque": [
+"🦞"
+],
+"bit": [
+"🤏"
+],
+"bite": [
+"🦟",
+"🫦"
+],
+"biting": [
+"🫦"
+],
+"biting lip": [
+"🫦"
+],
+"black circle": [
+"⚫️"
+],
+"black flag": [
+"🏴"
+],
+"black heart": [
+"🖤"
+],
+"black large square": [
+"⬛️"
+],
+"black medium square": [
+"◼️"
+],
+"black nib": [
+"✒️"
+],
+"black small square": [
+"▪️"
+],
+"black square button": [
+"🔲"
+],
+"blades": [
+"🛼"
+],
+"blame": [
+"😞",
+"😠",
+"😨"
+],
+"blank": [
+"😐️",
+"😶"
+],
+"bleed": [
+"🩸"
+],
+"bless": [
+"⛪️"
+],
+"blessed": [
+"😇",
+"🙏"
+],
+"blind": [
+"🦮",
+"🦯"
+],
+"bloated": [
+"🫃",
+"🫄"
+],
+"block": [
+"🫷",
+"🫸"
+],
+"blond": [
+"👱"
+],
+"blood": [
+"🩸",
+"🅰️",
+"🅱️",
+"🅾️",
+"🆎",
+"🧛"
+],
+"bloom": [
+"🪻"
+],
+"blossom": [
+"🌼",
+"🌸",
+"🌷"
+],
+"blouse": [
+"👚"
+],
+"blow": [
+"🌬️",
+"🍃"
+],
+"blowfish": [
+"🐡"
+],
+"blowing": [
+"😘"
+],
+"blown": [
+"🤯"
+],
+"blue book": [
+"📘"
+],
+"blue circle": [
+"🔵"
+],
+"blue heart": [
+"💙"
+],
+"blue square": [
+"🟦"
+],
+"blueberries": [
+"🫐"
+],
+"blueberry": [
+"🫐"
+],
+"bluebonnet": [
+"🪻"
+],
+"blush": [
+"😊",
+"😚"
+],
+"boar": [
+"🐗"
+],
+"board": [
+"🎬️",
+"🛹"
+],
+"boat": [
+"🚣",
+"🛥️",
+"⛴️",
+"⛵️",
+"🚢",
+"🚤"
+],
+"boba": [
+"🧋"
+],
+"bodybuilder": [
+"🏋️",
+"💪"
+],
+"bok": [
+"🥬"
+],
+"bollywood": [
+"🎥"
+],
+"bolt": [
+"🔩"
+],
+"bomb": [
+"💣️",
+"💥"
+],
+"bone": [
+"🦴",
+"🍖",
+"☠️",
+"🍗"
+],
+"bones": [
+"🦴",
+"🩻"
+],
+"boo": [
+"👻"
+],
+"book": [
+"📚️"
+],
+"bookbag": [
+"🎒"
+],
+"bookkeeping": [
+"🧾"
+],
+"bookmark": [
+"🔖",
+"📑"
+],
+"bookmark tabs": [
+"📑"
+],
+"books": [
+"📚️"
+],
+"boom": [
+"🎆",
+"🎇",
+"👊",
+"💣️",
+"💥"
+],
+"boomerang": [
+"🪃"
+],
+"boot": [
+"👢",
+"🥾"
+],
+"booze": [
+"🍷",
+"🍸️",
+"🍹",
+"🍺",
+"🍻"
+],
+"bored": [
+"😐️",
+"💅",
+"😒",
+"😔",
+"🥱",
+"🫩"
+],
+"born": [
+"🍼"
+],
+"boss": [
+"😏"
+],
+"bottle": [
+"🍼",
+"🍾",
+"🧴",
+"🍶"
+],
+"bottoms": [
+"🍻"
+],
+"boulder": [
+"🪨"
+],
+"bouncing": [
+"⛹️"
+],
+"bouquet": [
+"💐"
+],
+"bow": [
+"🏹",
+"🎁",
+"🙇",
+"🙏"
+],
+"bow and arrow": [
+"🏹"
+],
+"bowing": [
+"🙇"
+],
+"bowl": [
+"🍜",
+"🥣",
+"🏈"
+],
+"bowl with spoon": [
+"🥣"
+],
+"bowling": [
+"🎳"
+],
+"boxing": [
+"🥊"
+],
+"boxing glove": [
+"🥊"
+],
+"boys": [
+"👬"
+],
+"brachiosaurus": [
+"🦕"
+],
+"brain": [
+"🧠"
+],
+"brainy": [
+"🤓"
+],
+"branch": [
+"🪹",
+"🪺"
+],
+"branches": [
+"🪾"
+],
+"brb": [
+"🔜"
+],
+"bread": [
+"🍞",
+"🥖",
+"🥐",
+"🥪",
+"🥯",
+"🫓"
+],
+"break": [
+"💔",
+"🔔"
+],
+"breakfast": [
+"🍳"
+],
+"breaky": [
+"🍴"
+],
+"breast": [
+"🤱"
+],
+"breath": [
+"🫁"
+],
+"breathe": [
+"🫁"
+],
+"brew": [
+"🫖"
+],
+"brick": [
+"🧱"
+],
+"bricks": [
+"🧱"
+],
+"bridge": [
+"🌉"
+],
+"bridge at night": [
+"🌉"
+],
+"briefcase": [
+"💼"
+],
+"briefs": [
+"🩲"
+],
+"bright": [
+"🔆",
+"☀️",
+"🌝",
+"🌞",
+"😎"
+],
+"bright button": [
+"🔆"
+],
+"brightness": [
+"🔅",
+"🔆"
+],
+"bro": [
+"👊",
+"👨",
+"💪",
+"😎"
+],
+"broadband": [
+"🛜"
+],
+"broccoli": [
+"🥦"
+],
+"broken": [
+"💔"
+],
+"broken heart": [
+"💔"
+],
+"brontosaurus": [
+"🦕"
+],
+"bronze": [
+"🥉"
+],
+"broom": [
+"🧹"
+],
+"brothers": [
+"👬"
+],
+"brown": [
+"🟤",
+"🟫",
+"🤎",
+"👞",
+"🥾"
+],
+"brown circle": [
+"🟤"
+],
+"brown heart": [
+"🤎"
+],
+"brown square": [
+"🟫"
+],
+"brr": [
+"🧥"
+],
+"bruh": [
+"👊"
+],
+"brush": [
+"🪥"
+],
+"bubble": [
+"🗨️",
+"🗯️",
+"🧋",
+"💬",
+"💭",
+"🫧"
+],
+"bubble tea": [
+"🧋"
+],
+"bubbles": [
+"🫧"
+],
+"bucket": [
+"🪣"
+],
+"buckingham": [
+"💂"
+],
+"buddhism": [
+"🪷"
+],
+"buddhist": [
+"☸️"
+],
+"buffalo": [
+"🐃",
+"🦬"
+],
+"bug": [
+"🐛",
+"🪲",
+"🦗"
+],
+"build": [
+"🛠️",
+"🏗️",
+"👷",
+"📲"
+],
+"building construction": [
+"🏗️"
+],
+"bulb": [
+"💡"
+],
+"bull": [
+"♉️",
+"🎯",
+"🐂"
+],
+"bullet": [
+"🚅"
+],
+"bullet train": [
+"🚅"
+],
+"bullseye": [
+"🎯"
+],
+"bumblebee": [
+"🐝"
+],
+"bump": [
+"👊"
+],
+"bundle": [
+"🧣",
+"🧥"
+],
+"bunny": [
+"👯",
+"🐇",
+"🐰"
+],
+"buoy": [
+"🛟"
+],
+"burger": [
+"🍔"
+],
+"burgers": [
+"🥬"
+],
+"burn": [
+"🔥",
+"🪼"
+],
+"burp": [
+"🫧"
+],
+"burrito": [
+"🌯"
+],
+"burro": [
+"🫏"
+],
+"bury": [
+"🪏"
+],
+"bus": [
+"🚌",
+"🚍️",
+"🚏",
+"🚋",
+"🚎",
+"🚐"
+],
+"bus stop": [
+"🚏"
+],
+"business": [
+"🈺",
+"🕴️"
+],
+"busstop": [
+"🚏"
+],
+"bust": [
+"👤",
+"👥"
+],
+"bust in silhouette": [
+"👤"
+],
+"busts": [
+"👥"
+],
+"busts in silhouette": [
+"👥"
+],
+"butter": [
+"🧈"
+],
+"buttercup": [
+"🌼"
+],
+"butterflies": [
+"😟"
+],
+"butterfly": [
+"🦋"
+],
+"bye": [
+"👋🏿",
+"👋"
+],
+"cab": [
+"🚕",
+"🚖"
+],
+"cabbage": [
+"🥦",
+"🥬"
+],
+"cabbie": [
+"🚕",
+"🚖"
+],
+"cabinet": [
+"🗄️"
+],
+"cable": [
+"🚠",
+"🚡"
+],
+"cableway": [
+"🚠"
+],
+"caboose": [
+"🚂"
+],
+"cactus": [
+"🌵"
+],
+"caddy": [
+"🏌️"
+],
+"cafe": [
+"☕️"
+],
+"caffeine": [
+"☕️"
+],
+"cake": [
+"🍰",
+"🍥",
+"🎂",
+"🥮"
+],
+"calculation": [
+"🧮"
+],
+"calculator": [
+"🧮"
+],
+"calendar": [
+"📅",
+"📆",
+"🗓️"
+],
+"call me hand": [
+"🤙"
+],
+"calm": [
+"😌",
+"🪷"
+],
+"camcorder": [
+"📹️"
+],
+"camel": [
+"🐪",
+"🐫"
+],
+"camera": [
+"📷️",
+"🎥",
+"📸",
+"📹️",
+"🎦",
+"🤳"
+],
+"camera with flash": [
+"📸"
+],
+"camping": [
+"🏕️",
+"⛺️",
+"🥾"
+],
+"cancel": [
+"✖️",
+"❌️"
+],
+"cancer": [
+"♋️",
+"🦀"
+],
+"candelabrum": [
+"🕎"
+],
+"candle": [
+"🕯️"
+],
+"candlestick": [
+"🕎"
+],
+"candy": [
+"🍬",
+"🍫",
+"🍭",
+"🪅"
+],
+"cane": [
+"🦯",
+"🩼"
+],
+"canned": [
+"🥫"
+],
+"canned food": [
+"🥫"
+],
+"canoe": [
+"🛶",
+"🚣"
+],
+"cantaloupe": [
+"🍈"
+],
+"cap": [
+"🎓️",
+"🧢",
+"👲"
+],
+"capricorn": [
+"♑️",
+"🐐"
+],
+"capsicum": [
+"🫑"
+],
+"captivated": [
+"🫣"
+],
+"car": [
+"🚗"
+],
+"carbs": [
+"🍞"
+],
+"card file box": [
+"🗃️"
+],
+"card index": [
+"📇"
+],
+"card index dividers": [
+"🗂️"
+],
+"cardiac": [
+"💛"
+],
+"cardinal": [
+"➡️",
+"⬅️",
+"⬆️",
+"⬇️"
+],
+"cardio": [
+"💓"
+],
+"cardiology": [
+"🫀"
+],
+"cards": [
+"🎴"
+],
+"care": [
+"💅"
+],
+"carousel": [
+"🎠"
+],
+"carousel horse": [
+"🎠"
+],
+"carp": [
+"🎏"
+],
+"carp streamer": [
+"🎏"
+],
+"carpenter": [
+"🪚"
+],
+"carpentry": [
+"🪚"
+],
+"carpentry saw": [
+"🪚"
+],
+"carrot": [
+"🥕"
+],
+"cars": [
+"🚍️",
+"🚖",
+"🚘️"
+],
+"cart": [
+"🛒"
+],
+"cartoon": [
+"💭"
+],
+"cartwheel": [
+"🤸"
+],
+"cartwheeling": [
+"🤸"
+],
+"cash": [
+"🏧",
+"💰️",
+"💲",
+"💳️",
+"💷",
+"💸"
+],
+"casino": [
+"🎰"
+],
+"cask": [
+"🪣"
+],
+"casserole": [
+"🥘"
+],
+"castle": [
+"🏰",
+"🏯"
+],
+"casual": [
+"👕",
+"👖"
+],
+"cat": [
+"🐱",
+"🐈️",
+"😸",
+"😹",
+"😺",
+"😻"
+],
+"cat face": [
+"🐱"
+],
+"catch": [
+"🤾",
+"🪝",
+"🫴"
+],
+"cats": [
+"🐈️"
+],
+"caught": [
+"😦"
+],
+"caution": [
+"⚠️"
+],
+"cavities": [
+"🍬"
+],
+"celebrate": [
+"🎈",
+"🎉",
+"🎊",
+"🥂",
+"🥳",
+"🪅"
+],
+"cell": [
+"📱",
+"📲",
+"📳",
+"📴",
+"📵",
+"📶"
+],
+"cemetery": [
+"🪦"
+],
+"censor": [
+"🤬"
+],
+"cereal": [
+"🥣"
+],
+"ceremony": [
+"🎑"
+],
+"cha": [
+"🪇"
+],
+"chai": [
+"☕️"
+],
+"chain": [
+"⛓️"
+],
+"chains": [
+"⛓️"
+],
+"chair": [
+"🪑",
+"💺"
+],
+"champion": [
+"🏆️"
+],
+"championship": [
+"⛹️"
+],
+"champs": [
+"🏆️"
+],
+"changing": [
+"🚼️"
+],
+"chapel": [
+"⛪️",
+"💒"
+],
+"charge": [
+"🈂️",
+"🈚️",
+"🈶",
+"💲",
+"💳️"
+],
+"charm": [
+"🧿"
+],
+"chart": [
+"💹",
+"📈",
+"📉",
+"📊"
+],
+"chart decreasing": [
+"📉"
+],
+"chart increasing": [
+"📈"
+],
+"check": [
+"✅️",
+"☑️",
+"✔️"
+],
+"check mark": [
+"✔️"
+],
+"check mark button": [
+"✅️"
+],
+"checked": [
+"☑️",
+"✅️",
+"✔️",
+"🛄"
+],
+"checkered": [
+"🏁"
+],
+"checkmark": [
+"✅️",
+"✔️"
+],
+"cheerful": [
+"😀"
+],
+"cheering": [
+"📣"
+],
+"cheers": [
+"🍻"
+],
+"cheery": [
+"😀"
+],
+"cheese": [
+"🧀",
+"🍕",
+"🪤",
+"🫕"
+],
+"cheese wedge": [
+"🧀"
+],
+"chef": [
+"🔪"
+],
+"chemist": [
+"🧪"
+],
+"chemistry": [
+"⚗️",
+"🧪"
+],
+"chemotherapy": [
+"🦲"
+],
+"chequered": [
+"🏁"
+],
+"chequered flag": [
+"🏁"
+],
+"cherries": [
+"🍒"
+],
+"cherry": [
+"🌸",
+"🍒"
+],
+"cherry blossom": [
+"🌸"
+],
+"chess": [
+"♟️"
+],
+"chess pawn": [
+"♟️"
+],
+"chest": [
+"🧰"
+],
+"chestnut": [
+"🌰"
+],
+"chevron": [
+"🔰"
+],
+"chick": [
+"🐣",
+"🐤",
+"🐥"
+],
+"chicken": [
+"🐔",
+"🍗"
+],
+"chickpea": [
+"🧆"
+],
+"children crossing": [
+"🚸"
+],
+"chilling": [
+"😎"
+],
+"chime": [
+"🎐"
+],
+"chin": [
+"🤔"
+],
+"chinese": [
+"👲"
+],
+"chip": [
+"🔌",
+"🖥️",
+"🍪"
+],
+"chipmunk": [
+"🐿️"
+],
+"chocolate": [
+"🍫",
+"🍪",
+"🫕"
+],
+"chocolate bar": [
+"🍫"
+],
+"choo": [
+"🚆"
+],
+"chop": [
+"💇",
+"🥩",
+"🪓"
+],
+"chopsticks": [
+"🥢",
+"🍜",
+"🥡"
+],
+"choy": [
+"🥬"
+],
+"christ": [
+"✝️"
+],
+"christian": [
+"☦️",
+"⛪️",
+"✝️"
+],
+"christmas": [
+"🎄",
+"🌲",
+"🎁",
+"🎅",
+"🤶"
+],
+"christmas tree": [
+"🎄"
+],
+"chuck": [
+"🤾"
+],
+"church": [
+"⛪️",
+"👼",
+"🔔"
+],
+"cigarette": [
+"🚬"
+],
+"cinco": [
+"🪅"
+],
+"cinema": [
+"🎦",
+"🎞️",
+"🎥",
+"📽️"
+],
+"circled": [
+"Ⓜ️"
+],
+"circled m": [
+"Ⓜ️"
+],
+"circuit": [
+"🔌",
+"🖥️"
+],
+"circuits": [
+"🔌",
+"🖥️"
+],
+"circus": [
+"🎪"
+],
+"circus tent": [
+"🎪"
+],
+"citation": [
+"👮"
+],
+"citrus": [
+"🍊",
+"🍋"
+],
+"cityscape": [
+"🏙️",
+"🌆"
+],
+"cityscape at dusk": [
+"🌆"
+],
+"cl button": [
+"🆑"
+],
+"clack": [
+"🪭"
+],
+"claim": [
+"🛄"
+],
+"clamp": [
+"🗜️"
+],
+"clap": [
+"👏",
+"🪭"
+],
+"clapper": [
+"🎬️"
+],
+"clapper board": [
+"🎬️"
+],
+"clapping hands": [
+"👏"
+],
+"class": [
+"🚲️"
+],
+"classical": [
+"🏛️"
+],
+"classical building": [
+"🏛️"
+],
+"classy": [
+"🧐"
+],
+"claus": [
+"🎅",
+"🤶"
+],
+"claws": [
+"🦞"
+],
+"clay": [
+"🧱"
+],
+"clean": [
+"🧼",
+"🪥",
+"🫧"
+],
+"cleaning": [
+"🧹",
+"🧼",
+"🧽"
+],
+"clearly": [
+"💯"
+],
+"clenched": [
+"✊️",
+"👊"
+],
+"clever": [
+"🤓"
+],
+"climate": [
+"🪸"
+],
+"climb": [
+"🧗",
+"🪜"
+],
+"climber": [
+"🧗"
+],
+"climbing": [
+"🧗"
+],
+"clink": [
+"🍻",
+"🥂"
+],
+"clinking": [
+"🍻",
+"🥂"
+],
+"clinking beer mugs": [
+"🍻"
+],
+"clinking glasses": [
+"🥂"
+],
+"clipboard": [
+"📋️"
+],
+"clockwise": [
+"🔃",
+"🔁",
+"🔂"
+],
+"closed book": [
+"📕"
+],
+"closed umbrella": [
+"🌂"
+],
+"closet": [
+"🚾",
+"🚪"
+],
+"cloud": [
+"☁️",
+"⛅️",
+"⛈️",
+"🌤️",
+"🌥️",
+"🌦️"
+],
+"cloud with lightning": [
+"🌩️"
+],
+"cloud with rain": [
+"🌧️"
+],
+"cloud with snow": [
+"🌨️"
+],
+"cloudy": [
+"⛅️"
+],
+"clover": [
+"🍀"
+],
+"clown": [
+"🤡"
+],
+"clown face": [
+"🤡"
+],
+"club": [
+"♣️",
+"🍷",
+"🍸️",
+"🍹"
+],
+"club suit": [
+"♣️"
+],
+"clubs": [
+"♣️"
+],
+"clue": [
+"🗝️",
+"🧩",
+"🫆"
+],
+"clutch": [
+"👝"
+],
+"clutch bag": [
+"👝"
+],
+"cmon": [
+"🙏"
+],
+"coaster": [
+"🎢"
+],
+"coat": [
+"🧥",
+"🥼"
+],
+"cockroach": [
+"🪳"
+],
+"cocktail": [
+"🍸️",
+"🍹"
+],
+"cocktail glass": [
+"🍸️"
+],
+"coconut": [
+"🥥"
+],
+"code": [
+"💻️",
+"⌨️",
+"🧑‍💻"
+],
+"coding": [
+"💻️",
+"⌨️"
+],
+"coffee": [
+"☕️",
+"🫘"
+],
+"coffin": [
+"⚰️"
+],
+"cog": [
+"⚙️"
+],
+"cogwheel": [
+"⚙️"
+],
+"coin": [
+"🪙",
+"👛"
+],
+"colada": [
+"🍍",
+"🥥"
+],
+"cold face": [
+"🥶"
+],
+"collage": [
+"📌"
+],
+"collar": [
+"👕",
+"👚"
+],
+"collide": [
+"💥"
+],
+"collision": [
+"💥"
+],
+"colorful": [
+"🎨",
+"🦚"
+],
+"comb": [
+"🪮"
+],
+"combat": [
+"🤼"
+],
+"comet": [
+"☄️"
+],
+"comfort": [
+"🫂"
+],
+"comfortable": [
+"👘"
+],
+"comfy": [
+"🥿"
+],
+"compass": [
+"🧭"
+],
+"complete": [
+"✅️"
+],
+"completed": [
+"✅️"
+],
+"complicated": [
+"😥"
+],
+"compress": [
+"🗜️"
+],
+"computer": [
+"💻️",
+"🖥️",
+"⌨️"
+],
+"computer disk": [
+"💽"
+],
+"computer mouse": [
+"🖱️"
+],
+"concentrate": [
+"😣"
+],
+"concentration": [
+"😣"
+],
+"concertina": [
+"🪗"
+],
+"conch": [
+"🐚"
+],
+"condiment": [
+"🧂",
+"🫙"
+],
+"confetti": [
+"🎊"
+],
+"confetti ball": [
+"🎊"
+],
+"confounded": [
+"😖"
+],
+"confounded face": [
+"😖"
+],
+"confused": [
+"😕",
+"😖",
+"🫤"
+],
+"confused face": [
+"😕"
+],
+"confusing": [
+"😕"
+],
+"confusion": [
+"🫤"
+],
+"conga": [
+"🪘"
+],
+"congee": [
+"🥣"
+],
+"congrats": [
+"👏"
+],
+"congratulations": [
+"🎉",
+"㊗️",
+"👏"
+],
+"connectivity": [
+"🛜"
+],
+"consider": [
+"🤔"
+],
+"construction": [
+"🚧",
+"🏗️",
+"👷",
+"🚩"
+],
+"construction worker": [
+"👷"
+],
+"contact": [
+"📡",
+"🔎",
+"🔭"
+],
+"container": [
+"🫙"
+],
+"control": [
+"🎛️",
+"🛂"
+],
+"control knobs": [
+"🎛️"
+],
+"controller": [
+"🎮️"
+],
+"convenience": [
+"🏪"
+],
+"convenience store": [
+"🏪"
+],
+"convoluted": [
+"🥨"
+],
+"cooked": [
+"🍚"
+],
+"cooked rice": [
+"🍚"
+],
+"cookie": [
+"🍪",
+"🥠"
+],
+"cooking": [
+"🍳",
+"🍴",
+"🍽️",
+"🏺",
+"🔪"
+],
+"cool": [
+"😎",
+"🧊",
+"🆒",
+"😛",
+"🪭"
+],
+"cool button": [
+"🆒"
+],
+"cooling": [
+"🪭"
+],
+"cop": [
+"👮"
+],
+"cops": [
+"🚓"
+],
+"copter": [
+"🚁"
+],
+"copyright": [
+"©️"
+],
+"coral": [
+"🪸"
+],
+"cord": [
+"🪢"
+],
+"cork": [
+"🍾"
+],
+"corn": [
+"🌽",
+"🍿"
+],
+"correct": [
+"👊"
+],
+"cosmetics": [
+"💄",
+"💅"
+],
+"cosmetology": [
+"💇"
+],
+"cost": [
+"💰️",
+"😫",
+"😲"
+],
+"couch": [
+"🛋️"
+],
+"couch and lamp": [
+"🛋️"
+],
+"counterclockwise": [
+"🔄"
+],
+"counterpart": [
+"👯"
+],
+"country": [
+"🏠️",
+"🏡"
+],
+"couple": [
+"💑",
+"👫",
+"👬",
+"👭",
+"💏"
+],
+"couple with heart": [
+"💑"
+],
+"court": [
+"⚖️",
+"🏛️"
+],
+"cover": [
+"📔"
+],
+"cow": [
+"🐄",
+"🐮"
+],
+"cow face": [
+"🐮"
+],
+"cowboy": [
+"🤠"
+],
+"cowboy hat face": [
+"🤠"
+],
+"cowgirl": [
+"🤠"
+],
+"cpu": [
+"🧠",
+"⚡️",
+"🔌"
+],
+"crab": [
+"🦀",
+"♋️"
+],
+"cracked": [
+"🔓️"
+],
+"cracker": [
+"🍘"
+],
+"crane": [
+"🏗️"
+],
+"crayon": [
+"🖍️"
+],
+"crazy": [
+"😜",
+"😳",
+"🤪",
+"🫨"
+],
+"cream": [
+"🍦",
+"🍨"
+],
+"creative": [
+"🎨"
+],
+"creature": [
+"🐙",
+"👹",
+"👺",
+"👻",
+"👽️",
+"👾"
+],
+"credentials": [
+"🪪"
+],
+"credit": [
+"💳️"
+],
+"credit card": [
+"💳️"
+],
+"crescent": [
+"☪️",
+"🌒",
+"🌘",
+"🌙",
+"🥐"
+],
+"crescent moon": [
+"🌙"
+],
+"cricket": [
+"🦗",
+"🏏"
+],
+"cricket game": [
+"🏏"
+],
+"crime": [
+"🫆"
+],
+"criminal": [
+"🦹"
+],
+"cringe": [
+"😖"
+],
+"crochet": [
+"🧶"
+],
+"crocodile": [
+"🐊"
+],
+"croissant": [
+"🥐"
+],
+"crook": [
+"🪝"
+],
+"crops": [
+"🌽"
+],
+"cross mark": [
+"❌️"
+],
+"cross mark button": [
+"❎️"
+],
+"crossbones": [
+"☠️"
+],
+"crossed": [
+"⚔️",
+"🎌",
+"🤞",
+"🫰",
+"🔀"
+],
+"crossed fingers": [
+"🤞"
+],
+"crossed flags": [
+"🎌"
+],
+"crossed swords": [
+"⚔️"
+],
+"crossing": [
+"🚸"
+],
+"crown": [
+"👑",
+"🫅",
+"👸",
+"🤴"
+],
+"cruise": [
+"🚣"
+],
+"crush": [
+"🥰"
+],
+"crushed": [
+"💔"
+],
+"crutch": [
+"🩼"
+],
+"cry": [
+"😢",
+"😭",
+"😿",
+"🥹"
+],
+"crying": [
+"😢",
+"😭",
+"😿",
+"😂",
+"😩",
+"😪"
+],
+"crying cat": [
+"😿"
+],
+"crying face": [
+"😢"
+],
+"crystal": [
+"🔮"
+],
+"crystal ball": [
+"🔮"
+],
+"cube": [
+"🧊"
+],
+"cubical": [
+"🏢"
+],
+"cucumber": [
+"🥒"
+],
+"culture": [
+"🧫"
+],
+"cup": [
+"🥤",
+"🍵",
+"🍶",
+"🪠"
+],
+"cup with straw": [
+"🥤"
+],
+"cupcake": [
+"🧁"
+],
+"cupid": [
+"💘",
+"🪉"
+],
+"cupped": [
+"🤲"
+],
+"curious": [
+"🦝"
+],
+"curl": [
+"📃",
+"➰️",
+"➿️"
+],
+"curling": [
+"🥌"
+],
+"curling stone": [
+"🥌"
+],
+"curls": [
+"💪"
+],
+"curly": [
+"➰️",
+"➿️",
+"🦱"
+],
+"curly hair": [
+"🦱"
+],
+"curly loop": [
+"➰️"
+],
+"currency": [
+"💱",
+"💲",
+"💴",
+"💵",
+"💶",
+"💷"
+],
+"currency exchange": [
+"💱"
+],
+"curry": [
+"🍛"
+],
+"curry rice": [
+"🍛"
+],
+"cursing": [
+"🤬"
+],
+"curve": [
+"🪝"
+],
+"curving": [
+"↩️",
+"↪️",
+"⤴️",
+"⤵️"
+],
+"cussing": [
+"🤬"
+],
+"custard": [
+"🍮"
+],
+"customs": [
+"🛃"
+],
+"cut of meat": [
+"🥩"
+],
+"cute": [
+"🩵",
+"🩷"
+],
+"cutlery": [
+"🍴"
+],
+"cutting": [
+"✂️"
+],
+"cya": [
+"👋"
+],
+"cyan": [
+"🩵"
+],
+"cycle": [
+"🚲️",
+"🚴",
+"🚵"
+],
+"cycling": [
+"🚲️"
+],
+"cyclist": [
+"🚲️",
+"🚴",
+"🚵"
+],
+"cyclone": [
+"🌀"
+],
+"cygnet": [
+"🦢"
+],
+"dad": [
+"🧢"
+],
+"dagger": [
+"🗡️"
+],
+"dairy": [
+"🧈"
+],
+"dam": [
+"🦫"
+],
+"dance": [
+"💃",
+"🕺",
+"🩰",
+"🪇",
+"🪩",
+"🪭"
+],
+"dancer": [
+"👯",
+"💃",
+"🕺"
+],
+"dancing": [
+"💃",
+"🕺"
+],
+"dandelion": [
+"🌼"
+],
+"danger": [
+"⚡️"
+],
+"dangerous": [
+"💣️"
+],
+"dango": [
+"🍡"
+],
+"dapper": [
+"😏"
+],
+"dart": [
+"🎯"
+],
+"dash": [
+"〰️",
+"💨"
+],
+"dashing": [
+"💨"
+],
+"dashing away": [
+"💨"
+],
+"data": [
+"📊",
+"💾",
+"📈",
+"📉"
+],
+"date": [
+"📅"
+],
+"daughter": [
+"👧"
+],
+"david": [
+"✡️"
+],
+"daydream": [
+"💭"
+],
+"daze": [
+"🫨"
+],
+"dazed": [
+"😳"
+],
+"deadlift": [
+"🏋️"
+],
+"deadpan": [
+"😐️"
+],
+"deaf": [
+"🧏"
+],
+"deaf person": [
+"🧏"
+],
+"deal": [
+"🤝"
+],
+"death": [
+"☠️",
+"⚰️",
+"⚱️",
+"💀"
+],
+"debug": [
+"🐛",
+"🔍️"
+],
+"deciduous": [
+"🌳"
+],
+"deciduous tree": [
+"🌳"
+],
+"decisions": [
+"💭"
+],
+"decor": [
+"🪴"
+],
+"decorated": [
+"📔"
+],
+"decoration": [
+"🎍",
+"💟"
+],
+"decorative": [
+"📔"
+],
+"decreasing": [
+"📉"
+],
+"deer": [
+"🦌"
+],
+"definitely": [
+"💯"
+],
+"deg": [
+"🪯"
+],
+"deja": [
+"🔄"
+],
+"dejected": [
+"😅",
+"😔",
+"😞"
+],
+"delicious": [
+"🍴",
+"😋"
+],
+"delivering": [
+"📨"
+],
+"delivery": [
+"🚚",
+"📦️",
+"🥡"
+],
+"delivery truck": [
+"🚚"
+],
+"demon": [
+"👿",
+"😈"
+],
+"demonstration": [
+"🪧"
+],
+"denim": [
+"👖"
+],
+"dental": [
+"🪥"
+],
+"dentist": [
+"😬",
+"😷",
+"🦷"
+],
+"department": [
+"🏬"
+],
+"department store": [
+"🏬"
+],
+"departure": [
+"🛫"
+],
+"departures": [
+"🛫"
+],
+"deploy": [
+"🚀"
+],
+"depressed": [
+"🫥"
+],
+"derelict": [
+"🏚️"
+],
+"derelict house": [
+"🏚️"
+],
+"dermatologist": [
+"😷"
+],
+"desert": [
+"🏜️",
+"🏝️",
+"🌵",
+"🐪",
+"🐫"
+],
+"desert island": [
+"🏝️"
+],
+"desktop": [
+"🖥️"
+],
+"desktop computer": [
+"🖥️"
+],
+"detective": [
+"🕵️",
+"🫆"
+],
+"developer": [
+"🧑‍💻",
+"💻️"
+],
+"devil": [
+"👹",
+"👿",
+"😈"
+],
+"dharma": [
+"☸️"
+],
+"diagonal": [
+"🫤"
+],
+"dialog": [
+"💬",
+"🗨️"
+],
+"diamond": [
+"♦️",
+"💠",
+"🔶",
+"🔷",
+"🔸",
+"🔹"
+],
+"diamond suit": [
+"♦️"
+],
+"diaper": [
+"🧷"
+],
+"dice": [
+"🎲"
+],
+"die": [
+"🎲"
+],
+"died": [
+"😔"
+],
+"diesel": [
+"⛽️"
+],
+"diet": [
+"🍎"
+],
+"difficult": [
+"☯️"
+],
+"dig": [
+"🪏"
+],
+"dim": [
+"🔅"
+],
+"dim button": [
+"🔅"
+],
+"dinner": [
+"🍽️",
+"🍴",
+"🐟️"
+],
+"dinosaur": [
+"🦕",
+"🦖"
+],
+"dionysus": [
+"🍇"
+],
+"diplodocus": [
+"🦕"
+],
+"direct": [
+"🎯"
+],
+"disability": [
+"🩼"
+],
+"disappear": [
+"🫠",
+"🫥"
+],
+"disappointed": [
+"😞",
+"😔",
+"😥",
+"🙍",
+"🙎",
+"🫤"
+],
+"disappointed face": [
+"😞"
+],
+"disapproval": [
+"🤨"
+],
+"disbelief": [
+"😳",
+"🤦",
+"🤨",
+"🫢"
+],
+"disc": [
+"🥏"
+],
+"disco": [
+"🪩"
+],
+"discount": [
+"🈹"
+],
+"disease": [
+"🦟",
+"🪰"
+],
+"disgruntled": [
+"🙍"
+],
+"disguise": [
+"🥸"
+],
+"disguised face": [
+"🥸"
+],
+"dish": [
+"🧫",
+"📡"
+],
+"disk": [
+"💽",
+"💾",
+"💿️",
+"📀"
+],
+"dislike": [
+"👎️"
+],
+"dismiss": [
+"🫳"
+],
+"dissolve": [
+"🫠"
+],
+"distraught": [
+"😖"
+],
+"distrust": [
+"🤨"
+],
+"disturbed": [
+"🙍"
+],
+"dive": [
+"🥽"
+],
+"divide": [
+"➗️"
+],
+"dividers": [
+"🗂️"
+],
+"diving": [
+"🤿",
+"🦪"
+],
+"diving mask": [
+"🤿"
+],
+"division": [
+"➗️"
+],
+"diya": [
+"🪔"
+],
+"diya lamp": [
+"🪔"
+],
+"dizzy": [
+"💫",
+"🌀",
+"😵",
+"🥴"
+],
+"djinn": [
+"🧞"
+],
+"dna": [
+"🧬"
+],
+"doctor": [
+"🏥",
+"💉",
+"💊",
+"😷",
+"🥼",
+"🩺"
+],
+"document": [
+"📃",
+"📄",
+"🪪"
+],
+"dodo": [
+"🦤"
+],
+"dog": [
+"🐶",
+"🐕️",
+"🌭",
+"🦮",
+"🐩",
+"🦴"
+],
+"dog face": [
+"🐶"
+],
+"dogs": [
+"🐕️"
+],
+"doll": [
+"🎎",
+"🪆"
+],
+"dollar": [
+"💲",
+"💵",
+"💰️",
+"💸",
+"🪙"
+],
+"dollar banknote": [
+"💵"
+],
+"dolls": [
+"🎎",
+"🪆"
+],
+"dolphin": [
+"🐬"
+],
+"donation": [
+"🩸"
+],
+"done": [
+"✅️"
+],
+"donkey": [
+"🫏"
+],
+"donut": [
+"🍩"
+],
+"doo": [
+"💩"
+],
+"dope": [
+"👌"
+],
+"dot": [
+"💠"
+],
+"dotted": [
+"🔯",
+"🫥"
+],
+"dotted line face": [
+"🫥"
+],
+"double": [
+"‼️",
+"➿️",
+"⏩️",
+"⏪️",
+"⏫️",
+"⏬️"
+],
+"double curly loop": [
+"➿️"
+],
+"double exclamation mark": [
+"‼️"
+],
+"doubt": [
+"🤷",
+"🫤"
+],
+"doubtful": [
+"🫤"
+],
+"doughnut": [
+"🍩"
+],
+"dove": [
+"🕊️"
+],
+"down arrow": [
+"⬇️"
+],
+"downcast": [
+"😓"
+],
+"downtrodden": [
+"🙎"
+],
+"downward": [
+"📉"
+],
+"downwards": [
+"🔽"
+],
+"downwards button": [
+"🔽"
+],
+"dracula": [
+"🧛"
+],
+"dragon": [
+"🐉",
+"🀄️",
+"🐲"
+],
+"dragon face": [
+"🐲"
+],
+"drained": [
+"🪫"
+],
+"dream": [
+"💭"
+],
+"dreams": [
+"🌒",
+"🌜️"
+],
+"dress": [
+"👗",
+"👚",
+"👛",
+"👜",
+"👝",
+"👠"
+],
+"dressage": [
+"🐴"
+],
+"dressed": [
+"👕",
+"👖",
+"👗",
+"👚"
+],
+"dribble": [
+"⛹️"
+],
+"drinking": [
+"🍷",
+"🍸️",
+"🍹",
+"🍺",
+"🍻",
+"🚰"
+],
+"drinks": [
+"🍷",
+"🍸️",
+"🍹",
+"🍺",
+"🍻"
+],
+"drip": [
+"💦",
+"🫟"
+],
+"drive": [
+"🚐",
+"🚕",
+"🚙",
+"🚚",
+"🚛"
+],
+"driving": [
+"🏌️",
+"🚗"
+],
+"dromedary": [
+"🐪"
+],
+"drooling": [
+"🤤"
+],
+"drooling face": [
+"🤤"
+],
+"drop": [
+"🩸",
+"☔️",
+"💧",
+"🫳"
+],
+"drop of blood": [
+"🩸"
+],
+"droplet": [
+"💧",
+"💦"
+],
+"droplets": [
+"💦"
+],
+"dropped": [
+"🫳"
+],
+"drops": [
+"☔️",
+"💦"
+],
+"drought": [
+"🌵",
+"🪾"
+],
+"drove": [
+"🚖",
+"🚘️",
+"🚦"
+],
+"drugs": [
+"💊"
+],
+"drum": [
+"🥁",
+"🛢️",
+"🪘"
+],
+"drumstick": [
+"🍗"
+],
+"drumsticks": [
+"🥁"
+],
+"drunk": [
+"🍹",
+"🥴"
+],
+"dry": [
+"🚱"
+],
+"dua": [
+"🤲"
+],
+"duck": [
+"🦆",
+"🪿"
+],
+"duckling": [
+"🦢"
+],
+"duel": [
+"🤼"
+],
+"dumpling": [
+"🥟"
+],
+"dung": [
+"💩"
+],
+"dunno": [
+"😕",
+"🤷"
+],
+"dupe": [
+"♟️"
+],
+"dusk": [
+"🌆",
+"🌇"
+],
+"dvd": [
+"📀",
+"💿️"
+],
+"dying": [
+"🥀",
+"🥵"
+],
+"dynamite": [
+"🧨"
+],
+"eagle": [
+"🦅"
+],
+"ear": [
+"👂️",
+"🌽",
+"🦻",
+"🌾",
+"👯",
+"🧏"
+],
+"ear of corn": [
+"🌽"
+],
+"earbud": [
+"🎧️"
+],
+"ears": [
+"👂️",
+"🙉"
+],
+"earthquake": [
+"🫨"
+],
+"earthworm": [
+"🪱"
+],
+"east": [
+"➡️"
+],
+"eat": [
+"🍔",
+"🍴",
+"🍽️",
+"😋",
+"🥄"
+],
+"edamame": [
+"🫛"
+],
+"edge": [
+"📏"
+],
+"eek": [
+"😰"
+],
+"egg": [
+"🥚",
+"🍳",
+"🐣",
+"🪺"
+],
+"eggplant": [
+"🍆"
+],
+"eggs": [
+"🪺"
+],
+"eighteen": [
+"🔞"
+],
+"eject": [
+"⏏️"
+],
+"eject button": [
+"⏏️"
+],
+"elderly": [
+"👴",
+"👵",
+"🧓"
+],
+"electric": [
+"🔌",
+"⚡️",
+"💡",
+"🔦",
+"🚃"
+],
+"electric plug": [
+"🔌"
+],
+"electricity": [
+"⚡️",
+"🔌"
+],
+"electronic": [
+"🪫"
+],
+"elegant": [
+"🌹",
+"💃",
+"🕺"
+],
+"elephant": [
+"🐘"
+],
+"elevator": [
+"🛗"
+],
+"eleven": [
+"🕚️",
+"🕦️"
+],
+"elf": [
+"🧝"
+],
+"elk": [
+"🫎"
+],
+"elves": [
+"🧝"
+],
+"email": [
+"📧",
+"✉️",
+"📤️",
+"📥️",
+"📨",
+"📩"
+],
+"embarrass": [
+"🫢",
+"🫣"
+],
+"embarrassed": [
+"😳",
+"🙈",
+"🥹",
+"🫠"
+],
+"emblem": [
+"🔱"
+],
+"embrace": [
+"🫂"
+],
+"embroidery": [
+"🪡"
+],
+"emergency": [
+"🚑️",
+"🚨",
+"🦺"
+],
+"emoji": [
+"🤨"
+],
+"empanada": [
+"🥟"
+],
+"employed": [
+"👔"
+],
+"empty": [
+"🪹",
+"🫗",
+"🫙"
+],
+"empty nest": [
+"🪹"
+],
+"enchantment": [
+"🧝"
+],
+"end arrow": [
+"🔚"
+],
+"energy": [
+"🪫"
+],
+"engaged": [
+"💍"
+],
+"engagement": [
+"💍",
+"💎"
+],
+"engine": [
+"🚒",
+"🚂"
+],
+"enraged": [
+"😡"
+],
+"enraged face": [
+"😡"
+],
+"ensnare": [
+"🪝"
+],
+"entry": [
+"⛔️",
+"🚫"
+],
+"envelope": [
+"✉️",
+"📨",
+"📩",
+"🧧"
+],
+"envelope with arrow": [
+"📩"
+],
+"epic": [
+"😜",
+"😯",
+"😱"
+],
+"equal": [
+"🟰"
+],
+"equality": [
+"🟰"
+],
+"equals": [
+"🟰"
+],
+"equestrian": [
+"🐎"
+],
+"equine": [
+"🐴"
+],
+"eruption": [
+"🌋"
+],
+"escargot": [
+"🐌"
+],
+"euro": [
+"💶",
+"🪙"
+],
+"euro banknote": [
+"💶"
+],
+"europe": [
+"🌍️"
+],
+"european": [
+"🏤",
+"🏰"
+],
+"evening": [
+"🌆"
+],
+"evergreen": [
+"🌲"
+],
+"evergreen tree": [
+"🌲"
+],
+"everyone": [
+"👥"
+],
+"evict": [
+"🏠️",
+"📄"
+],
+"eviction": [
+"🏠️",
+"📄"
+],
+"evidence": [
+"🧾"
+],
+"evil": [
+"👿",
+"🖤",
+"😈",
+"🙈",
+"🙉",
+"🙊"
+],
+"evolution": [
+"🧬"
+],
+"ewe": [
+"🐑"
+],
+"exasperation": [
+"🤦"
+],
+"exchange": [
+"💱"
+],
+"excited": [
+"🤩"
+],
+"exclamation": [
+"‼️",
+"⁉️",
+"❕️",
+"❗️",
+"❣️"
+],
+"exercise": [
+"🙆"
+],
+"exhalation": [
+"🫁"
+],
+"exhausted": [
+"🫩"
+],
+"expendable": [
+"♟️"
+],
+"expensive": [
+"🫰"
+],
+"experiment": [
+"🔬",
+"🥼",
+"🧪"
+],
+"expert": [
+"🤓"
+],
+"explode": [
+"💥",
+"🤯"
+],
+"exploding": [
+"🤯"
+],
+"exploding head": [
+"🤯"
+],
+"explosion": [
+"💣️"
+],
+"explosive": [
+"🧨"
+],
+"expressionless": [
+"😑",
+"😐️",
+"😶"
+],
+"expressionless face": [
+"😑"
+],
+"extinction": [
+"🦣",
+"🦤"
+],
+"extinguish": [
+"🧯"
+],
+"extinguisher": [
+"🧯"
+],
+"extra": [
+"🛸"
+],
+"extraterrestrial": [
+"👽️",
+"👾",
+"🔭"
+],
+"eyebrow": [
+"🤨",
+"🥸"
+],
+"eyeglasses": [
+"👓️"
+],
+"eyeroll": [
+"🙄"
+],
+"eyes": [
+"👀",
+"😁",
+"😃",
+"😄",
+"😊",
+"😙"
+],
+"eyewear": [
+"👓️",
+"🕶️"
+],
+"face savoring food": [
+"😋"
+],
+"face vomiting": [
+"🤮"
+],
+"face with monocle": [
+"🧐"
+],
+"face with thermometer": [
+"🤒"
+],
+"face with tongue": [
+"😛"
+],
+"face without mouth": [
+"😶"
+],
+"facepalm": [
+"🤦"
+],
+"facing": [
+"📄"
+],
+"factory": [
+"🏭️"
+],
+"fail": [
+"⛔️",
+"😞",
+"😩"
+],
+"fairy": [
+"🧚",
+"🎅",
+"🐉",
+"🐲",
+"👸",
+"👹"
+],
+"faithful": [
+"💯"
+],
+"falafel": [
+"🧆",
+"🥙"
+],
+"fallen": [
+"🍂"
+],
+"fallen leaf": [
+"🍂"
+],
+"falling": [
+"🌠",
+"🍁",
+"🍂"
+],
+"fan": [
+"🪭"
+],
+"fancy": [
+"🎩",
+"👗",
+"👛",
+"🧐"
+],
+"fangs": [
+"🧛"
+],
+"farewell": [
+"🫂"
+],
+"farming": [
+"🧺"
+],
+"fart": [
+"💨"
+],
+"fashion": [
+"👠"
+],
+"fast": [
+"⚡️",
+"🏎️"
+],
+"fast down button": [
+"⏬️"
+],
+"fast reverse button": [
+"⏪️"
+],
+"fast up button": [
+"⏫️"
+],
+"fateh": [
+"🪯"
+],
+"father": [
+"🎅"
+],
+"fatigued": [
+"🫩"
+],
+"fatima": [
+"🪬"
+],
+"favor": [
+"🙇"
+],
+"fax": [
+"📠"
+],
+"fax machine": [
+"📠"
+],
+"fear": [
+"😱",
+"😨",
+"🫦"
+],
+"fearful": [
+"😨",
+"😱"
+],
+"fearful face": [
+"😨"
+],
+"feather": [
+"🪶"
+],
+"feed": [
+"🍴"
+],
+"feeding": [
+"🤱"
+],
+"feelings": [
+"🥹"
+],
+"female": [
+"♀️",
+"🐑"
+],
+"female sign": [
+"♀️"
+],
+"fencer": [
+"🤺"
+],
+"fencing": [
+"🤺"
+],
+"ferris": [
+"🎡"
+],
+"ferris wheel": [
+"🎡"
+],
+"ferry": [
+"⛴️"
+],
+"festival": [
+"🎎",
+"🥮"
+],
+"festive": [
+"💃",
+"🕺",
+"🪅"
+],
+"fetch": [
+"💁"
+],
+"fever": [
+"🤧",
+"🦟"
+],
+"feverish": [
+"🥵"
+],
+"field": [
+"🏑"
+],
+"field hockey": [
+"🏑"
+],
+"fife": [
+"🪈"
+],
+"fight": [
+"🥷"
+],
+"fighter": [
+"🥷"
+],
+"file": [
+"📁",
+"📂",
+"🗃️",
+"🗄️"
+],
+"file cabinet": [
+"🗄️"
+],
+"file folder": [
+"📁"
+],
+"filing": [
+"🗄️"
+],
+"filling": [
+"🥧"
+],
+"film": [
+"🎞️",
+"📽️",
+"🎥",
+"🎦"
+],
+"film frames": [
+"🎞️"
+],
+"film projector": [
+"📽️"
+],
+"fine": [
+"😐️",
+"😑",
+"😒"
+],
+"fingerprint": [
+"🫆"
+],
+"fingers": [
+"🖐️",
+"🤌",
+"🤞",
+"🤏",
+"🤟"
+],
+"finish": [
+"🏁"
+],
+"finished": [
+"✅️"
+],
+"fire": [
+"🔥",
+"💥"
+],
+"fire engine": [
+"🚒"
+],
+"fire extinguisher": [
+"🧯"
+],
+"firecracker": [
+"🧨"
+],
+"fireworks": [
+"🎆",
+"🎇",
+"🧨"
+],
+"first quarter moon": [
+"🌓"
+],
+"fish": [
+"🐟️",
+"🍥",
+"🐠",
+"♓️",
+"🎣",
+"🐡"
+],
+"fishes": [
+"🐟️",
+"🐠"
+],
+"fishing": [
+"🎣",
+"🐟️",
+"🚣",
+"🦦"
+],
+"fishing pole": [
+"🎣"
+],
+"fist": [
+"✊️",
+"👊",
+"🤛",
+"🤜"
+],
+"fix": [
+"👷"
+],
+"fixed": [
+"✅️"
+],
+"flag in hole": [
+"⛳️"
+],
+"flags": [
+"🎌",
+"🏁"
+],
+"flair": [
+"💃",
+"🕺"
+],
+"flamboyant": [
+"🦩"
+],
+"flame": [
+"🔥"
+],
+"flamenco": [
+"💃",
+"🕺"
+],
+"flamingo": [
+"🦩"
+],
+"flash": [
+"📸"
+],
+"flashlight": [
+"🔦"
+],
+"flat": [
+"🥿"
+],
+"flat shoe": [
+"🥿"
+],
+"flatbed": [
+"🛻"
+],
+"flatbread": [
+"🫓",
+"🥙"
+],
+"flathead": [
+"🪛"
+],
+"flats": [
+"🥿"
+],
+"flautist": [
+"🪈"
+],
+"flavor": [
+"🧂"
+],
+"flavoring": [
+"🧄",
+"🧅"
+],
+"fleek": [
+"👌",
+"💯"
+],
+"flex": [
+"💪"
+],
+"flexed biceps": [
+"💪"
+],
+"flick": [
+"💁"
+],
+"flight": [
+"🪶"
+],
+"flip": [
+"💁",
+"🤸",
+"🩴"
+],
+"flipper": [
+"🐬"
+],
+"flirting": [
+"🫦"
+],
+"float": [
+"🛟"
+],
+"floating": [
+"🫧"
+],
+"flock": [
+"🪿"
+],
+"floor": [
+"🤣"
+],
+"flop": [
+"🩴"
+],
+"floppy": [
+"💾"
+],
+"floppy disk": [
+"💾"
+],
+"flower playing cards": [
+"🎴"
+],
+"flowing": [
+"⏳️"
+],
+"flu": [
+"💉",
+"🤧"
+],
+"fluctuate": [
+"🪀"
+],
+"fluffy": [
+"🐑",
+"🐩"
+],
+"flushed": [
+"😳"
+],
+"flushed face": [
+"😳"
+],
+"flute": [
+"🪈"
+],
+"flutter": [
+"🍃",
+"🪭"
+],
+"fluttering": [
+"🍃"
+],
+"fly": [
+"🪰",
+"✈️",
+"💸",
+"🕊️",
+"🪁",
+"🪽"
+],
+"flying": [
+"🛸",
+"🥏",
+"✈️",
+"🪽"
+],
+"flying disc": [
+"🥏"
+],
+"flying saucer": [
+"🛸"
+],
+"fml": [
+"💩"
+],
+"focus": [
+"😣"
+],
+"fog": [
+"🌫️",
+"🌁"
+],
+"foggy": [
+"🌁"
+],
+"folded": [
+"🙏"
+],
+"folded hands": [
+"🙏"
+],
+"folder": [
+"📁",
+"📂"
+],
+"folding": [
+"🪭"
+],
+"folding hand fan": [
+"🪭"
+],
+"folklore": [
+"🧜",
+"🧝"
+],
+"fondue": [
+"🫕"
+],
+"food": [
+"🍔",
+"😋",
+"🍽️"
+],
+"foot": [
+"🦶",
+"👞",
+"🦵"
+],
+"football": [
+"🏈",
+"🏉",
+"⚽️"
+],
+"footprint": [
+"👣"
+],
+"footprints": [
+"👣"
+],
+"force": [
+"🪠"
+],
+"forensics": [
+"🫆"
+],
+"forest": [
+"🌲",
+"🌳"
+],
+"forever": [
+"♾️"
+],
+"forgive": [
+"🙇"
+],
+"forgot": [
+"😧",
+"😮",
+"🙈"
+],
+"fork": [
+"🍴",
+"🍽️"
+],
+"fork and knife": [
+"🍴"
+],
+"formal": [
+"🎩",
+"🤵"
+],
+"fortune": [
+"🥠",
+"🔮",
+"🔯",
+"🪬"
+],
+"fortune cookie": [
+"🥠"
+],
+"forward": [
+"⏩️"
+],
+"fosho": [
+"👌"
+],
+"fountain": [
+"⛲️",
+"🖋️"
+],
+"fountain pen": [
+"🖋️"
+],
+"four leaf clover": [
+"🍀"
+],
+"fowl": [
+"🪿"
+],
+"fox": [
+"🦊"
+],
+"frame": [
+"🖼️",
+"🪟"
+],
+"framed": [
+"🖼️"
+],
+"framed picture": [
+"🖼️"
+],
+"frames": [
+"🎞️"
+],
+"frankfurter": [
+"🌭"
+],
+"free button": [
+"🆓"
+],
+"freestyle": [
+"🏊️"
+],
+"freezing": [
+"🥶"
+],
+"french": [
+"🍟",
+"🥐",
+"🥖"
+],
+"french fries": [
+"🍟"
+],
+"fresh": [
+"💈",
+"🪟"
+],
+"fried": [
+"🍤"
+],
+"fried shrimp": [
+"🍤"
+],
+"friend": [
+"👥"
+],
+"friends": [
+"👥",
+"👫",
+"👬",
+"👭"
+],
+"friendship": [
+"🫂"
+],
+"fries": [
+"🍟"
+],
+"frog": [
+"🐸"
+],
+"frostbite": [
+"🥶"
+],
+"frown": [
+"☹️",
+"😕",
+"😦",
+"🙁",
+"🙍",
+"🙎"
+],
+"frowning": [
+"☹️",
+"😦",
+"🙁",
+"🙍"
+],
+"frowning face": [
+"☹️"
+],
+"frustrated": [
+"😖",
+"😠",
+"🙍",
+"🫤"
+],
+"frustration": [
+"🫤"
+],
+"fry": [
+"🍳"
+],
+"frying": [
+"🍳"
+],
+"fuel": [
+"⛽️"
+],
+"fuel pump": [
+"⛽️"
+],
+"fuelpump": [
+"⛽️"
+],
+"fuji": [
+"🗻"
+],
+"full moon": [
+"🌕️"
+],
+"full moon face": [
+"🌝"
+],
+"fume": [
+"😤"
+],
+"fuming": [
+"😤"
+],
+"funeral": [
+"⚱️"
+],
+"funeral urn": [
+"⚱️"
+],
+"fungus": [
+"🍄"
+],
+"funny": [
+"😂",
+"😜",
+"🤣"
+],
+"furious": [
+"😤"
+],
+"fury": [
+"😤"
+],
+"futbol": [
+"⚽️"
+],
+"future": [
+"🔮"
+],
+"gaggle": [
+"🪿"
+],
+"gains": [
+"💪"
+],
+"gait": [
+"🚶"
+],
+"gamble": [
+"🎰"
+],
+"gambling": [
+"🎰"
+],
+"game": [
+"🎮️",
+"🕹️"
+],
+"game die": [
+"🎲"
+],
+"gamer": [
+"👾"
+],
+"games": [
+"👾"
+],
+"gander": [
+"🪿"
+],
+"gang": [
+"🚲️"
+],
+"garbage": [
+"🗑️"
+],
+"garden": [
+"🏡",
+"🐌",
+"🐛",
+"🐜",
+"🐞",
+"👒"
+],
+"garlic": [
+"🧄"
+],
+"gas": [
+"⛽️"
+],
+"gasoline": [
+"⛽️"
+],
+"gasp": [
+"🫢"
+],
+"gay": [
+"🌈"
+],
+"gear": [
+"⚙️"
+],
+"geek": [
+"🤓"
+],
+"geese": [
+"🪿"
+],
+"geez": [
+"😳"
+],
+"gem": [
+"💎"
+],
+"gem stone": [
+"💎"
+],
+"gemini": [
+"♊️"
+],
+"genderqueer": [
+"🌈"
+],
+"gene": [
+"🧬"
+],
+"genetics": [
+"🧬"
+],
+"genie": [
+"🧞"
+],
+"germs": [
+"😷"
+],
+"gesturing": [
+"🙆"
+],
+"gesundheit": [
+"🤧"
+],
+"getting": [
+"💆"
+],
+"ghost": [
+"👻"
+],
+"gibbous": [
+"🌔",
+"🌖"
+],
+"gift": [
+"🎁",
+"🧧"
+],
+"gifted": [
+"🤓"
+],
+"giggle": [
+"🤭"
+],
+"giggling": [
+"🤭"
+],
+"ginger": [
+"🫚",
+"🦰"
+],
+"ginger root": [
+"🫚"
+],
+"giraffe": [
+"🦒"
+],
+"girls": [
+"👭"
+],
+"glad": [
+"😊",
+"🥲"
+],
+"glass": [
+"🍷",
+"🍸️",
+"🔍️",
+"🔎",
+"🥃",
+"🥛"
+],
+"glass of milk": [
+"🥛"
+],
+"glasses": [
+"👓️",
+"🥂",
+"🕶️",
+"🤓",
+"🥸"
+],
+"glbt": [
+"🌈"
+],
+"glbtq": [
+"🌈"
+],
+"glitter": [
+"🪩"
+],
+"glittery": [
+"🌟"
+],
+"globe": [
+"🌍️",
+"🌎️",
+"🌏️",
+"🌐"
+],
+"globe showing americas": [
+"🌎️"
+],
+"globe with meridians": [
+"🌐"
+],
+"glove": [
+"🥊",
+"🥎"
+],
+"gloves": [
+"🧤"
+],
+"glow": [
+"🌟"
+],
+"glowing": [
+"🌟"
+],
+"glowing star": [
+"🌟"
+],
+"goal": [
+"🥅",
+"🥍"
+],
+"goal net": [
+"🥅"
+],
+"goat": [
+"🐐",
+"♑️"
+],
+"gobble": [
+"🦃"
+],
+"goblin": [
+"👺"
+],
+"goggles": [
+"🥽"
+],
+"gold": [
+"🏅",
+"💰️",
+"🥇",
+"🪙"
+],
+"golf": [
+"⛳️",
+"🏌️",
+"🚩"
+],
+"golfing": [
+"🏌️"
+],
+"gondola": [
+"🚠",
+"🚡"
+],
+"goo": [
+"👶"
+],
+"good": [
+"👍🏿"
+],
+"good morning": [
+"🌅"
+],
+"good night": [
+"🌙"
+],
+"goodbye": [
+"👋🏿",
+"🫂"
+],
+"goodnight": [
+"💤",
+"😴",
+"🛌",
+"🥱"
+],
+"goofy": [
+"🤪"
+],
+"googly": [
+"👀"
+],
+"goose": [
+"🪿"
+],
+"gordita": [
+"🫓"
+],
+"gorilla": [
+"🦍"
+],
+"gossip": [
+"💁"
+],
+"gotcha": [
+"👌"
+],
+"gotta": [
+"💨"
+],
+"gpu": [
+"🖥️",
+"🔥",
+"💯",
+"⚡️",
+"🔌",
+"🧠",
+"💻️"
+],
+"grade": [
+"🈴"
+],
+"graduation": [
+"🎓️"
+],
+"graduation cap": [
+"🎓️"
+],
+"grain": [
+"🌾",
+"🍞"
+],
+"grains": [
+"🌾"
+],
+"gramps": [
+"👴"
+],
+"grandchild": [
+"🧒"
+],
+"granddaughter": [
+"👧"
+],
+"grandfather": [
+"👴"
+],
+"grandma": [
+"👵"
+],
+"grandmother": [
+"👵"
+],
+"grandpa": [
+"👴"
+],
+"grandparent": [
+"🧓"
+],
+"grandson": [
+"👦"
+],
+"granny": [
+"👵"
+],
+"grape": [
+"🍇"
+],
+"grapes": [
+"🍇"
+],
+"graph": [
+"💹",
+"📈",
+"📉",
+"📊"
+],
+"grapple": [
+"🤼"
+],
+"grasshopper": [
+"🦗"
+],
+"grateful": [
+"🥲",
+"🥹"
+],
+"gratitude": [
+"🥹"
+],
+"grave": [
+"🪦"
+],
+"graveyard": [
+"🪦"
+],
+"gray": [
+"🦳",
+"🩶"
+],
+"great": [
+"🎉"
+],
+"green apple": [
+"🍏"
+],
+"green book": [
+"📗"
+],
+"green circle": [
+"🟢"
+],
+"green heart": [
+"💚"
+],
+"green salad": [
+"🥗"
+],
+"green square": [
+"🟩"
+],
+"greetings": [
+"👋"
+],
+"grey": [
+"🩶"
+],
+"grey heart": [
+"🩶"
+],
+"grimace": [
+"😬",
+"🙎"
+],
+"grimacing": [
+"😬"
+],
+"grimacing face": [
+"😬"
+],
+"grin": [
+"😀",
+"😁",
+"😃",
+"😄",
+"😸"
+],
+"grinning cat": [
+"😺"
+],
+"grinning face": [
+"😀"
+],
+"grinning squinting face": [
+"😆"
+],
+"grizzly": [
+"🐻"
+],
+"groom": [
+"💇",
+"🪮"
+],
+"groove": [
+"💃",
+"🕺"
+],
+"gross": [
+"😝",
+"🤢",
+"🤮"
+],
+"growing": [
+"💗"
+],
+"growing heart": [
+"💗"
+],
+"growl": [
+"🐻"
+],
+"growth": [
+"🌷",
+"💹",
+"📈"
+],
+"gtg": [
+"👋"
+],
+"gua": [
+"👲"
+],
+"guanaco": [
+"🦙"
+],
+"guapi": [
+"👲"
+],
+"guard": [
+"💂",
+"😦"
+],
+"guess": [
+"🤷"
+],
+"guide": [
+"🦮",
+"🪬"
+],
+"guide dog": [
+"🦮"
+],
+"guitar": [
+"🎸"
+],
+"gun": [
+"🔫"
+],
+"gym": [
+"💪"
+],
+"gymnastics": [
+"🤸"
+],
+"gyro": [
+"🥙"
+],
+"habitat": [
+"🌳"
+],
+"haha": [
+"😂",
+"😆",
+"🤣",
+"🫠"
+],
+"hahaha": [
+"😆"
+],
+"hail": [
+"🚖"
+],
+"hair": [
+"🦰",
+"🦱",
+"🦳",
+"🪮",
+"💇",
+"🦲"
+],
+"hair pick": [
+"🪮"
+],
+"haircut": [
+"💇",
+"💈"
+],
+"hairless": [
+"🦲"
+],
+"hajj": [
+"🕋"
+],
+"halloween": [
+"🍫",
+"🍬",
+"🎃",
+"👻",
+"🧛",
+"🧟"
+],
+"halo": [
+"😇"
+],
+"halt": [
+"🫷",
+"🫸"
+],
+"hamburger": [
+"🍔"
+],
+"hammer": [
+"🔨",
+"⚒️",
+"🛠️",
+"⛏️"
+],
+"hammer and pick": [
+"⚒️"
+],
+"hammer and wrench": [
+"🛠️"
+],
+"hamsa": [
+"🪬"
+],
+"hamster": [
+"🐹"
+],
+"handbag": [
+"👜",
+"👛",
+"👝"
+],
+"handball": [
+"🤾"
+],
+"handgun": [
+"🔫"
+],
+"handicap": [
+"♿️"
+],
+"handle": [
+"🍵",
+"🤹"
+],
+"hands": [
+"👐",
+"🙌",
+"🤗",
+"🫶",
+"🖖",
+"🤲"
+],
+"handshake": [
+"🤝",
+"🫱",
+"🫲"
+],
+"handy": [
+"🪛"
+],
+"hang": [
+"🤙"
+],
+"hanukkah": [
+"🕎"
+],
+"happy": [
+"😊"
+],
+"hardhat": [
+"👷"
+],
+"hardware": [
+"🔌",
+"🖥️"
+],
+"harp": [
+"🪉"
+],
+"hash": [
+"#️"
+],
+"hash sign": [
+"#️"
+],
+"hashi": [
+"🥢"
+],
+"hashtag": [
+"#️"
+],
+"hatchet": [
+"🪓"
+],
+"hatching": [
+"🐣"
+],
+"hatching chick": [
+"🐣"
+],
+"hate": [
+"😠"
+],
+"hats": [
+"👒"
+],
+"haunting": [
+"👻"
+],
+"headache": [
+"💆",
+"😓",
+"😣"
+],
+"headphone": [
+"🎧️"
+],
+"headscarf": [
+"🧕"
+],
+"headstone": [
+"🪦"
+],
+"healing": [
+"☮️"
+],
+"health": [
+"🍎",
+"🫚"
+],
+"hearing": [
+"🦻",
+"👂️"
+],
+"heart": [
+"❤️"
+],
+"heart decoration": [
+"💟"
+],
+"heart exclamation": [
+"❣️"
+],
+"heart hands": [
+"🫶"
+],
+"heart suit": [
+"♥️"
+],
+"heart with arrow": [
+"💘"
+],
+"heart with ribbon": [
+"💝"
+],
+"heartbeat": [
+"💓",
+"🫀"
+],
+"heartbreaker": [
+"😉"
+],
+"heartbroken": [
+"💔"
+],
+"hearth": [
+"💟"
+],
+"heartpulse": [
+"💗"
+],
+"hearts": [
+"💕",
+"💞",
+"🥰",
+"♥️",
+"😍"
+],
+"heat": [
+"🌞",
+"😳",
+"🥵",
+"🫠"
+],
+"heavenly": [
+"🪽"
+],
+"heavy": [
+"💲",
+"🟰",
+"✔️",
+"❣️",
+"➖️",
+"➗️"
+],
+"heavy dollar sign": [
+"💲"
+],
+"heavy equals sign": [
+"🟰"
+],
+"hedgehog": [
+"🦔"
+],
+"heel": [
+"👠"
+],
+"heels": [
+"👠"
+],
+"hehe": [
+"😂",
+"🙃",
+"🤣"
+],
+"helicopter": [
+"🚁"
+],
+"hello": [
+"👋🏿",
+"👋",
+"🫂"
+],
+"helmet": [
+"⛑️",
+"🪖",
+"💂"
+],
+"herb": [
+"🌿",
+"🫚"
+],
+"herd": [
+"🦬"
+],
+"hero": [
+"🦸"
+],
+"hey": [
+"👋🏿",
+"👋"
+],
+"hi": [
+"👋🏿"
+],
+"hibiscus": [
+"🌺"
+],
+"hidden": [
+"🥷",
+"🫥"
+],
+"hide": [
+"🙈",
+"🫣",
+"🫥"
+],
+"hiding": [
+"🫣"
+],
+"high voltage": [
+"⚡️"
+],
+"highway": [
+"🛣️"
+],
+"hijab": [
+"🧕"
+],
+"hike": [
+"🚶"
+],
+"hiking": [
+"🥾"
+],
+"hiking boot": [
+"🥾"
+],
+"hilarious": [
+"😂",
+"🤣"
+],
+"hindu": [
+"🛕",
+"🕉️"
+],
+"hindu temple": [
+"🛕"
+],
+"hinduism": [
+"🪷"
+],
+"hinny": [
+"🫏"
+],
+"hippo": [
+"🦛"
+],
+"hippopotamus": [
+"🦛"
+],
+"hit": [
+"🎯"
+],
+"hitched": [
+"💒"
+],
+"hm": [
+"🤔"
+],
+"hmm": [
+"🤔",
+"🤨"
+],
+"hocho": [
+"🔪"
+],
+"hockey": [
+"🏑",
+"🏒"
+],
+"hoist": [
+"🛗"
+],
+"holding": [
+"🥹"
+],
+"hole": [
+"🕳️",
+"⛳️",
+"🪏"
+],
+"holi": [
+"🫟"
+],
+"holiday": [
+"🎅",
+"🤶"
+],
+"hollow": [
+"⭕️"
+],
+"hollow red circle": [
+"⭕️"
+],
+"hollywood": [
+"🎥"
+],
+"home": [
+"🏠️"
+],
+"homie": [
+"👏",
+"🔝",
+"😏"
+],
+"honey": [
+"🍯",
+"🐝",
+"🐻",
+"🦡"
+],
+"honey pot": [
+"🍯"
+],
+"honeybee": [
+"🐝"
+],
+"honeypot": [
+"🍯"
+],
+"honk": [
+"🪿"
+],
+"hook": [
+"🪝"
+],
+"hoop": [
+"🏀"
+],
+"hooray": [
+"🎉",
+"🙌",
+"🥳"
+],
+"horizontal": [
+"🚥"
+],
+"horizontal traffic light": [
+"🚥"
+],
+"horn": [
+"📯",
+"🥳"
+],
+"horns": [
+"👿",
+"😈",
+"🤘",
+"🐏"
+],
+"horrible": [
+"😝"
+],
+"horror": [
+"🧟"
+],
+"horse": [
+"🐎",
+"🎠",
+"🏇",
+"🐴"
+],
+"horse face": [
+"🐴"
+],
+"horse racing": [
+"🏇"
+],
+"horses": [
+"🐴"
+],
+"horseshoe": [
+"🧲"
+],
+"hospital": [
+"🏥"
+],
+"hot beverage": [
+"☕️"
+],
+"hot dog": [
+"🌭"
+],
+"hot face": [
+"🥵"
+],
+"hot pepper": [
+"🌶️"
+],
+"hot springs": [
+"♨️"
+],
+"hotcake": [
+"🥞"
+],
+"hotdog": [
+"🌭"
+],
+"hotel": [
+"🏨",
+"🏩",
+"🛋️",
+"🛌",
+"🛍️",
+"🛎️"
+],
+"hotspot": [
+"🛜"
+],
+"hotsprings": [
+"♨️"
+],
+"hourglass": [
+"⌛️",
+"⏳️"
+],
+"hourglass done": [
+"⌛️"
+],
+"hourglass not done": [
+"⏳️"
+],
+"hours": [
+"⏰️",
+"⏳️",
+"🏪"
+],
+"house with garden": [
+"🏡"
+],
+"houses": [
+"🏘️"
+],
+"hrs": [
+"⏰️"
+],
+"hug": [
+"👐",
+"🤗",
+"🫂"
+],
+"hugging": [
+"🫂",
+"🤗"
+],
+"huh": [
+"🤌"
+],
+"human": [
+"👱"
+],
+"hump": [
+"🐪",
+"🐫"
+],
+"hundred": [
+"💯"
+],
+"hundred points": [
+"💯"
+],
+"hungry": [
+"🍔",
+"🤤",
+"🍕",
+"🍗",
+"🍴",
+"😋",
+"😩"
+],
+"hurl": [
+"🤾"
+],
+"hurricane": [
+"🌀"
+],
+"hurry": [
+"🏃"
+],
+"hurt": [
+"🤕",
+"🩼"
+],
+"hushed": [
+"😯"
+],
+"hushed face": [
+"😯"
+],
+"hut": [
+"🛖"
+],
+"hyacinth": [
+"🪻"
+],
+"hygiene": [
+"🪥"
+],
+"ice": [
+"🧊",
+"⛸️",
+"🍦",
+"🍧",
+"🍨",
+"🏒"
+],
+"ice cream": [
+"🍦",
+"🍨"
+],
+"ice hockey": [
+"🏒"
+],
+"ice skate": [
+"⛸️"
+],
+"iceberg": [
+"🧊"
+],
+"icecream": [
+"🍦"
+],
+"icicles": [
+"🥶"
+],
+"id button": [
+"🆔"
+],
+"idea": [
+"💡"
+],
+"identical": [
+"👯"
+],
+"identification": [
+"🪪"
+],
+"identification card": [
+"🪪"
+],
+"identity": [
+"🆔",
+"🫆"
+],
+"idk": [
+"🤷"
+],
+"ignorance": [
+"🤷"
+],
+"ill": [
+"🤒"
+],
+"imp": [
+"👿"
+],
+"impressed": [
+"😳"
+],
+"improvement": [
+"🔧",
+"🔨",
+"🔩"
+],
+"inbox": [
+"📥️"
+],
+"inbox tray": [
+"📥️"
+],
+"incognito": [
+"🥸"
+],
+"incoming": [
+"📨"
+],
+"incoming envelope": [
+"📨"
+],
+"increasing": [
+"💹",
+"📈"
+],
+"indecisive": [
+"🧇"
+],
+"index pointing up": [
+"☝️"
+],
+"indifference": [
+"🤷"
+],
+"indigo": [
+"🪻"
+],
+"inexpressive": [
+"😑"
+],
+"infant": [
+"🍼",
+"👶"
+],
+"infinity": [
+"♾️"
+],
+"information": [
+"ℹ️"
+],
+"inhalation": [
+"🫁"
+],
+"injured": [
+"🩼"
+],
+"injury": [
+"🤕",
+"🩸"
+],
+"ink": [
+"🔏",
+"🫟"
+],
+"innocent": [
+"😇"
+],
+"input": [
+"🔠",
+"🔡",
+"🔢",
+"🔣",
+"🔤"
+],
+"input latin letters": [
+"🔤"
+],
+"input latin lowercase": [
+"🔡"
+],
+"input latin uppercase": [
+"🔠"
+],
+"input numbers": [
+"🔢"
+],
+"input symbols": [
+"🔣"
+],
+"intelligent": [
+"🤓",
+"🧠"
+],
+"intercardinal": [
+"↖️",
+"↗️",
+"↘️",
+"↙️"
+],
+"interlocking": [
+"🧩"
+],
+"internet": [
+"🌐",
+"🛜"
+],
+"interrobang": [
+"⁉️"
+],
+"interrogation": [
+"🤌"
+],
+"intersection": [
+"🚥",
+"🚦"
+],
+"intoxicated": [
+"🥴"
+],
+"introvert": [
+"🫥"
+],
+"invent": [
+"💭"
+],
+"invention": [
+"💭"
+],
+"invertebrate": [
+"🪼"
+],
+"invisible": [
+"🫥"
+],
+"invoice": [
+"🧾"
+],
+"irish": [
+"☘️",
+"🍀"
+],
+"iron": [
+"🧇"
+],
+"ironic": [
+"😼"
+],
+"irritated": [
+"🙍"
+],
+"islam": [
+"☪️",
+"🕋",
+"🕌"
+],
+"island": [
+"🏝️"
+],
+"jack": [
+"🎃"
+],
+"jacked": [
+"💪"
+],
+"jacket": [
+"🥼",
+"🧥"
+],
+"japan": [
+"🗾"
+],
+"japanese castle": [
+"🏯"
+],
+"japanese dolls": [
+"🎎"
+],
+"japanese post office": [
+"🏣"
+],
+"jar": [
+"🫙",
+"🍯"
+],
+"jazz": [
+"👐"
+],
+"jealous": [
+"😐️",
+"😑",
+"😒"
+],
+"jeans": [
+"👖"
+],
+"jeez": [
+"😳"
+],
+"jel": [
+"😒"
+],
+"jelly": [
+"😒",
+"🪼"
+],
+"jellyfish": [
+"🪼"
+],
+"jeotgarak": [
+"🥢"
+],
+"jet": [
+"✈️"
+],
+"jew": [
+"✡️",
+"🕍"
+],
+"jewel": [
+"💎"
+],
+"jewish": [
+"✡️",
+"🔯",
+"🕍",
+"🕎"
+],
+"jiaozi": [
+"🥟"
+],
+"jigsaw": [
+"🧩"
+],
+"jinn": [
+"🧞"
+],
+"job": [
+"💼",
+"🏢",
+"👏"
+],
+"jockey": [
+"🏇"
+],
+"joey": [
+"🦘"
+],
+"joke": [
+"😜"
+],
+"joker": [
+"🃏"
+],
+"journey": [
+"🛄"
+],
+"joy": [
+"😂",
+"😹",
+"🤣",
+"🥲",
+"🥹"
+],
+"joystick": [
+"🕹️"
+],
+"judaism": [
+"✡️",
+"🔯",
+"🕍",
+"🕎"
+],
+"judge": [
+"⚖️",
+"🏛️"
+],
+"judo": [
+"🥋"
+],
+"jug": [
+"🏺"
+],
+"juggle": [
+"🤹"
+],
+"juggling": [
+"🤹"
+],
+"juice": [
+"🥤",
+"🧃"
+],
+"jump": [
+"🦘"
+],
+"justice": [
+"⚖️",
+"♎️"
+],
+"kaaba": [
+"🕋"
+],
+"kale": [
+"🥬"
+],
+"kangaroo": [
+"🦘"
+],
+"karaoke": [
+"🎤"
+],
+"karate": [
+"🥋"
+],
+"katakana": [
+"🈁",
+"🈂️"
+],
+"kebab": [
+"🍢",
+"🥙"
+],
+"kerchief": [
+"🧕"
+],
+"key": [
+"🔑",
+"🔐",
+"🗝️"
+],
+"keyboard": [
+"⌨️",
+"🎹"
+],
+"keys": [
+"🔑"
+],
+"khalsa": [
+"🪯"
+],
+"khanda": [
+"🪯"
+],
+"kick": [
+"🛴",
+"👞",
+"👟",
+"🦵",
+"🦶"
+],
+"kick scooter": [
+"🛴"
+],
+"kidding": [
+"😏"
+],
+"kidney": [
+"🫘"
+],
+"kimono": [
+"👘"
+],
+"king": [
+"👑",
+"🤴"
+],
+"kiss": [
+"💏",
+"💋",
+"😘",
+"👄",
+"💑",
+"😗"
+],
+"kiss mark": [
+"💋"
+],
+"kisses": [
+"💕",
+"💖",
+"💗",
+"💝",
+"😍",
+"😙"
+],
+"kissing": [
+"😙",
+"😚",
+"😽",
+"👄",
+"💋"
+],
+"kissing cat": [
+"😽"
+],
+"kissing face": [
+"😗"
+],
+"kitchen": [
+"🔪"
+],
+"kitchen knife": [
+"🔪"
+],
+"kite": [
+"🪁"
+],
+"kitten": [
+"🐈️",
+"🐱"
+],
+"kitty": [
+"🐱"
+],
+"kiwi": [
+"🥝"
+],
+"kiwi fruit": [
+"🥝"
+],
+"knee": [
+"🦵"
+],
+"kneel": [
+"🧎"
+],
+"kneeling": [
+"🧎"
+],
+"knees": [
+"🧎"
+],
+"knife": [
+"🍴",
+"🍽️",
+"🔪",
+"🗡️"
+],
+"knights": [
+"⚜️",
+"🐉"
+],
+"knit": [
+"🧶"
+],
+"knobs": [
+"🎛️"
+],
+"knocked": [
+"😵"
+],
+"knot": [
+"🪢"
+],
+"knowledge": [
+"📖",
+"📚️"
+],
+"knows": [
+"🤷"
+],
+"knuckle": [
+"👊"
+],
+"koala": [
+"🐨"
+],
+"kuaizi": [
+"🥢"
+],
+"lab": [
+"🥼",
+"🔍️",
+"🔎",
+"🔬",
+"🧪",
+"🧫"
+],
+"lab coat": [
+"🥼"
+],
+"label": [
+"🏷️"
+],
+"lacrosse": [
+"🥍"
+],
+"ladder": [
+"🪜"
+],
+"lady beetle": [
+"🐞"
+],
+"ladybird": [
+"🐞"
+],
+"ladybug": [
+"🐞"
+],
+"lai": [
+"🧧"
+],
+"lake": [
+"🚣",
+"🚤"
+],
+"lamb": [
+"🐑"
+],
+"lambchop": [
+"🥩"
+],
+"lamp": [
+"🛋️",
+"🪔",
+"🧞"
+],
+"landing": [
+"🛬"
+],
+"landscape": [
+"🌆"
+],
+"lantern": [
+"🏮",
+"🎃"
+],
+"laptop": [
+"💻️"
+],
+"large blue diamond": [
+"🔷"
+],
+"large orange diamond": [
+"🔶"
+],
+"last quarter moon": [
+"🌗"
+],
+"last track button": [
+"⏮️"
+],
+"lather": [
+"🧼"
+],
+"latin": [
+"✝️",
+"🔠",
+"🔡",
+"🔤"
+],
+"latin cross": [
+"✝️"
+],
+"laugh": [
+"😀",
+"😂",
+"😄",
+"😆",
+"😹",
+"🤣"
+],
+"laughing": [
+"😹"
+],
+"launch": [
+"🚀"
+],
+"laundry": [
+"🧺"
+],
+"lavash": [
+"🫓"
+],
+"lavatory": [
+"🚹️",
+"🚺️",
+"🚻",
+"🚾"
+],
+"lavender": [
+"🪻"
+],
+"law": [
+"⚖️",
+"👮"
+],
+"lawyer": [
+"⚖️",
+"👔"
+],
+"lazy": [
+"🦥"
+],
+"leaf": [
+"🍀",
+"🍁",
+"🍂",
+"🍃",
+"🌿",
+"🔰"
+],
+"leafless": [
+"🪾"
+],
+"leafless tree": [
+"🪾"
+],
+"leafy": [
+"🥬"
+],
+"leafy green": [
+"🥬"
+],
+"ledger": [
+"📒"
+],
+"leer": [
+"😏"
+],
+"left arrow": [
+"⬅️"
+],
+"left luggage": [
+"🛅"
+],
+"left speech bubble": [
+"🗨️"
+],
+"leftward": [
+"🫲",
+"🫷"
+],
+"leftwards": [
+"🫲",
+"🫷",
+"🤛"
+],
+"leftwards hand": [
+"🫲"
+],
+"leftwards pushing hand": [
+"🫷"
+],
+"leg": [
+"🦵",
+"🍗",
+"🦿"
+],
+"legal": [
+"⚖️"
+],
+"legged": [
+"🧘"
+],
+"legit": [
+"👌"
+],
+"legs": [
+"🧘"
+],
+"legume": [
+"🫘",
+"🫛"
+],
+"lemon": [
+"🍋"
+],
+"leo": [
+"♌️",
+"🦁"
+],
+"leopard": [
+"🐆"
+],
+"lesbian": [
+"🌈"
+],
+"letters": [
+"🔤",
+"🔠",
+"🔡"
+],
+"lettuce": [
+"🥬"
+],
+"level slider": [
+"🎚️"
+],
+"levitating": [
+"🕴️"
+],
+"lgbt": [
+"🌈"
+],
+"lgbtq": [
+"🌈"
+],
+"lgbtqia": [
+"🌈"
+],
+"liar": [
+"🤥"
+],
+"liberty": [
+"🗽"
+],
+"libra": [
+"♎️",
+"⚖️"
+],
+"library": [
+"📖",
+"📗",
+"📘",
+"📙",
+"📚️"
+],
+"license": [
+"🪪"
+],
+"lick": [
+"👅"
+],
+"lifesaver": [
+"🛟"
+],
+"lifter": [
+"🏋️"
+],
+"lifting": [
+"🏋️"
+],
+"light": [
+"💡"
+],
+"light blue heart": [
+"🩵"
+],
+"light bulb": [
+"💡"
+],
+"light rail": [
+"🚈"
+],
+"lightning": [
+"⛈️",
+"🌩️",
+"⚡️"
+],
+"lilac": [
+"🪻"
+],
+"limb": [
+"🦵"
+],
+"link": [
+"🔗",
+"🖇️"
+],
+"linked": [
+"🖇️"
+],
+"linked paperclips": [
+"🖇️"
+],
+"links": [
+"🔗"
+],
+"linux": [
+"🐧"
+],
+"lion": [
+"🦁",
+"♌️",
+"🦭"
+],
+"lip": [
+"🫦"
+],
+"lips": [
+"👄",
+"💋"
+],
+"lipstick": [
+"💄",
+"👄",
+"🫦"
+],
+"liquid": [
+"🫗",
+"🫟",
+"🫠"
+],
+"liquor": [
+"🥃"
+],
+"listen": [
+"👂️",
+"🙉"
+],
+"listening": [
+"👂️"
+],
+"lit": [
+"🔥"
+],
+"litaf": [
+"🔥"
+],
+"litter": [
+"🚮",
+"🚯"
+],
+"litterbin": [
+"🚮"
+],
+"littering": [
+"🚯"
+],
+"lives": [
+"☯️"
+],
+"lizard": [
+"🦎"
+],
+"llama": [
+"🦙"
+],
+"lmao": [
+"🤣",
+"💀",
+"😂"
+],
+"loaf": [
+"🍞"
+],
+"lob": [
+"🤾"
+],
+"lobster": [
+"🦞"
+],
+"location": [
+"📍"
+],
+"lock": [
+"🔏",
+"🔐",
+"🔑",
+"🔒️",
+"🔓️",
+"🗝️"
+],
+"locked": [
+"🔒️",
+"🔏",
+"🔐"
+],
+"locked with key": [
+"🔐"
+],
+"locked with pen": [
+"🔏"
+],
+"locker": [
+"🛅"
+],
+"locomotive": [
+"🚂"
+],
+"log": [
+"🪵"
+],
+"lol": [
+"😂",
+"😄",
+"😆",
+"😹",
+"🤣",
+"🫠"
+],
+"lollipop": [
+"🍭"
+],
+"london": [
+"💂"
+],
+"lonely": [
+"🥺",
+"💔"
+],
+"long drum": [
+"🪘"
+],
+"looking": [
+"👀"
+],
+"loop": [
+"➰️",
+"➿️"
+],
+"loopy": [
+"😜"
+],
+"loose": [
+"🤙"
+],
+"lorry": [
+"🚛"
+],
+"losing": [
+"😔",
+"😞"
+],
+"lost": [
+"😔"
+],
+"lotion": [
+"🧴"
+],
+"lotion bottle": [
+"🧴"
+],
+"lotus": [
+"🪷",
+"🧘"
+],
+"loud": [
+"📢",
+"🔊"
+],
+"loudly": [
+"😭"
+],
+"loudly crying face": [
+"😭"
+],
+"loudspeaker": [
+"📢"
+],
+"love": [
+"❤️"
+],
+"love hotel": [
+"🏩"
+],
+"love letter": [
+"💌"
+],
+"lover": [
+"😘"
+],
+"loving": [
+"💕"
+],
+"low battery": [
+"🪫"
+],
+"lowercase": [
+"🔡"
+],
+"lowered": [
+"📪️",
+"📭️"
+],
+"luck": [
+"🤞",
+"🧧",
+"🫡"
+],
+"lucky": [
+"🍀"
+],
+"luge": [
+"🛷"
+],
+"luggage": [
+"🧳",
+"🛅"
+],
+"lumber": [
+"🪚",
+"🪵"
+],
+"lunch": [
+"🍴"
+],
+"lung": [
+"🫁"
+],
+"lungs": [
+"🫁"
+],
+"lupine": [
+"🪻"
+],
+"lure": [
+"🪤"
+],
+"luxurious": [
+"🧖"
+],
+"luxury": [
+"🚤"
+],
+"lying": [
+"🤥"
+],
+"lying face": [
+"🤥"
+],
+"machine": [
+"🎰",
+"📠"
+],
+"mad": [
+"🤬"
+],
+"maddening": [
+"😠",
+"😡"
+],
+"mage": [
+"🧙"
+],
+"maggot": [
+"🪰"
+],
+"magic": [
+"🪄",
+"✨️",
+"🎩",
+"🔮",
+"🧙",
+"🧝"
+],
+"magic wand": [
+"🪄"
+],
+"magical": [
+"🧝"
+],
+"magician": [
+"🪄"
+],
+"magnet": [
+"🧲"
+],
+"magnetic": [
+"🧭",
+"🧲"
+],
+"magnifying": [
+"🔍️",
+"🔎"
+],
+"mahjong": [
+"🀄️"
+],
+"mahjong red dragon": [
+"🀄️"
+],
+"mai": [
+"🍹"
+],
+"mail": [
+"📧"
+],
+"mailbox": [
+"📪️",
+"📫️",
+"📬️",
+"📭️",
+"📮"
+],
+"maize": [
+"🌽"
+],
+"major": [
+"🔑"
+],
+"makeup": [
+"💄",
+"💅",
+"🪞"
+],
+"malaria": [
+"🦟"
+],
+"male": [
+"♂️",
+"🐏"
+],
+"male sign": [
+"♂️"
+],
+"malt": [
+"🥤"
+],
+"mammal": [
+"🫎",
+"🫏"
+],
+"mammoth": [
+"🦣"
+],
+"man dancing": [
+"🕺"
+],
+"manage": [
+"🤹"
+],
+"mane": [
+"🦁"
+],
+"mango": [
+"🥭"
+],
+"manicure": [
+"💅"
+],
+"mantelpiece": [
+"🕰️"
+],
+"mantelpiece clock": [
+"🕰️"
+],
+"mantilla": [
+"🧕"
+],
+"manual": [
+"🦽"
+],
+"manual wheelchair": [
+"🦽"
+],
+"mao": [
+"👲"
+],
+"map": [
+"🗺️",
+"🗾",
+"📍"
+],
+"map of japan": [
+"🗾"
+],
+"maple": [
+"🍁"
+],
+"maple leaf": [
+"🍁"
+],
+"maracas": [
+"🪇"
+],
+"marathon": [
+"🏃"
+],
+"marching": [
+"🪈"
+],
+"marine": [
+"🪼"
+],
+"marker": [
+"📑"
+],
+"market": [
+"💹"
+],
+"married": [
+"💍"
+],
+"marsupial": [
+"🐨",
+"🦘"
+],
+"martial": [
+"🥋"
+],
+"martial arts uniform": [
+"🥋"
+],
+"martini": [
+"🍸️"
+],
+"mary": [
+"🪬"
+],
+"masjid": [
+"🕌"
+],
+"mask": [
+"😷",
+"🤿",
+"🎭️",
+"👹",
+"👺"
+],
+"massage": [
+"💆"
+],
+"mate": [
+"🧉"
+],
+"math": [
+"➖️",
+"➗️",
+"📏",
+"📐",
+"🟰"
+],
+"matryoshka": [
+"🪆"
+],
+"maybe": [
+"🤷🏿",
+"🤷"
+],
+"mayo": [
+"🪅"
+],
+"maze": [
+"🌽"
+],
+"meat": [
+"🍖",
+"🥩",
+"🥓",
+"🥧"
+],
+"meat on bone": [
+"🍖"
+],
+"meatball": [
+"🧆"
+],
+"meatballs": [
+"🍝"
+],
+"mechanic": [
+"🧰"
+],
+"mechanical": [
+"🦾",
+"🦿"
+],
+"mechanical arm": [
+"🦾"
+],
+"mechanical leg": [
+"🦿"
+],
+"medal": [
+"🎖️",
+"🏅",
+"🥇",
+"🥈",
+"🥉"
+],
+"media": [
+"📝"
+],
+"medical": [
+"⚕️",
+"😷",
+"🩻"
+],
+"medical symbol": [
+"⚕️"
+],
+"medicated": [
+"💊"
+],
+"medicine": [
+"⚕️",
+"🏥",
+"💉",
+"💊",
+"😷",
+"🩸"
+],
+"medieval": [
+"👑"
+],
+"meditate": [
+"🙇"
+],
+"meditation": [
+"🙇",
+"🧘"
+],
+"medium": [
+"◻️",
+"◼️",
+"🔉",
+"⭐️"
+],
+"meeting": [
+"🤝"
+],
+"megaphone": [
+"📣"
+],
+"meh": [
+"😒",
+"😐️",
+"😑",
+"😕",
+"🫤",
+"🫥"
+],
+"melon": [
+"🍈"
+],
+"melt": [
+"🫠"
+],
+"melted": [
+"🫕"
+],
+"melting": [
+"🫠"
+],
+"melting face": [
+"🫠"
+],
+"memo": [
+"📝"
+],
+"memorial": [
+"🪦"
+],
+"men": [
+"👬",
+"🍸️"
+],
+"men holding hands": [
+"👬"
+],
+"menorah": [
+"🕎"
+],
+"menstruation": [
+"🩸"
+],
+"mercy": [
+"🥺"
+],
+"meridians": [
+"🌐"
+],
+"merperson": [
+"🧜"
+],
+"merry": [
+"🎅",
+"🤶"
+],
+"mess": [
+"🫟"
+],
+"message": [
+"💬"
+],
+"metal": [
+"🪙"
+],
+"metro": [
+"🚇️"
+],
+"mexican": [
+"🌮",
+"🌯",
+"🫔"
+],
+"mic": [
+"🎙️",
+"🎤"
+],
+"microbe": [
+"🦠"
+],
+"microphone": [
+"🎤",
+"🎙️"
+],
+"microscope": [
+"🔬"
+],
+"middle": [
+"🖕"
+],
+"middle finger": [
+"🖕"
+],
+"mild": [
+"🤨"
+],
+"military": [
+"🎖️",
+"🪖"
+],
+"military helmet": [
+"🪖"
+],
+"military medal": [
+"🎖️"
+],
+"milk": [
+"🥛",
+"🍼",
+"🐄",
+"🐐",
+"🐮",
+"🧋"
+],
+"milky": [
+"🌌"
+],
+"milky way": [
+"🌌"
+],
+"million": [
+"💰️",
+"💲",
+"💸"
+],
+"millionaire": [
+"🚤"
+],
+"mindblown": [
+"🤯"
+],
+"minibus": [
+"🚐"
+],
+"minidisk": [
+"💽"
+],
+"mining": [
+"⛏️"
+],
+"minus": [
+"➖️"
+],
+"miriam": [
+"🪬"
+],
+"mirror": [
+"🪞",
+"🪩"
+],
+"mirror ball": [
+"🪩"
+],
+"mischievous": [
+"👿"
+],
+"moai": [
+"🗿"
+],
+"mobile": [
+"📱",
+"📲",
+"📴",
+"📵",
+"📳",
+"📶"
+],
+"mobile phone": [
+"📱"
+],
+"mobile phone off": [
+"📴"
+],
+"mobility": [
+"🩼"
+],
+"mode": [
+"📳"
+],
+"model": [
+"🤖",
+"🧠"
+],
+"moisturizer": [
+"🧴"
+],
+"mollusk": [
+"🦑"
+],
+"mom": [
+"🤱"
+],
+"monarch": [
+"🫅"
+],
+"money": [
+"💰️",
+"💸",
+"🤑"
+],
+"money bag": [
+"💰️"
+],
+"money with wings": [
+"💸"
+],
+"moneybag": [
+"💰️"
+],
+"monitor": [
+"🖥️"
+],
+"monkey": [
+"🐒",
+"🐵",
+"🙈",
+"🙉",
+"🙊",
+"🦧"
+],
+"monkey face": [
+"🐵"
+],
+"monocle": [
+"🧐"
+],
+"monorail": [
+"🚝",
+"🚈"
+],
+"monthly": [
+"🈷️"
+],
+"moo": [
+"🐄",
+"🐮"
+],
+"moon": [
+"🌙"
+],
+"moon cake": [
+"🥮"
+],
+"moon viewing ceremony": [
+"🎑"
+],
+"moose": [
+"🫎"
+],
+"mortar": [
+"🧱"
+],
+"mosque": [
+"🕌"
+],
+"mosquito": [
+"🦟"
+],
+"motor": [
+"🛥️",
+"🛵"
+],
+"motor boat": [
+"🛥️"
+],
+"motor scooter": [
+"🛵"
+],
+"motorboat": [
+"🛥️"
+],
+"motorcycle": [
+"🏍️"
+],
+"motorized": [
+"🦼"
+],
+"motorized wheelchair": [
+"🦼"
+],
+"motorway": [
+"🛣️"
+],
+"mount": [
+"🗻"
+],
+"mount fuji": [
+"🗻"
+],
+"mountain": [
+"⛰️",
+"🏔️",
+"🚞",
+"🚠",
+"🚵",
+"🌋"
+],
+"mountain cableway": [
+"🚠"
+],
+"mountain railway": [
+"🚞"
+],
+"mountains": [
+"🌄"
+],
+"mouse": [
+"🐁",
+"🐭",
+"🖱️",
+"🪤"
+],
+"mouse face": [
+"🐭"
+],
+"mouse trap": [
+"🪤"
+],
+"mousetrap": [
+"🪤"
+],
+"moustache": [
+"🥸"
+],
+"mouthless": [
+"😶"
+],
+"movie": [
+"🎬️",
+"🎥",
+"🍿",
+"🎞️",
+"🎦",
+"📽️"
+],
+"movie camera": [
+"🎥"
+],
+"moyai": [
+"🗿"
+],
+"mrs": [
+"🤶"
+],
+"muah": [
+"💗",
+"😘"
+],
+"mug": [
+"🍺"
+],
+"mugs": [
+"🍻"
+],
+"mule": [
+"🫏"
+],
+"multiplication": [
+"✖️",
+"❌️",
+"❎️"
+],
+"multiply": [
+"✖️",
+"❌️",
+"❎️"
+],
+"multitask": [
+"🤹"
+],
+"munch": [
+"😱"
+],
+"muscle": [
+"💪"
+],
+"museum": [
+"🎨",
+"🖼️"
+],
+"mushroom": [
+"🍄"
+],
+"music": [
+"🎵",
+"🎧️",
+"🎶"
+],
+"musical": [
+"🎵",
+"🎶",
+"🎹",
+"🎼"
+],
+"musical keyboard": [
+"🎹"
+],
+"musical note": [
+"🎵"
+],
+"musical notes": [
+"🎶"
+],
+"musical score": [
+"🎼"
+],
+"muslim": [
+"☪️",
+"🕋",
+"🕌"
+],
+"mustache": [
+"🥸"
+],
+"mute": [
+"🔇",
+"🔕",
+"😶"
+],
+"muted": [
+"🔇"
+],
+"muted speaker": [
+"🔇"
+],
+"mwah": [
+"💏"
+],
+"mysterious": [
+"👤"
+],
+"mystery": [
+"🫆"
+],
+"myth": [
+"🧚",
+"🧝",
+"🧞"
+],
+"mythology": [
+"🪽"
+],
+"naan": [
+"🫓"
+],
+"nail": [
+"💅"
+],
+"nail polish": [
+"💅"
+],
+"name badge": [
+"📛"
+],
+"nap": [
+"😫",
+"😴",
+"🛌",
+"🥱"
+],
+"nasty": [
+"🤢"
+],
+"national": [
+"🏞️"
+],
+"national park": [
+"🏞️"
+],
+"natural": [
+"🫚"
+],
+"nauseated": [
+"🤢"
+],
+"nauseated face": [
+"🤢"
+],
+"navigation": [
+"🧭"
+],
+"nazar": [
+"🧿"
+],
+"nazar amulet": [
+"🧿"
+],
+"neck": [
+"🧣"
+],
+"necklace": [
+"📿"
+],
+"necktie": [
+"👔"
+],
+"nectarine": [
+"🍊"
+],
+"needle": [
+"🪡",
+"💉",
+"🧵"
+],
+"negative": [
+"📉",
+"🧲"
+],
+"nerd": [
+"🤓"
+],
+"nerd face": [
+"🤓"
+],
+"nerves": [
+"😟"
+],
+"nervous": [
+"💗",
+"😅",
+"😓",
+"😟",
+"😰",
+"🫦"
+],
+"nest": [
+"🪹",
+"🪺"
+],
+"nest with eggs": [
+"🪺"
+],
+"nesting": [
+"🪆",
+"🪹",
+"🪺"
+],
+"nesting dolls": [
+"🪆"
+],
+"net": [
+"🥅",
+"⛹️"
+],
+"network": [
+"🛜"
+],
+"neutral": [
+"😐️"
+],
+"neutral face": [
+"😐️"
+],
+"new button": [
+"🆕"
+],
+"new moon": [
+"🌑"
+],
+"new moon face": [
+"🌚"
+],
+"newborn": [
+"🍼",
+"🐥",
+"👶"
+],
+"news": [
+"📰",
+"🗞️"
+],
+"newspaper": [
+"📰",
+"🗞️"
+],
+"next track button": [
+"⏭️"
+],
+"ng button": [
+"🆖"
+],
+"nib": [
+"✒️",
+"🔏"
+],
+"nice": [
+"✨️",
+"👏",
+"😀",
+"😁",
+"😛"
+],
+"night with stars": [
+"🌃"
+],
+"ninja": [
+"🥷"
+],
+"no": [
+"❌️"
+],
+"no bicycles": [
+"🚳"
+],
+"no entry": [
+"⛔️"
+],
+"no littering": [
+"🚯"
+],
+"no mobile phones": [
+"📵"
+],
+"no pedestrians": [
+"🚷"
+],
+"no smoking": [
+"🚭️"
+],
+"noble": [
+"🫅"
+],
+"noodle": [
+"🍜"
+],
+"nooo": [
+"😩"
+],
+"nope": [
+"👎️"
+],
+"north": [
+"⬆️"
+],
+"northeast": [
+"↗️"
+],
+"northwest": [
+"↖️"
+],
+"nose": [
+"👃",
+"🐽",
+"😤",
+"🚅",
+"🥸"
+],
+"noses": [
+"👃"
+],
+"nosey": [
+"👃"
+],
+"notebook": [
+"📓",
+"📔",
+"📒"
+],
+"notepad": [
+"🗒️"
+],
+"notes": [
+"🎶",
+"📋️",
+"📝"
+],
+"notice": [
+"🪧"
+],
+"novels": [
+"📖",
+"📚️"
+],
+"numbers": [
+"🔢"
+],
+"nuptials": [
+"💒"
+],
+"nursing": [
+"🤱"
+],
+"nurturing": [
+"🪴"
+],
+"nut": [
+"🔩",
+"🥜"
+],
+"nut and bolt": [
+"🔩"
+],
+"nutty": [
+"😜"
+],
+"nyc": [
+"🗽"
+],
+"oar": [
+"🚣"
+],
+"oatmeal": [
+"🥣"
+],
+"octagonal": [
+"🛑"
+],
+"octoberfest": [
+"🍺"
+],
+"octopus": [
+"🐙"
+],
+"oden": [
+"🍢"
+],
+"odor": [
+"👃"
+],
+"offer": [
+"🫴"
+],
+"office": [
+"🏢",
+"🏣",
+"🏤",
+"💻️",
+"💼"
+],
+"office building": [
+"🏢"
+],
+"officer": [
+"👮"
+],
+"ogre": [
+"👹"
+],
+"oil drum": [
+"🛢️"
+],
+"ok": [
+"👌🏿"
+],
+"ok button": [
+"🆗"
+],
+"ok hand": [
+"👌"
+],
+"okay": [
+"👌🏿",
+"🆗",
+"👌"
+],
+"oktoberfest": [
+"🍺"
+],
+"old key": [
+"🗝️"
+],
+"old man": [
+"👴"
+],
+"old woman": [
+"👵"
+],
+"older person": [
+"🧓"
+],
+"olive": [
+"🫒"
+],
+"omg": [
+"😱"
+],
+"omw": [
+"👣",
+"🔜"
+],
+"oncoming": [
+"👊",
+"🚍️",
+"🚔️",
+"🚖",
+"🚘️"
+],
+"oncoming automobile": [
+"🚘️"
+],
+"oncoming bus": [
+"🚍️"
+],
+"oncoming fist": [
+"👊"
+],
+"oncoming police car": [
+"🚔️"
+],
+"oncoming taxi": [
+"🚖"
+],
+"onion": [
+"🧅"
+],
+"oolong": [
+"🍵"
+],
+"oops": [
+"🙊",
+"🤭",
+"🫗"
+],
+"open book": [
+"📖"
+],
+"open file folder": [
+"📂"
+],
+"open hands": [
+"👐"
+],
+"opening": [
+"🪟"
+],
+"ophiuchus": [
+"⛎️",
+"🐍"
+],
+"optical": [
+"💿️",
+"💽",
+"📀"
+],
+"optical disk": [
+"💿️"
+],
+"orange": [
+"📙",
+"🔶",
+"🔸",
+"🟠",
+"🟧",
+"🧡"
+],
+"orange book": [
+"📙"
+],
+"orange circle": [
+"🟠"
+],
+"orange heart": [
+"🧡"
+],
+"orange square": [
+"🟧"
+],
+"orangutan": [
+"🦧"
+],
+"orchestra": [
+"🪈",
+"🪉"
+],
+"organ": [
+"🫀",
+"🫁"
+],
+"orienteering": [
+"🧭"
+],
+"orthodox": [
+"☦️"
+],
+"orthodox cross": [
+"☦️"
+],
+"orthoptera": [
+"🦗"
+],
+"ostentatious": [
+"🦚"
+],
+"otter": [
+"🦦"
+],
+"ouch": [
+"🤕",
+"🪼"
+],
+"outbox": [
+"📤️"
+],
+"outbox tray": [
+"📤️"
+],
+"outdoors": [
+"🌻",
+"🥾"
+],
+"outgoing": [
+"📩"
+],
+"outlined": [
+"☺️",
+"❔️",
+"❕️",
+"🔳"
+],
+"outtie": [
+"👋"
+],
+"overeat": [
+"🫃",
+"🫄"
+],
+"owl": [
+"🦉"
+],
+"oyster": [
+"🦪",
+"🥡"
+],
+"p button": [
+"🅿️"
+],
+"pace": [
+"🚶"
+],
+"package": [
+"📦️"
+],
+"packing": [
+"🛃",
+"🛄",
+"🧳"
+],
+"pad": [
+"🗒️",
+"🗓️"
+],
+"paddle": [
+"🏓",
+"🚣"
+],
+"paella": [
+"🥘"
+],
+"page": [
+"📃",
+"📄"
+],
+"page facing up": [
+"📄"
+],
+"page with curl": [
+"📃"
+],
+"pager": [
+"📟️"
+],
+"paid": [
+"💰️",
+"🤑"
+],
+"pail": [
+"🥡",
+"🪣"
+],
+"pain": [
+"🥲"
+],
+"paint": [
+"🫟"
+],
+"paintbrush": [
+"🖌️"
+],
+"painter": [
+"🎨"
+],
+"painting": [
+"🎨",
+"🖌️",
+"🖼️"
+],
+"pair": [
+"👯"
+],
+"palace": [
+"💂"
+],
+"palette": [
+"🎨"
+],
+"palm": [
+"🌴",
+"🫳",
+"🫴",
+"🥥",
+"🪬"
+],
+"palm down hand": [
+"🫳"
+],
+"palm tree": [
+"🌴"
+],
+"palm up hand": [
+"🫴"
+],
+"palms": [
+"🤲"
+],
+"palms up together": [
+"🤲"
+],
+"pamonha": [
+"🫔"
+],
+"pamper": [
+"🧖"
+],
+"pan": [
+"🥘",
+"🍳"
+],
+"pancake": [
+"🥞"
+],
+"pancakes": [
+"🥞"
+],
+"panda": [
+"🐼"
+],
+"panic": [
+"🫨"
+],
+"panting": [
+"🥵"
+],
+"pants": [
+"👖",
+"🩳"
+],
+"paperclip": [
+"📎",
+"🖇️"
+],
+"paperclips": [
+"🖇️"
+],
+"parachute": [
+"🪂"
+],
+"parasail": [
+"🪂"
+],
+"parasite": [
+"🪱"
+],
+"parcel": [
+"📦️"
+],
+"park": [
+"🏞️",
+"🎡",
+"🎢",
+"🛝"
+],
+"parking": [
+"🅿️"
+],
+"parlor": [
+"💇"
+],
+"parrot": [
+"🦜"
+],
+"part alternation mark": [
+"〽️"
+],
+"party": [
+"🎉",
+"🥳"
+],
+"party popper": [
+"🎉"
+],
+"partying": [
+"🥳",
+"👯"
+],
+"partying face": [
+"🥳"
+],
+"pass": [
+"⛔️"
+],
+"passenger": [
+"🛳️",
+"⛴️",
+"🚢"
+],
+"passenger ship": [
+"🛳️"
+],
+"passing": [
+"🈴"
+],
+"passport": [
+"🛂"
+],
+"passport control": [
+"🛂"
+],
+"password": [
+"🔑"
+],
+"pasta": [
+"🍝"
+],
+"pastry": [
+"🍥",
+"🍰",
+"🎂",
+"🥧"
+],
+"patience": [
+"🤌"
+],
+"patrol": [
+"🚓"
+],
+"pause": [
+"⏯️",
+"⏸️",
+"🫷",
+"🫸"
+],
+"pause button": [
+"⏸️"
+],
+"paw": [
+"🐾"
+],
+"paw prints": [
+"🐾"
+],
+"pawn": [
+"♟️"
+],
+"paws": [
+"🐾"
+],
+"pay": [
+"💲",
+"💳️",
+"💸"
+],
+"paying": [
+"💰️"
+],
+"pea": [
+"🫛"
+],
+"pea pod": [
+"🫛"
+],
+"peace": [
+"☮️",
+"✌️",
+"🕊️",
+"😌",
+"🧘",
+"🪷"
+],
+"peace symbol": [
+"☮️"
+],
+"peaceful": [
+"☮️",
+"😇"
+],
+"peach": [
+"🍑"
+],
+"peacock": [
+"🦚"
+],
+"peahen": [
+"🦚"
+],
+"peanut": [
+"🥜"
+],
+"peanuts": [
+"🥜"
+],
+"pear": [
+"🍐"
+],
+"pearl": [
+"🦪",
+"🧋",
+"🫧"
+],
+"pearly": [
+"🦷"
+],
+"pedestrian": [
+"🚶",
+"🚷",
+"🚸"
+],
+"pedestrians": [
+"🚷"
+],
+"peek": [
+"🫣"
+],
+"peeking": [
+"🫣"
+],
+"peep": [
+"👀",
+"🫣"
+],
+"pen": [
+"🖊️",
+"🔏",
+"🖋️",
+"✒️"
+],
+"penalty": [
+"🟥",
+"🟨"
+],
+"pencil": [
+"✏️",
+"📝"
+],
+"penguin": [
+"🐧"
+],
+"pensive": [
+"😔"
+],
+"pensive face": [
+"😔"
+],
+"people hugging": [
+"🫂"
+],
+"people wrestling": [
+"🤼"
+],
+"pepper": [
+"🌶️",
+"🫑"
+],
+"pepperoni": [
+"🍕"
+],
+"percussion": [
+"🪇"
+],
+"perfect": [
+"💯"
+],
+"performing": [
+"🎭️"
+],
+"performing arts": [
+"🎭️"
+],
+"persevere": [
+"😣"
+],
+"persevering": [
+"😣"
+],
+"persevering face": [
+"😣"
+],
+"person biking": [
+"🚴"
+],
+"person bouncing ball": [
+"⛹️"
+],
+"person bowing": [
+"🙇"
+],
+"person cartwheeling": [
+"🤸"
+],
+"person climbing": [
+"🧗"
+],
+"person facepalming": [
+"🤦"
+],
+"person fencing": [
+"🤺"
+],
+"person frowning": [
+"🙍"
+],
+"person gesturing no": [
+"🙅"
+],
+"person gesturing ok": [
+"🙆"
+],
+"person getting haircut": [
+"💇"
+],
+"person getting massage": [
+"💆"
+],
+"person golfing": [
+"🏌️"
+],
+"person in bed": [
+"🛌"
+],
+"person in tuxedo": [
+"🤵"
+],
+"person juggling": [
+"🤹"
+],
+"person kneeling": [
+"🧎"
+],
+"person lifting weights": [
+"🏋️"
+],
+"person mountain biking": [
+"🚵"
+],
+"person playing handball": [
+"🤾"
+],
+"person pouting": [
+"🙎"
+],
+"person raising hand": [
+"🙋"
+],
+"person rowing boat": [
+"🚣"
+],
+"person running": [
+"🏃"
+],
+"person shrugging": [
+"🤷"
+],
+"person standing": [
+"🧍"
+],
+"person surfing": [
+"🏄️"
+],
+"person swimming": [
+"🏊️"
+],
+"person taking bath": [
+"🛀"
+],
+"person tipping hand": [
+"💁"
+],
+"person walking": [
+"🚶"
+],
+"person wearing turban": [
+"👳"
+],
+"person with crown": [
+"🫅"
+],
+"person with skullcap": [
+"👲"
+],
+"person with veil": [
+"👰"
+],
+"personal": [
+"💻️"
+],
+"pest": [
+"🦟",
+"🪰",
+"🪳"
+],
+"pester": [
+"🦡"
+],
+"pet": [
+"🐇",
+"🐈️",
+"🐕️",
+"🐰",
+"🐱",
+"🐶"
+],
+"petri": [
+"🧫"
+],
+"petri dish": [
+"🧫"
+],
+"pga": [
+"🏌️"
+],
+"pho": [
+"🍜"
+],
+"phone": [
+"📱",
+"🤙🏿"
+],
+"phones": [
+"📵"
+],
+"photo": [
+"📸",
+"📷️"
+],
+"piano": [
+"🎹"
+],
+"piccolo": [
+"🪈"
+],
+"pick": [
+"⛏️",
+"⚒️",
+"🪮",
+"🙋",
+"🫳"
+],
+"picket": [
+"🪧"
+],
+"pickle": [
+"🥒"
+],
+"pickup": [
+"🛻"
+],
+"pickup truck": [
+"🛻"
+],
+"picnic": [
+"🧺"
+],
+"pie": [
+"🥧"
+],
+"piece": [
+"🧩"
+],
+"pierogi": [
+"🥟"
+],
+"pig": [
+"🐖",
+"🐷",
+"🐽",
+"🐗"
+],
+"pig face": [
+"🐷"
+],
+"pig nose": [
+"🐽"
+],
+"pile": [
+"💩"
+],
+"pile of poo": [
+"💩"
+],
+"pill": [
+"💊"
+],
+"pills": [
+"💊"
+],
+"pin": [
+"🧷",
+"📌",
+"📍"
+],
+"pina": [
+"🍍"
+],
+"pinada": [
+"🪅"
+],
+"pinata": [
+"🪅"
+],
+"pinch": [
+"👌"
+],
+"pinched": [
+"🤌"
+],
+"pinched fingers": [
+"🤌"
+],
+"pinching": [
+"🤏"
+],
+"pinching hand": [
+"🤏"
+],
+"pine": [
+"🎍",
+"🌲"
+],
+"pine decoration": [
+"🎍"
+],
+"pineapple": [
+"🍍"
+],
+"ping": [
+"🏓"
+],
+"ping pong": [
+"🏓"
+],
+"pingpong": [
+"🏓"
+],
+"pink": [
+"🩷"
+],
+"pink heart": [
+"🩷"
+],
+"pinocchio": [
+"🤥"
+],
+"pint": [
+"🍺"
+],
+"pipe": [
+"🪈"
+],
+"pirate": [
+"🦜"
+],
+"pisces": [
+"♓️",
+"🐟️"
+],
+"pissed": [
+"😒",
+"🤬"
+],
+"pistol": [
+"🔫"
+],
+"pita": [
+"🫓"
+],
+"pitch": [
+"🤾"
+],
+"pity": [
+"🙇"
+],
+"pixelated": [
+"👾"
+],
+"pixie": [
+"🧚"
+],
+"pizza": [
+"🍕",
+"😋",
+"🤤"
+],
+"placard": [
+"🪧"
+],
+"place of worship": [
+"🛐"
+],
+"plane": [
+"✈️",
+"🛄",
+"🛩️",
+"🛫",
+"🛬"
+],
+"planet": [
+"🪐"
+],
+"plankton": [
+"🪼"
+],
+"plaque": [
+"🪧"
+],
+"plate": [
+"🍽️"
+],
+"play button": [
+"▶️"
+],
+"player": [
+"⛹️"
+],
+"playful": [
+"🦦"
+],
+"playground": [
+"🛝"
+],
+"playground slide": [
+"🛝"
+],
+"playing": [
+"🎴",
+"🤽",
+"🤾",
+"🛝"
+],
+"plaything": [
+"🧸"
+],
+"pleading": [
+"🥺"
+],
+"pleading face": [
+"🥺"
+],
+"please": [
+"🥺",
+"🙏",
+"🥹"
+],
+"plug": [
+"🔌"
+],
+"plumage": [
+"🪶"
+],
+"plumber": [
+"🪠"
+],
+"plunger": [
+"🪠"
+],
+"plus": [
+"➕️"
+],
+"plush": [
+"🧸"
+],
+"pod": [
+"🫛"
+],
+"pointed": [
+"🔺",
+"🔻"
+],
+"pointing": [
+"☝️",
+"👆️",
+"👇️",
+"👈️",
+"👉️",
+"🫵"
+],
+"poke": [
+"🫵"
+],
+"pole": [
+"🎣",
+"💈"
+],
+"police": [
+"👮",
+"🚓",
+"🚔️",
+"🚨"
+],
+"police car": [
+"🚓"
+],
+"police car light": [
+"🚨"
+],
+"police officer": [
+"👮"
+],
+"polish": [
+"💅"
+],
+"polo": [
+"🤽"
+],
+"ponder": [
+"🤔"
+],
+"pondering": [
+"🤔"
+],
+"pong": [
+"🏓"
+],
+"poo": [
+"💩"
+],
+"poodle": [
+"🐩"
+],
+"pool": [
+"🎱",
+"👙"
+],
+"poop": [
+"💩",
+"🪠"
+],
+"pop": [
+"🍿",
+"🧨"
+],
+"popcorn": [
+"🍿"
+],
+"popper": [
+"🎉"
+],
+"popping": [
+"🍾",
+"🧨"
+],
+"pork": [
+"🐖",
+"🐷"
+],
+"porkchop": [
+"🥩"
+],
+"porous": [
+"🧽"
+],
+"porridge": [
+"🥣"
+],
+"poseidon": [
+"🔱"
+],
+"position": [
+"🧘"
+],
+"positive": [
+"🧲"
+],
+"post": [
+"🏣",
+"🏤",
+"📯",
+"🚩"
+],
+"post office": [
+"🏤"
+],
+"postal": [
+"📯"
+],
+"postal horn": [
+"📯"
+],
+"postbox": [
+"📮",
+"📪️",
+"📫️",
+"📬️",
+"📭️"
+],
+"pot": [
+"🍯",
+"🍲",
+"💰️",
+"🪴",
+"🫕",
+"🫖"
+],
+"pot of food": [
+"🍲"
+],
+"potable": [
+"🚰"
+],
+"potable water": [
+"🚰"
+],
+"potassium": [
+"🍌"
+],
+"potato": [
+"🥔",
+"🍠"
+],
+"potsticker": [
+"🥟"
+],
+"potted": [
+"🪴"
+],
+"potted plant": [
+"🪴"
+],
+"pouch": [
+"👝"
+],
+"poultry": [
+"🍗"
+],
+"poultry leg": [
+"🍗"
+],
+"pound": [
+"💷",
+"#️",
+"👊"
+],
+"pound banknote": [
+"💷"
+],
+"pounds": [
+"💷"
+],
+"pour": [
+"🫗"
+],
+"pouring": [
+"🫗"
+],
+"pouring liquid": [
+"🫗"
+],
+"pouting": [
+"😾",
+"🙎",
+"😡"
+],
+"pouting cat": [
+"😾"
+],
+"powerlifting": [
+"🏋️"
+],
+"praise": [
+"🙌"
+],
+"prawn": [
+"🍤"
+],
+"pray": [
+"🙏",
+"🛐",
+"🤲"
+],
+"prayed": [
+"👏"
+],
+"prayer": [
+"📿",
+"🤲"
+],
+"prayer beads": [
+"📿"
+],
+"predator": [
+"🐅",
+"🐆",
+"🐯"
+],
+"pregnant": [
+"🤰",
+"🫃",
+"🫄",
+"👶"
+],
+"pregnant man": [
+"🫃"
+],
+"pregnant person": [
+"🫄"
+],
+"pregnant woman": [
+"🤰"
+],
+"preserver": [
+"🛟"
+],
+"pretty": [
+"🥺",
+"🦋",
+"🦚"
+],
+"pretzel": [
+"🥨"
+],
+"previous": [
+"⏮️"
+],
+"pride": [
+"🌈"
+],
+"prince": [
+"🤴"
+],
+"princess": [
+"👸"
+],
+"print": [
+"🐾",
+"👣",
+"🫆"
+],
+"printer": [
+"🖨️"
+],
+"prints": [
+"🐾"
+],
+"privacy": [
+"🔏"
+],
+"private": [
+"🔒️"
+],
+"prize": [
+"🏆️"
+],
+"probing": [
+"🦯"
+],
+"programming": [
+"💻️",
+"⌨️"
+],
+"prohibit": [
+"🙅"
+],
+"prohibited": [
+"🚫",
+"⛔️",
+"🈲",
+"📵",
+"🔕",
+"🔞"
+],
+"projector": [
+"📽️"
+],
+"proof": [
+"🧾"
+],
+"prophecy": [
+"🥠"
+],
+"prosthetic": [
+"🦾",
+"🦿"
+],
+"protect": [
+"🪬"
+],
+"protection": [
+"🥽",
+"🪬"
+],
+"protest": [
+"🪧"
+],
+"proud": [
+"🥹",
+"🥲",
+"🦚"
+],
+"puck": [
+"🏒"
+],
+"pudding": [
+"🍮"
+],
+"puke": [
+"🤮"
+],
+"pulled": [
+"👮"
+],
+"pulsating": [
+"💓"
+],
+"pulse": [
+"💓",
+"💗",
+"🫀"
+],
+"pump": [
+"⛽️"
+],
+"pumpkin": [
+"🎃",
+"🥧"
+],
+"punch": [
+"✊️",
+"👊"
+],
+"punctuation": [
+"‼️",
+"⁉️",
+"❓️",
+"❔️",
+"❕️",
+"❗️"
+],
+"punk": [
+"🧷"
+],
+"puppies": [
+"🐶"
+],
+"puppy": [
+"🐶",
+"🥺"
+],
+"purity": [
+"🪷"
+],
+"purple": [
+"💜",
+"🟣",
+"🟪",
+"👿",
+"💟",
+"😈"
+],
+"purple circle": [
+"🟣"
+],
+"purple heart": [
+"💜"
+],
+"purple square": [
+"🟪"
+],
+"purse": [
+"👛",
+"👜",
+"👝"
+],
+"push": [
+"🫷",
+"🫸"
+],
+"pushing": [
+"🫷",
+"🫸"
+],
+"pushpin": [
+"📌",
+"📍"
+],
+"putt": [
+"🏌️"
+],
+"puzzle": [
+"🧩"
+],
+"puzzle piece": [
+"🧩"
+],
+"python": [
+"🐍"
+],
+"quarter": [
+"🌓",
+"🌗",
+"🌛",
+"🌜️"
+],
+"queen": [
+"👑",
+"👸"
+],
+"queer": [
+"🌈"
+],
+"quench": [
+"🧯"
+],
+"quiet": [
+"🔇",
+"🔕",
+"😶",
+"🙊",
+"🤐",
+"🤫"
+],
+"rabbit": [
+"🐇",
+"🐰"
+],
+"rabbit face": [
+"🐰"
+],
+"raccoon": [
+"🦝"
+],
+"race": [
+"🏁",
+"🏃"
+],
+"racehorse": [
+"🏇",
+"🐎"
+],
+"racing": [
+"🏇",
+"🏎️",
+"🏁",
+"🏃",
+"🏍️",
+"🐎"
+],
+"racing car": [
+"🏎️"
+],
+"racquet": [
+"🎾",
+"🏸"
+],
+"rad": [
+"👌",
+"😎"
+],
+"radio": [
+"📻️",
+"🔘"
+],
+"radio button": [
+"🔘"
+],
+"radioactive": [
+"☢️"
+],
+"radish": [
+"🫜"
+],
+"raft": [
+"🚣"
+],
+"rage": [
+"😠",
+"😡"
+],
+"rail": [
+"🚈"
+],
+"railway car": [
+"🚃"
+],
+"railway track": [
+"🛤️"
+],
+"rain": [
+"🌧️",
+"☔️",
+"⛈️",
+"🌦️",
+"☂️",
+"⛱️"
+],
+"rainbow": [
+"🌈"
+],
+"raise": [
+"🙋"
+],
+"raised": [
+"✊️",
+"✋️",
+"📫️",
+"📬️",
+"🤚",
+"🤨"
+],
+"raised fist": [
+"✊️"
+],
+"raised hand": [
+"✋️"
+],
+"raising": [
+"🙋",
+"🙌"
+],
+"raising hands": [
+"🙌"
+],
+"ram": [
+"🧠",
+"💾",
+"🐏",
+"♈️"
+],
+"ramadan": [
+"☪️",
+"🌙"
+],
+"ramen": [
+"🍜"
+],
+"ranch": [
+"🏠️",
+"🏡"
+],
+"range": [
+"🏌️"
+],
+"rat": [
+"🐀"
+],
+"rattle": [
+"🪇"
+],
+"rawr": [
+"🦁"
+],
+"rays": [
+"☀️"
+],
+"razor": [
+"🪒"
+],
+"reading": [
+"📖",
+"📗",
+"📘",
+"📙",
+"📚️"
+],
+"realization": [
+"🤭"
+],
+"realize": [
+"💭"
+],
+"rebound": [
+"🪃"
+],
+"rebuild": [
+"👷"
+],
+"receipt": [
+"🧾"
+],
+"receive": [
+"📥️",
+"📨",
+"📲"
+],
+"receiver": [
+"📞"
+],
+"record button": [
+"⏺️"
+],
+"recorder": [
+"🪈"
+],
+"recreational": [
+"🚙"
+],
+"recycle": [
+"♻️"
+],
+"recycling": [
+"♻️"
+],
+"recycling symbol": [
+"♻️"
+],
+"red apple": [
+"🍎"
+],
+"red circle": [
+"🔴"
+],
+"red envelope": [
+"🧧"
+],
+"red exclamation mark": [
+"❗️"
+],
+"red hair": [
+"🦰"
+],
+"red heart": [
+"❤️"
+],
+"red paper lantern": [
+"🏮"
+],
+"red question mark": [
+"❓️"
+],
+"red square": [
+"🟥"
+],
+"redhead": [
+"🦰"
+],
+"reef": [
+"🪸"
+],
+"reflection": [
+"🪞"
+],
+"reflector": [
+"🪞"
+],
+"refresh": [
+"🔃",
+"🔄"
+],
+"refuse": [
+"🫷",
+"🫸"
+],
+"regal": [
+"🫅"
+],
+"registered": [
+"®️"
+],
+"regret": [
+"🙇"
+],
+"relationship": [
+"💑"
+],
+"relax": [
+"💆",
+"🤌",
+"🧖",
+"🧘"
+],
+"relaxed": [
+"☺️",
+"😎"
+],
+"relaxing": [
+"💆"
+],
+"relief": [
+"😌"
+],
+"relieved": [
+"😌",
+"😥",
+"🥲"
+],
+"relieved face": [
+"😌"
+],
+"reload": [
+"🔃"
+],
+"reminder": [
+"🎗️"
+],
+"reminder ribbon": [
+"🎗️"
+],
+"remodel": [
+"👷"
+],
+"rent": [
+"🏠️",
+"💸"
+],
+"repair": [
+"👷"
+],
+"repairs": [
+"🔨"
+],
+"repeat": [
+"🔁",
+"🔂"
+],
+"repeat button": [
+"🔁"
+],
+"repeat single button": [
+"🔂"
+],
+"repercussion": [
+"🪃"
+],
+"reptile": [
+"🦎"
+],
+"rescue": [
+"⛑️",
+"🛟"
+],
+"reserved": [
+"🈯️"
+],
+"resist": [
+"🥹"
+],
+"resort": [
+"⛵️"
+],
+"respect": [
+"🫡"
+],
+"respiration": [
+"🫁"
+],
+"restriction": [
+"🔞"
+],
+"restroom": [
+"🚻",
+"🚹️",
+"🚺️",
+"🚾"
+],
+"reverse": [
+"⏪️",
+"◀️"
+],
+"reverse button": [
+"◀️"
+],
+"revolver": [
+"🔫"
+],
+"revolving": [
+"💞",
+"🚨"
+],
+"revolving hearts": [
+"💞"
+],
+"rewind": [
+"⏪️"
+],
+"rewindershins": [
+"🔄"
+],
+"rex": [
+"🦖"
+],
+"rhinoceros": [
+"🦏"
+],
+"rhythm": [
+"🪘"
+],
+"ribbon": [
+"🎀",
+"🎗️",
+"💝"
+],
+"rice": [
+"🌾",
+"🍘",
+"🍙",
+"🍚",
+"🍛"
+],
+"rice ball": [
+"🍙"
+],
+"rice cracker": [
+"🍘"
+],
+"rich": [
+"💰️",
+"💶",
+"🧐",
+"🪙"
+],
+"rickshaw": [
+"🛺"
+],
+"ride": [
+"🚲️"
+],
+"riding": [
+"🏇",
+"🚴",
+"🚵"
+],
+"right anger bubble": [
+"🗯️"
+],
+"right arrow": [
+"➡️"
+],
+"rights": [
+"⚖️",
+"✊🏿"
+],
+"rightward": [
+"🫱",
+"🫸"
+],
+"rightwards": [
+"🫱",
+"🫸",
+"🤜"
+],
+"rightwards hand": [
+"🫱"
+],
+"rightwards pushing hand": [
+"🫸"
+],
+"ring": [
+"💍",
+"🛟",
+"🤼"
+],
+"ring buoy": [
+"🛟"
+],
+"ringed": [
+"🪐"
+],
+"ringed planet": [
+"🪐"
+],
+"ringlets": [
+"🦱"
+],
+"rip": [
+"🪦"
+],
+"ripe": [
+"🍎"
+],
+"ripped": [
+"💪"
+],
+"rise": [
+"💹"
+],
+"river": [
+"🚣"
+],
+"roach": [
+"🪳"
+],
+"road": [
+"🛣️"
+],
+"roar": [
+"🦁"
+],
+"roasted": [
+"🍠"
+],
+"roasted sweet potato": [
+"🍠"
+],
+"robot": [
+"🤖"
+],
+"rock": [
+"🪨",
+"👊",
+"🥌",
+"🧗",
+"🧷"
+],
+"rocket": [
+"🚀"
+],
+"rockets": [
+"🚀"
+],
+"rofl": [
+"😂",
+"😆",
+"🤣"
+],
+"roflcopter": [
+"🚁"
+],
+"roflmao": [
+"😂",
+"🤣"
+],
+"roll": [
+"🧻",
+"🥐"
+],
+"roll of paper": [
+"🧻"
+],
+"rolled": [
+"🗞️"
+],
+"roller": [
+"🎢",
+"🛼",
+"🧳"
+],
+"roller coaster": [
+"🎢"
+],
+"roller skate": [
+"🛼"
+],
+"rolling": [
+"🙄",
+"🤣"
+],
+"rolodex": [
+"📇"
+],
+"romantic": [
+"💚",
+"😍",
+"😘"
+],
+"rooster": [
+"🐓"
+],
+"root": [
+"🫚",
+"🫜"
+],
+"root vegetable": [
+"🫜"
+],
+"rope": [
+"🪢"
+],
+"ropeway": [
+"🚡"
+],
+"rose": [
+"🌹"
+],
+"rosette": [
+"🏵️"
+],
+"rotting": [
+"🪰"
+],
+"round pushpin": [
+"📍"
+],
+"roundhouse": [
+"🛖"
+],
+"router": [
+"🛜"
+],
+"row": [
+"🚣"
+],
+"rowboat": [
+"🚣"
+],
+"rowing": [
+"🚣"
+],
+"royal": [
+"👑",
+"👸",
+"🤴",
+"🫅"
+],
+"royalty": [
+"👑",
+"👸",
+"🤴",
+"🫅"
+],
+"rub": [
+"🧞"
+],
+"rucksack": [
+"🎒"
+],
+"rugby": [
+"🏉"
+],
+"rugby football": [
+"🏉"
+],
+"rule": [
+"📐"
+],
+"ruler": [
+"📏",
+"📐"
+],
+"rung": [
+"🪜"
+],
+"running": [
+"🎽",
+"👟",
+"💨"
+],
+"running shirt": [
+"🎽"
+],
+"running shoe": [
+"👟"
+],
+"rush": [
+"🏃"
+],
+"rushed": [
+"😰"
+],
+"russia": [
+"🪆"
+],
+"sad": [
+"😢"
+],
+"safari": [
+"🦁"
+],
+"safety": [
+"🦺",
+"🧷",
+"🛟",
+"🫆"
+],
+"safety pin": [
+"🧷"
+],
+"safety vest": [
+"🦺"
+],
+"sagittarius": [
+"♐️",
+"🏹"
+],
+"sailboat": [
+"⛵️"
+],
+"sailing": [
+"⛵️"
+],
+"sake": [
+"🍶"
+],
+"salad": [
+"🥗",
+"🥬",
+"🫜"
+],
+"salon": [
+"💆"
+],
+"salsa": [
+"💃",
+"🕺"
+],
+"salt": [
+"🧂"
+],
+"salty": [
+"🧂"
+],
+"salute": [
+"🖖",
+"🫡"
+],
+"saluting": [
+"🫡"
+],
+"saluting face": [
+"🫡"
+],
+"sand": [
+"⌛️",
+"⏳️"
+],
+"sandal": [
+"👡",
+"🩴"
+],
+"sandals": [
+"🩴"
+],
+"sandwich": [
+"🥪"
+],
+"santa": [
+"🎅",
+"🤶"
+],
+"santa claus": [
+"🎅"
+],
+"sapling": [
+"🌱"
+],
+"sarcasm": [
+"💁",
+"🫠"
+],
+"sarcastic": [
+"💁",
+"🤌",
+"🫠"
+],
+"sari": [
+"🥻"
+],
+"sash": [
+"🎽"
+],
+"sassy": [
+"💁"
+],
+"satchel": [
+"🎒"
+],
+"satellite": [
+"🛰️",
+"📡"
+],
+"satellite antenna": [
+"📡"
+],
+"satisfied": [
+"😊"
+],
+"saturn": [
+"🪐"
+],
+"saturnine": [
+"🪐"
+],
+"sauce": [
+"🫙"
+],
+"saucer": [
+"🛸"
+],
+"sauna": [
+"🧖"
+],
+"sauropod": [
+"🦕"
+],
+"sausage": [
+"🌭"
+],
+"save": [
+"🛟"
+],
+"saver": [
+"🛟"
+],
+"savor": [
+"😋"
+],
+"saw": [
+"🪚"
+],
+"sax": [
+"🎷"
+],
+"saxophone": [
+"🎷"
+],
+"scale": [
+"⚖️",
+"🧗"
+],
+"scales": [
+"♎️",
+"⚖️"
+],
+"scared": [
+"😨"
+],
+"scarf": [
+"🧣"
+],
+"scary": [
+"👹",
+"👻",
+"😦",
+"😧",
+"🧛",
+"🧟"
+],
+"scene": [
+"⏭️",
+"⏮️"
+],
+"schmear": [
+"🥯"
+],
+"scholar": [
+"🎓️"
+],
+"school": [
+"🏫",
+"🎒",
+"📇",
+"📔",
+"📚️",
+"📼"
+],
+"science": [
+"📡",
+"🔍️",
+"🔎",
+"🔬",
+"🔭",
+"🦠"
+],
+"scientist": [
+"🥼"
+],
+"scissors": [
+"✂️"
+],
+"scoop": [
+"🪏"
+],
+"scooter": [
+"🛴",
+"🛵"
+],
+"score": [
+"🎼",
+"💯"
+],
+"scorpio": [
+"♏️",
+"🦂"
+],
+"scorpion": [
+"🦂",
+"♏️"
+],
+"scorpius": [
+"♏️",
+"🦂"
+],
+"scotch": [
+"🥃"
+],
+"scowl": [
+"🙎"
+],
+"scream": [
+"😱"
+],
+"screamer": [
+"😱"
+],
+"screaming": [
+"😱"
+],
+"screw": [
+"🪛"
+],
+"screwdriver": [
+"🪛"
+],
+"scroll": [
+"📜"
+],
+"scuba": [
+"🤿",
+"🥽"
+],
+"sea": [
+"⛵️",
+"🐚",
+"🦭",
+"🧜",
+"🪸",
+"🪼"
+],
+"seafood": [
+"🍢",
+"🦞"
+],
+"seal": [
+"🦭"
+],
+"search": [
+"🔍️",
+"🔎"
+],
+"seat": [
+"💺",
+"🪑"
+],
+"secret": [
+"㊙️",
+"😶",
+"🙈",
+"🙉",
+"🙊",
+"🤐"
+],
+"secure": [
+"🔒️",
+"🔐"
+],
+"security": [
+"🪪"
+],
+"see you": [
+"👋🏿"
+],
+"seedling": [
+"🌱"
+],
+"seeing": [
+"👀"
+],
+"selfie": [
+"🤳",
+"📷️"
+],
+"selling": [
+"🪝"
+],
+"semi": [
+"🚛"
+],
+"send": [
+"📩"
+],
+"sent": [
+"📤️",
+"📨",
+"📩"
+],
+"serenity": [
+"🧘",
+"🪷"
+],
+"serious": [
+"👔"
+],
+"seriously": [
+"💁"
+],
+"serpent": [
+"⛎️",
+"🐍"
+],
+"serve": [
+"🍦"
+],
+"server": [
+"🖥️",
+"☁️",
+"🔌"
+],
+"service": [
+"🈂️"
+],
+"settle": [
+"🏠️",
+"🏡"
+],
+"sew": [
+"🪡"
+],
+"sewing": [
+"🪡",
+"🧵"
+],
+"sewing needle": [
+"🪡"
+],
+"sexy": [
+"💋",
+"😉",
+"🫦"
+],
+"shade": [
+"👿",
+"😈",
+"😏",
+"😐️",
+"😠",
+"😡"
+],
+"shades": [
+"😎"
+],
+"shadow": [
+"👤"
+],
+"shaka": [
+"🤙"
+],
+"shake": [
+"🤝",
+"🪇",
+"🫱",
+"🫲"
+],
+"shaker": [
+"🧂",
+"🪇"
+],
+"shaking": [
+"🫨"
+],
+"shaking face": [
+"🫨"
+],
+"shallow": [
+"🥘"
+],
+"shampoo": [
+"🧴"
+],
+"shamrock": [
+"☘️"
+],
+"shape": [
+"🧲"
+],
+"shark": [
+"🦈"
+],
+"sharp": [
+"🪒"
+],
+"shave": [
+"💈",
+"🪒"
+],
+"shaved": [
+"🍧"
+],
+"shaved ice": [
+"🍧"
+],
+"shaven": [
+"🦲"
+],
+"sheaf": [
+"🌾"
+],
+"sheaf of rice": [
+"🌾"
+],
+"shears": [
+"💇"
+],
+"shedding": [
+"🌳"
+],
+"sheep": [
+"🐏",
+"🐑"
+],
+"shell": [
+"🐚"
+],
+"shellfish": [
+"🦐"
+],
+"shelter": [
+"🛖"
+],
+"shh": [
+"🙉",
+"🤫"
+],
+"shield": [
+"🛡️"
+],
+"shine": [
+"🌞"
+],
+"shining": [
+"🌟",
+"💫"
+],
+"shinkansen": [
+"🚄",
+"🚅"
+],
+"shinto": [
+"⛩️"
+],
+"shinto shrine": [
+"⛩️"
+],
+"shiny": [
+"💍"
+],
+"ship": [
+"🚢",
+"🚀",
+"🛳️",
+"⚓️",
+"🔱"
+],
+"shipping": [
+"📦️"
+],
+"shirt": [
+"🎽",
+"👔",
+"👕",
+"👚"
+],
+"shock": [
+"🤦",
+"🤭",
+"🫢",
+"🫨"
+],
+"shocked": [
+"😱",
+"😮",
+"😲",
+"🤯"
+],
+"shoe": [
+"👞",
+"👟",
+"👠",
+"🥿",
+"👡",
+"👢"
+],
+"shoes": [
+"🩰",
+"👞",
+"👟",
+"👠",
+"👢"
+],
+"shoo": [
+"🫳"
+],
+"shooting": [
+"🌠",
+"💫"
+],
+"shooting star": [
+"🌠"
+],
+"shopping bags": [
+"🛍️"
+],
+"shopping cart": [
+"🛒"
+],
+"shortcake": [
+"🍰"
+],
+"shorts": [
+"🩳"
+],
+"shot": [
+"💉",
+"🥃"
+],
+"shovel": [
+"🪏"
+],
+"shower": [
+"🚿"
+],
+"showing": [
+"🌍️",
+"🌎️",
+"🌏️"
+],
+"shrimp": [
+"🦐",
+"🍤"
+],
+"shrine": [
+"⛩️"
+],
+"shrub": [
+"🪻"
+],
+"shrug": [
+"🤷"
+],
+"shrugging": [
+"🤷"
+],
+"shuffle": [
+"🔀"
+],
+"shuffle tracks button": [
+"🔀"
+],
+"shush": [
+"🤫"
+],
+"shushing": [
+"🤫"
+],
+"shushing face": [
+"🤫"
+],
+"shut": [
+"🤐"
+],
+"shuttlecock": [
+"🏸"
+],
+"shy": [
+"🪭",
+"🫣"
+],
+"sick": [
+"🤒",
+"💉",
+"💊",
+"😵",
+"😷",
+"🤢"
+],
+"signal": [
+"📶",
+"🚥",
+"🚦"
+],
+"sikh": [
+"🪯"
+],
+"sikhism": [
+"🪯"
+],
+"silence": [
+"😶"
+],
+"silent": [
+"🔇",
+"🔕",
+"😶"
+],
+"silhouette": [
+"👤",
+"👥",
+"🗣️"
+],
+"silly": [
+"👻",
+"🪿"
+],
+"silver": [
+"🥈",
+"🩶",
+"🪙"
+],
+"sing": [
+"🎤"
+],
+"single": [
+"🔂"
+],
+"siren": [
+"🚨",
+"🧜"
+],
+"sisters": [
+"👭"
+],
+"skate": [
+"⛸️",
+"🛼",
+"🛹"
+],
+"skateboard": [
+"🛹"
+],
+"skater": [
+"🛹"
+],
+"skates": [
+"🛼"
+],
+"skating": [
+"⛸️"
+],
+"skeleton": [
+"🦴",
+"🩻"
+],
+"skeptic": [
+"🤨"
+],
+"skeptical": [
+"🤨",
+"🫤"
+],
+"skepticism": [
+"🤨"
+],
+"skewer": [
+"🍡",
+"🍢"
+],
+"ski": [
+"⛷️",
+"🎿",
+"🏂️",
+"🚠",
+"🫕"
+],
+"skier": [
+"⛷️"
+],
+"skill": [
+"🤹"
+],
+"skills": [
+"🥷"
+],
+"skis": [
+"🎿"
+],
+"skull": [
+"💀",
+"☠️",
+"🩻"
+],
+"skull and crossbones": [
+"☠️"
+],
+"skullcap": [
+"👲"
+],
+"skunk": [
+"🦨"
+],
+"sky": [
+"🩵"
+],
+"skydive": [
+"🪂"
+],
+"slap": [
+"🫷",
+"🫸"
+],
+"slash": [
+"🔕"
+],
+"slate": [
+"🩶"
+],
+"slay": [
+"🏆️",
+"😎"
+],
+"sled": [
+"🛷"
+],
+"sledge": [
+"🛷"
+],
+"sleep": [
+"😴",
+"🛌"
+],
+"sleeping": [
+"😴",
+"💤",
+"😪"
+],
+"sleeping face": [
+"😴"
+],
+"sleepy": [
+"😴",
+"😪",
+"💤",
+"😩",
+"🥱",
+"🫩"
+],
+"sleepy face": [
+"😪"
+],
+"sleigh": [
+"🛷"
+],
+"sleuth": [
+"🕵️"
+],
+"slice": [
+"🍕",
+"🍰",
+"🥧"
+],
+"slick": [
+"😏"
+],
+"slide": [
+"🛝",
+"📐",
+"😉"
+],
+"slider": [
+"🎚️"
+],
+"sliding": [
+"🛝"
+],
+"slightly": [
+"🙁",
+"🙂"
+],
+"slightly frowning face": [
+"🙁"
+],
+"slightly smiling face": [
+"🙂"
+],
+"slipper": [
+"🥿"
+],
+"slot": [
+"🎰"
+],
+"slot machine": [
+"🎰"
+],
+"sloth": [
+"🦥"
+],
+"slots": [
+"🎰"
+],
+"slow": [
+"🦥"
+],
+"slug": [
+"🐌"
+],
+"slurp": [
+"👅"
+],
+"sly": [
+"😏",
+"🥷",
+"🦝"
+],
+"small airplane": [
+"🛩️"
+],
+"small blue diamond": [
+"🔹"
+],
+"small orange diamond": [
+"🔸"
+],
+"smart": [
+"🤓",
+"🧠"
+],
+"smartphone": [
+"🛜"
+],
+"smell": [
+"🐽",
+"👃"
+],
+"smells": [
+"👃"
+],
+"smelly": [
+"💩"
+],
+"smh": [
+"💩",
+"😒",
+"🙈",
+"🤦"
+],
+"smiley": [
+"🥲"
+],
+"smiling face": [
+"☺️"
+],
+"smirk": [
+"😏"
+],
+"smirking face": [
+"😏"
+],
+"smoke": [
+"💨",
+"🚫",
+"🚭️"
+],
+"smoking": [
+"🚭️",
+"🚬"
+],
+"smooch": [
+"😗",
+"😘"
+],
+"smooches": [
+"😗",
+"😚"
+],
+"sms": [
+"💬"
+],
+"smug": [
+"😏"
+],
+"snail": [
+"🐌"
+],
+"snake": [
+"🐍",
+"⛎️"
+],
+"snap": [
+"📷️",
+"🫰"
+],
+"snapdragon": [
+"🪻"
+],
+"snare": [
+"🪤"
+],
+"sneaker": [
+"👟"
+],
+"sneeze": [
+"😫",
+"🤧"
+],
+"sneezing": [
+"🤧"
+],
+"sneezing face": [
+"🤧"
+],
+"snicker": [
+"😏"
+],
+"snorkeling": [
+"🤿"
+],
+"snout": [
+"🐽"
+],
+"snow": [
+"❄️"
+],
+"snowboard": [
+"🏂️"
+],
+"snowboarder": [
+"🏂️"
+],
+"snowflake": [
+"❄️"
+],
+"snowman": [
+"☃️",
+"⛄️"
+],
+"snowman without snow": [
+"⛄️"
+],
+"soak": [
+"🧽"
+],
+"soap": [
+"🧼",
+"🫧"
+],
+"soapdish": [
+"🧼"
+],
+"soar": [
+"🪁",
+"🪽"
+],
+"sob": [
+"😭"
+],
+"soccer": [
+"⚽️"
+],
+"soccer ball": [
+"⚽️"
+],
+"socks": [
+"🧦"
+],
+"soda": [
+"🥤"
+],
+"soft": [
+"🍦",
+"🔈️",
+"🥤"
+],
+"soft ice cream": [
+"🍦"
+],
+"softball": [
+"🥎"
+],
+"software": [
+"💻️",
+"💾"
+],
+"soldier": [
+"🥷",
+"🪖"
+],
+"solid": [
+"🪨"
+],
+"solidarity": [
+"✊️"
+],
+"somersault": [
+"🤸"
+],
+"son": [
+"👦"
+],
+"soon arrow": [
+"🔜"
+],
+"soothe": [
+"💆"
+],
+"sorcerer": [
+"🧙"
+],
+"sorceress": [
+"🧙"
+],
+"sorcery": [
+"🧙"
+],
+"sorry": [
+"😔",
+"😕",
+"🙇"
+],
+"sort": [
+"🤏"
+],
+"sos": [
+"🆘"
+],
+"sos button": [
+"🆘"
+],
+"soulmate": [
+"👯"
+],
+"soup": [
+"🍜",
+"🍲"
+],
+"sour": [
+"🍋"
+],
+"south": [
+"⬇️"
+],
+"southeast": [
+"↘️"
+],
+"southwest": [
+"↙️"
+],
+"sow": [
+"🐖"
+],
+"soybean": [
+"🫛"
+],
+"spa": [
+"💆",
+"🧖"
+],
+"spade": [
+"♠️",
+"🪏"
+],
+"spade suit": [
+"♠️"
+],
+"spaghetti": [
+"🍝"
+],
+"spanner": [
+"🔧",
+"🛠️"
+],
+"spark": [
+"🧨"
+],
+"sparkle": [
+"❇️",
+"✨️",
+"🌟",
+"🎇",
+"💖"
+],
+"sparkler": [
+"🎇"
+],
+"sparkles": [
+"✨️"
+],
+"sparkling": [
+"💖",
+"💍"
+],
+"sparkling heart": [
+"💖"
+],
+"speak": [
+"🗣️",
+"🙊"
+],
+"speaker high volume": [
+"🔊"
+],
+"speaker low volume": [
+"🔈️"
+],
+"speaker medium volume": [
+"🔉"
+],
+"speaking": [
+"🗣️"
+],
+"speaking head": [
+"🗣️"
+],
+"speculum": [
+"🪞"
+],
+"speech": [
+"💬",
+"🗨️"
+],
+"speech balloon": [
+"💬"
+],
+"speechless": [
+"😶"
+],
+"speed": [
+"🏃",
+"🚄",
+"🚅"
+],
+"speedboat": [
+"🚤"
+],
+"spell": [
+"🧙"
+],
+"spew": [
+"🤮"
+],
+"spice": [
+"🫚"
+],
+"spider": [
+"🕷️",
+"🕸️"
+],
+"spider web": [
+"🕸️"
+],
+"spill": [
+"🫗",
+"🫟"
+],
+"spin": [
+"🚲️"
+],
+"spinning": [
+"🚲️"
+],
+"spiny": [
+"🦔"
+],
+"spiral": [
+"🐚",
+"🗒️",
+"🗓️"
+],
+"spiral calendar": [
+"🗓️"
+],
+"spiral notepad": [
+"🗒️"
+],
+"spiral shell": [
+"🐚"
+],
+"spirit": [
+"😇"
+],
+"splashing": [
+"💦"
+],
+"splatter": [
+"🫟"
+],
+"splayed": [
+"🖐️"
+],
+"split": [
+"🪓"
+],
+"sponge": [
+"🧽"
+],
+"spool": [
+"🧵"
+],
+"spoon": [
+"🥄",
+"🥣"
+],
+"sport utility vehicle": [
+"🚙"
+],
+"sports": [
+"🏅",
+"🥍",
+"🥎"
+],
+"sports medal": [
+"🏅"
+],
+"sportutility": [
+"🚙"
+],
+"spots": [
+"🦒"
+],
+"spouting": [
+"🐳"
+],
+"spouting whale": [
+"🐳"
+],
+"spring": [
+"🌸",
+"🐝",
+"🪻"
+],
+"springs": [
+"♨️"
+],
+"springtime": [
+"🌸"
+],
+"sprinkles": [
+"🧁"
+],
+"sprout": [
+"🌱"
+],
+"spy": [
+"🕵️",
+"🥸"
+],
+"squeeze": [
+"🪗"
+],
+"squeezebox": [
+"🪗"
+],
+"squid": [
+"🦑"
+],
+"squinting": [
+"😆",
+"😝"
+],
+"squirrel": [
+"🐿️"
+],
+"squirt": [
+"💦"
+],
+"stadium": [
+"🏟️"
+],
+"staff": [
+"⚕️"
+],
+"stain": [
+"🫟"
+],
+"standing": [
+"🧍"
+],
+"star": [
+"⭐️",
+"☪️",
+"✡️",
+"✴️",
+"🌟",
+"🌠"
+],
+"star and crescent": [
+"☪️"
+],
+"star of david": [
+"✡️"
+],
+"stare": [
+"🫣"
+],
+"stars": [
+"🌃",
+"⭐️",
+"💫"
+],
+"station": [
+"🚉",
+"⛽️"
+],
+"statue": [
+"🗽",
+"🗿"
+],
+"statue of liberty": [
+"🗽"
+],
+"steak": [
+"🥩"
+],
+"stealth": [
+"🙊",
+"🥷"
+],
+"steam": [
+"😤",
+"🚂",
+"🧖"
+],
+"steambath": [
+"🧖"
+],
+"steaming": [
+"🍜",
+"☕️",
+"♨️"
+],
+"steaming bowl": [
+"🍜"
+],
+"stein": [
+"🍺"
+],
+"step": [
+"🪜"
+],
+"stethoscope": [
+"🩺"
+],
+"stew": [
+"🍲"
+],
+"stick": [
+"🍡",
+"🍢",
+"🏑",
+"🏒",
+"🥍",
+"🩼"
+],
+"stiletto": [
+"👠"
+],
+"sting": [
+"🪼"
+],
+"stinger": [
+"🪼"
+],
+"stink": [
+"💩",
+"🦨"
+],
+"stinks": [
+"💩"
+],
+"stinky": [
+"💩"
+],
+"stitches": [
+"🪡"
+],
+"stocking": [
+"🧦"
+],
+"stomp": [
+"🦶"
+],
+"stone": [
+"💎",
+"🥌",
+"🪨"
+],
+"stoneface": [
+"🗿"
+],
+"stop button": [
+"⏹️"
+],
+"stop sign": [
+"🛑"
+],
+"stoplight": [
+"🚥",
+"🚦"
+],
+"stopwatch": [
+"⏱️"
+],
+"store": [
+"🏪",
+"🏬",
+"🫙"
+],
+"straight": [
+"📏",
+"😐️",
+"😑"
+],
+"straight ruler": [
+"📏"
+],
+"straightedge": [
+"📏"
+],
+"strat": [
+"🎸"
+],
+"straw": [
+"🥤",
+"🧃"
+],
+"strawberry": [
+"🍓"
+],
+"streamer": [
+"🎏"
+],
+"stress": [
+"😅",
+"😟"
+],
+"stressed": [
+"😅",
+"😟",
+"😧"
+],
+"stride": [
+"🚶"
+],
+"strike": [
+"🎳"
+],
+"string": [
+"🧵"
+],
+"stringed": [
+"🪕"
+],
+"stripe": [
+"🦓"
+],
+"stroke": [
+"🥵"
+],
+"stroll": [
+"🚶"
+],
+"stub": [
+"🎫"
+],
+"stubborn": [
+"🫏"
+],
+"studio": [
+"🎙️"
+],
+"studio microphone": [
+"🎙️"
+],
+"stuffed": [
+"🥙",
+"🧸",
+"🫄"
+],
+"stuffed flatbread": [
+"🥙"
+],
+"stuffy": [
+"🧐"
+],
+"stunned": [
+"😯"
+],
+"style": [
+"💇",
+"😎"
+],
+"suave": [
+"😏"
+],
+"suburban": [
+"🏠️",
+"🏡"
+],
+"suburbia": [
+"🏠️",
+"🏡"
+],
+"subway": [
+"🚇️"
+],
+"subzero": [
+"🥶"
+],
+"sucks": [
+"😔"
+],
+"suction": [
+"🪠"
+],
+"sudden": [
+"🤭"
+],
+"sugar": [
+"🧁"
+],
+"suitcase": [
+"🧳"
+],
+"sulk": [
+"🙎"
+],
+"summer": [
+"🍺",
+"🚤"
+],
+"summon": [
+"🧙"
+],
+"sun": [
+"☀️",
+"⛅️",
+"🌞",
+"🌤️",
+"🌥️",
+"🌦️"
+],
+"sun behind cloud": [
+"⛅️"
+],
+"sun with face": [
+"🌞"
+],
+"sunflower": [
+"🌻"
+],
+"sunglasses": [
+"🕶️",
+"😎"
+],
+"sunny": [
+"☀️",
+"🌞",
+"🍳"
+],
+"sunrise": [
+"🌅",
+"🌄"
+],
+"sunrise over mountains": [
+"🌄"
+],
+"sunscreen": [
+"🧴"
+],
+"sunset": [
+"🌇",
+"🌆"
+],
+"sunshine": [
+"🌞"
+],
+"super": [
+"🏈"
+],
+"superhero": [
+"🦸"
+],
+"supernatural": [
+"🧛"
+],
+"superpower": [
+"🦸",
+"🦹"
+],
+"supervillain": [
+"🦹"
+],
+"surf": [
+"🌊",
+"🏄️"
+],
+"surfer": [
+"🌊",
+"🏄️"
+],
+"surfing": [
+"🏄️",
+"🌊"
+],
+"surprise": [
+"🎁",
+"😦",
+"😧",
+"🤨",
+"🤭",
+"🫢"
+],
+"surprised": [
+"😲",
+"😟",
+"😮",
+"😯",
+"😱",
+"🙀"
+],
+"sushi": [
+"🍣"
+],
+"suspension": [
+"🚟"
+],
+"suspension railway": [
+"🚟"
+],
+"suspicious": [
+"😏"
+],
+"sutures": [
+"🪡"
+],
+"swag": [
+"😎",
+"😏"
+],
+"swan": [
+"🦢"
+],
+"swearing": [
+"🤬"
+],
+"sweat": [
+"💦",
+"😅",
+"😓",
+"😰",
+"💧",
+"😥"
+],
+"sweat droplets": [
+"💦"
+],
+"sweating": [
+"🥵"
+],
+"sweeping": [
+"🧹"
+],
+"swell": [
+"🏄️"
+],
+"swerve": [
+"👐"
+],
+"swim": [
+"🏊️",
+"👙",
+"🛟"
+],
+"swimmer": [
+"🏊️"
+],
+"swimming": [
+"🏊️",
+"🤽",
+"🥽"
+],
+"swimsuit": [
+"🩱",
+"🩲",
+"🩳"
+],
+"swirl": [
+"🍥"
+],
+"sword": [
+"🤺"
+],
+"swords": [
+"⚔️"
+],
+"symbols": [
+"🔣",
+"🤬"
+],
+"sympathy": [
+"😮"
+],
+"synagogue": [
+"🕍"
+],
+"syringe": [
+"💉"
+],
+"tableware": [
+"🥄"
+],
+"tabs": [
+"📑"
+],
+"tache": [
+"🥸"
+],
+"taco": [
+"🌮"
+],
+"tacos": [
+"🌮"
+],
+"tada": [
+"🎉"
+],
+"taekwondo": [
+"🥋"
+],
+"tag": [
+"🏷️"
+],
+"tai": [
+"🍹"
+],
+"tailoring": [
+"🪡"
+],
+"takeout": [
+"🥡"
+],
+"takeout box": [
+"🥡"
+],
+"taking": [
+"🛀"
+],
+"talisman": [
+"🧿"
+],
+"tamale": [
+"🫔"
+],
+"tanabata": [
+"🎋"
+],
+"tanabata tree": [
+"🎋"
+],
+"tangerine": [
+"🍊"
+],
+"tangled": [
+"🪢"
+],
+"tango": [
+"💃",
+"🕺"
+],
+"tao": [
+"☯️"
+],
+"taoist": [
+"☯️"
+],
+"tape": [
+"📼"
+],
+"target": [
+"🎯"
+],
+"tash": [
+"🥸"
+],
+"taste": [
+"😝",
+"🧂"
+],
+"tasty": [
+"😋"
+],
+"taurus": [
+"♉️",
+"🐂"
+],
+"taxi": [
+"🚕",
+"🚖"
+],
+"tbt": [
+"📷️",
+"📹️",
+"📻️"
+],
+"tea": [
+"🍵",
+"🧋",
+"☕️",
+"🫖"
+],
+"teacup": [
+"🍵"
+],
+"teacup without handle": [
+"🍵"
+],
+"teal": [
+"🩵"
+],
+"teapot": [
+"🫖"
+],
+"tear": [
+"🥲",
+"💧",
+"😂",
+"😢",
+"😭",
+"😹"
+],
+"tears": [
+"😹",
+"🥹",
+"😭"
+],
+"tease": [
+"😉"
+],
+"teddy": [
+"🧸"
+],
+"teddy bear": [
+"🧸"
+],
+"tee": [
+"🏌️"
+],
+"teeth": [
+"😀",
+"😁",
+"😃",
+"🥶",
+"🦫",
+"🦷"
+],
+"tegh": [
+"🪯"
+],
+"telephone": [
+"☎️",
+"📞",
+"📱",
+"📲",
+"📳",
+"📴"
+],
+"telephone receiver": [
+"📞"
+],
+"telescope": [
+"🔭"
+],
+"television": [
+"📺️"
+],
+"teller": [
+"🏧"
+],
+"temple": [
+"🛕",
+"🕍"
+],
+"tempura": [
+"🍤"
+],
+"tennis": [
+"🎾",
+"🏓",
+"👟"
+],
+"tens": [
+"🔟",
+"💯"
+],
+"tension": [
+"💆"
+],
+"tent": [
+"⛺️",
+"🎪"
+],
+"tentacles": [
+"🪼"
+],
+"terminal": [
+"💻️",
+"⌨️"
+],
+"terrapin": [
+"🐢"
+],
+"terrestrial": [
+"🛸"
+],
+"test": [
+"✅️",
+"🧪"
+],
+"test tube": [
+"🧪"
+],
+"text": [
+"💬"
+],
+"thank you": [
+"🙏🏿"
+],
+"thanks": [
+"🙏🏿",
+"🙏",
+"🫂"
+],
+"thanksgiving": [
+"🦃"
+],
+"theater": [
+"🎭️"
+],
+"theatre": [
+"🎭️"
+],
+"theme": [
+"🎡",
+"🎢",
+"🛝"
+],
+"therapy": [
+"💆"
+],
+"thermometer": [
+"🌡️",
+"🤒"
+],
+"thespian": [
+"🎭️"
+],
+"thinking": [
+"🤔"
+],
+"thinking face": [
+"🤔"
+],
+"third": [
+"🥉"
+],
+"thong": [
+"🩴"
+],
+"thong sandal": [
+"🩴"
+],
+"thongs": [
+"🩴"
+],
+"thought balloon": [
+"💭"
+],
+"thoughts": [
+"💭"
+],
+"thread": [
+"🧵",
+"🪡"
+],
+"throw": [
+"⛹️",
+"🤮",
+"🤾"
+],
+"thumb": [
+"🫰",
+"👍️",
+"👎️"
+],
+"thumbs": [
+"👎️"
+],
+"thumbs down": [
+"👎️"
+],
+"thumbs up": [
+"👍️"
+],
+"thunder": [
+"⚡️",
+"⛈️"
+],
+"thunderbolt": [
+"⚡️"
+],
+"thunderstorm": [
+"⛈️"
+],
+"thx": [
+"🙏"
+],
+"tichel": [
+"🧕"
+],
+"tick": [
+"☑️",
+"✅️",
+"✔️"
+],
+"ticket": [
+"🎫",
+"🎟️"
+],
+"tickets": [
+"🎟️"
+],
+"tie": [
+"👔",
+"🪢"
+],
+"tiger": [
+"🐅",
+"🐯"
+],
+"tiger face": [
+"🐯"
+],
+"tilted": [
+"🔍️",
+"🔎"
+],
+"timber": [
+"🪵"
+],
+"time": [
+"⏰️"
+],
+"timer": [
+"⏲️",
+"⌛️",
+"⏳️"
+],
+"timer clock": [
+"⏲️"
+],
+"tipping": [
+"💁"
+],
+"tipsy": [
+"🥴"
+],
+"tire": [
+"🛞"
+],
+"tired": [
+"😴"
+],
+"tired face": [
+"😫"
+],
+"tmi": [
+"🙉"
+],
+"toadstool": [
+"🍄"
+],
+"toast": [
+"🍞"
+],
+"toboggan": [
+"🛷"
+],
+"toilet": [
+"🚽",
+"🚹️",
+"🚺️",
+"🚻",
+"🚾",
+"🧻"
+],
+"toiletry": [
+"🪥"
+],
+"tokyo": [
+"🗼"
+],
+"tokyo tower": [
+"🗼"
+],
+"tomato": [
+"🍅"
+],
+"tomb": [
+"🪦"
+],
+"tombstone": [
+"🪦"
+],
+"tongue": [
+"👅",
+"😛",
+"😜",
+"😝",
+"🥵"
+],
+"toolbox": [
+"🧰"
+],
+"tooth": [
+"🦷",
+"🍫",
+"🍬"
+],
+"toothbrush": [
+"🪥"
+],
+"top arrow": [
+"🔝"
+],
+"top hat": [
+"🎩"
+],
+"tophat": [
+"🎩"
+],
+"torch": [
+"🔦"
+],
+"tornado": [
+"🌪️"
+],
+"tortoise": [
+"🐢"
+],
+"toss": [
+"🤾"
+],
+"total": [
+"☯️"
+],
+"totally": [
+"😲"
+],
+"touched": [
+"🥲"
+],
+"tough": [
+"🪨"
+],
+"tournament": [
+"🤼"
+],
+"towels": [
+"🧻"
+],
+"tower": [
+"🗼"
+],
+"toy": [
+"🧸",
+"🪀"
+],
+"trace": [
+"🫆"
+],
+"track": [
+"⏭️",
+"⏮️",
+"🛤️"
+],
+"trackball": [
+"🖲️"
+],
+"tracks": [
+"🔀"
+],
+"tractor": [
+"🚜"
+],
+"trade": [
+"™️"
+],
+"trade mark": [
+"™️"
+],
+"trademark": [
+"™️"
+],
+"traffic": [
+"🚥",
+"🚦",
+"⛔️",
+"🚸"
+],
+"train": [
+"🚆",
+"🚄",
+"🚅",
+"🚂",
+"🚃",
+"🚉"
+],
+"trains": [
+"🚂"
+],
+"tram": [
+"🚊",
+"🚋",
+"🚃",
+"🚎"
+],
+"tram car": [
+"🚋"
+],
+"tramway": [
+"🚡"
+],
+"trans": [
+"🌈"
+],
+"transgender": [
+"⚧️",
+"🌈"
+],
+"transgender symbol": [
+"⚧️"
+],
+"transparent": [
+"🪟"
+],
+"transportation": [
+"🛻"
+],
+"trap": [
+"🪤"
+],
+"trash": [
+"🗑️"
+],
+"tray": [
+"📤️",
+"📥️"
+],
+"treasure": [
+"🪙"
+],
+"treat": [
+"🧁"
+],
+"treatment": [
+"💆"
+],
+"trend": [
+"💹",
+"📈",
+"📉"
+],
+"triangle": [
+"🔺",
+"🔻",
+"⏭️",
+"⏮️",
+"⏯️",
+"▶️"
+],
+"triangular": [
+"📐",
+"🚩"
+],
+"triangular flag": [
+"🚩"
+],
+"triangular ruler": [
+"📐"
+],
+"triathlon": [
+"🏊️"
+],
+"trident": [
+"🔱",
+"🧜"
+],
+"trident emblem": [
+"🔱"
+],
+"trim": [
+"🪚"
+],
+"trip": [
+"📷️",
+"🚞",
+"🛄"
+],
+"triste": [
+"😢"
+],
+"triumph": [
+"😤"
+],
+"troll": [
+"🧌"
+],
+"trolley": [
+"🚋",
+"🚎",
+"🛒"
+],
+"trolleybus": [
+"🚎",
+"🚃",
+"🚊",
+"🚋"
+],
+"trolling": [
+"🧌"
+],
+"troops": [
+"🫡"
+],
+"trophy": [
+"🏆️"
+],
+"tropical": [
+"🍹",
+"🐠",
+"🌴",
+"🍍",
+"🥭",
+"🦩"
+],
+"tropical drink": [
+"🍹"
+],
+"tropical fish": [
+"🐠"
+],
+"tropics": [
+"🍹"
+],
+"trousers": [
+"👖"
+],
+"truck": [
+"🚚",
+"🛻",
+"🚒",
+"🚛"
+],
+"true": [
+"💯"
+],
+"trumpet": [
+"🎺"
+],
+"trunk": [
+"🪾"
+],
+"truth": [
+"💯"
+],
+"tshirt": [
+"👕"
+],
+"ttfn": [
+"👋"
+],
+"ttyl": [
+"👊",
+"👋"
+],
+"tub": [
+"🛀"
+],
+"tube": [
+"🧪"
+],
+"tuk": [
+"🛺"
+],
+"tulip": [
+"🌷"
+],
+"tumbler": [
+"🥃"
+],
+"tumbler glass": [
+"🥃"
+],
+"turban": [
+"👳"
+],
+"turd": [
+"💩"
+],
+"turkey": [
+"🦃",
+"🍗"
+],
+"turnip": [
+"🫜"
+],
+"turtle": [
+"🐢"
+],
+"tusk": [
+"🦣"
+],
+"tuxedo": [
+"🤵"
+],
+"tv": [
+"📺️"
+],
+"twelve": [
+"🕛️",
+"🕧️"
+],
+"twin": [
+"👯"
+],
+"twine": [
+"🪢"
+],
+"twins": [
+"♊️",
+"👫",
+"👬",
+"👭"
+],
+"twinsies": [
+"👯"
+],
+"twist": [
+"🪢"
+],
+"twisted": [
+"🥨"
+],
+"twister": [
+"🌀"
+],
+"two hearts": [
+"💕"
+],
+"typhoon": [
+"🌀"
+],
+"typing": [
+"💬"
+],
+"tyrannosaurus": [
+"🦖"
+],
+"ufo": [
+"👽️",
+"👾",
+"🛸"
+],
+"ugh": [
+"😩",
+"😒",
+"🙄",
+"🤌"
+],
+"ugly": [
+"🦢"
+],
+"uhh": [
+"😒"
+],
+"ultimate": [
+"🥏"
+],
+"umbrella": [
+"☂️",
+"☔️",
+"⛱️",
+"🌂",
+"🏖️"
+],
+"umbrella on ground": [
+"⛱️"
+],
+"umrah": [
+"🕋"
+],
+"unamused": [
+"😒",
+"😐️"
+],
+"unamused face": [
+"😒"
+],
+"unbelievable": [
+"😮"
+],
+"unbounded": [
+"♾️"
+],
+"uncomfortable": [
+"🫦"
+],
+"undead": [
+"🧛",
+"🧟"
+],
+"underage": [
+"🔞"
+],
+"underarm": [
+"🥎"
+],
+"undercover": [
+"👮"
+],
+"underwater": [
+"🫧"
+],
+"underwear": [
+"🩲",
+"🩳"
+],
+"uneven": [
+"🥴"
+],
+"unicorn": [
+"🦄"
+],
+"uniform": [
+"🥋"
+],
+"unimpressed": [
+"😐️",
+"😑"
+],
+"universal": [
+"♾️"
+],
+"unlock": [
+"🔑",
+"🔓️"
+],
+"unlocked": [
+"🔓️"
+],
+"unreal": [
+"😮"
+],
+"unsure": [
+"🫤"
+],
+"unwind": [
+"🧖"
+],
+"up arrow": [
+"⬆️"
+],
+"uppercase": [
+"🔠"
+],
+"upset": [
+"💢",
+"😠",
+"😡",
+"🙍",
+"🙎",
+"🧂"
+],
+"upward": [
+"💹",
+"📈"
+],
+"upwards": [
+"🔼"
+],
+"upwards button": [
+"🔼"
+],
+"urn": [
+"⚱️"
+],
+"utility": [
+"🚙"
+],
+"vacancy": [
+"🈳",
+"🈵"
+],
+"vaccination": [
+"💉"
+],
+"valentine": [
+"🌹",
+"💌",
+"💘",
+"💝"
+],
+"vampire": [
+"🧛",
+"⚰️",
+"🦇"
+],
+"van": [
+"🚐"
+],
+"vat": [
+"🪣"
+],
+"vcr": [
+"📼"
+],
+"vegetarian": [
+"🫜"
+],
+"veggie": [
+"🫛"
+],
+"veil": [
+"👰"
+],
+"versus": [
+"🆚"
+],
+"vertical": [
+"🔃",
+"🚦",
+"⏸️"
+],
+"vertical traffic light": [
+"🚦"
+],
+"vest": [
+"🦺"
+],
+"vhs": [
+"📼"
+],
+"vibrate": [
+"🫨"
+],
+"vibration": [
+"📳"
+],
+"vibration mode": [
+"📳"
+],
+"vice": [
+"🗜️"
+],
+"victory": [
+"✌️",
+"🏆️"
+],
+"victory hand": [
+"✌️"
+],
+"video": [
+"🎬️",
+"📹️"
+],
+"video camera": [
+"📹️"
+],
+"video game": [
+"🎮️"
+],
+"videocassette": [
+"📼"
+],
+"videogame": [
+"🕹️"
+],
+"viewer": [
+"🫵"
+],
+"viewing": [
+"🎑"
+],
+"villain": [
+"🦹"
+],
+"violet": [
+"🪻"
+],
+"violin": [
+"🎻"
+],
+"virgo": [
+"♍️",
+"👧"
+],
+"virus": [
+"🦟",
+"🦠"
+],
+"vitamin": [
+"🍊",
+"💊"
+],
+"voip": [
+"📞"
+],
+"volcano": [
+"🌋"
+],
+"volleyball": [
+"🏐"
+],
+"voltage": [
+"⚡️"
+],
+"volume": [
+"🔈️",
+"🔉",
+"🔊"
+],
+"vomit": [
+"🤢",
+"🤮"
+],
+"vomiting": [
+"🤮"
+],
+"vs button": [
+"🆚"
+],
+"vulcan": [
+"🖖"
+],
+"vulcan salute": [
+"🖖"
+],
+"wacky": [
+"😜"
+],
+"waffle": [
+"🧇"
+],
+"waiting": [
+"⏰️",
+"⏳️"
+],
+"walking": [
+"🚶",
+"🧟"
+],
+"wall": [
+"🧱"
+],
+"wand": [
+"🪄"
+],
+"waning": [
+"🌖",
+"🌘"
+],
+"waning crescent moon": [
+"🌘"
+],
+"waning gibbous moon": [
+"🌖"
+],
+"warning": [
+"⚠️"
+],
+"warrior": [
+"🪖"
+],
+"waste": [
+"🗑️"
+],
+"wastebasket": [
+"🗑️"
+],
+"water": [
+"💧"
+],
+"water buffalo": [
+"🐃"
+],
+"water closet": [
+"🚾"
+],
+"water pistol": [
+"🔫"
+],
+"water wave": [
+"🌊"
+],
+"watermelon": [
+"🍉"
+],
+"waterpolo": [
+"🤽"
+],
+"wave": [
+"🌊",
+"👋"
+],
+"waves": [
+"🏄️"
+],
+"waving": [
+"🏳️",
+"🏴"
+],
+"waving hand": [
+"👋"
+],
+"wavy": [
+"〰️",
+"🥴"
+],
+"wavy dash": [
+"〰️"
+],
+"waxing": [
+"🌒",
+"🌔"
+],
+"waxing crescent moon": [
+"🌒"
+],
+"waxing gibbous moon": [
+"🌔"
+],
+"wealthy": [
+"🧐"
+],
+"weapon": [
+"⚔️",
+"🏹",
+"🏺",
+"🔪",
+"🔫",
+"🗡️"
+],
+"wearing": [
+"👳"
+],
+"weary": [
+"😩",
+"🙀",
+"🫩"
+],
+"weary cat": [
+"🙀"
+],
+"weary face": [
+"😩"
+],
+"web": [
+"🕸️",
+"🌐"
+],
+"wedding": [
+"💒",
+"👰",
+"💍",
+"💎",
+"🤵"
+],
+"wedge": [
+"🧀"
+],
+"weekend": [
+"🎉",
+"👕",
+"👖"
+],
+"weight": [
+"⚖️",
+"🏋️"
+],
+"weightlift": [
+"💪"
+],
+"weightlifter": [
+"🏋️"
+],
+"weights": [
+"🏋️"
+],
+"weird": [
+"😒"
+],
+"weirdo": [
+"😜"
+],
+"welding": [
+"🥽"
+],
+"west": [
+"⬅️"
+],
+"wet": [
+"💦"
+],
+"whale": [
+"🐋",
+"🐳"
+],
+"wheat": [
+"🍞"
+],
+"wheel": [
+"🛞",
+"☸️",
+"🎡"
+],
+"wheel of dharma": [
+"☸️"
+],
+"wheelchair": [
+"♿️",
+"🦼",
+"🦽"
+],
+"wheelchair symbol": [
+"♿️"
+],
+"wheels": [
+"🛹"
+],
+"whew": [
+"😥"
+],
+"whine": [
+"🙎"
+],
+"whirlwind": [
+"🌪️"
+],
+"whiskers": [
+"🧔"
+],
+"whiskey": [
+"🥃"
+],
+"whisky": [
+"🥃"
+],
+"white cane": [
+"🦯"
+],
+"white circle": [
+"⚪️"
+],
+"white exclamation mark": [
+"❕️"
+],
+"white flag": [
+"🏳️"
+],
+"white flower": [
+"💮"
+],
+"white hair": [
+"🦳"
+],
+"white heart": [
+"🤍"
+],
+"white large square": [
+"⬜️"
+],
+"white medium square": [
+"◻️"
+],
+"white question mark": [
+"❔️"
+],
+"white small square": [
+"▫️"
+],
+"white square button": [
+"🔳"
+],
+"whoa": [
+"😮",
+"😯",
+"🫨"
+],
+"whoops": [
+"🤭"
+],
+"why": [
+"🥺"
+],
+"wicked": [
+"🖤"
+],
+"wifi": [
+"📶",
+"🛜"
+],
+"wild": [
+"🥦"
+],
+"wildcard": [
+"*️",
+"🃏"
+],
+"wilted": [
+"🥀"
+],
+"wilted flower": [
+"🥀"
+],
+"win": [
+"🏆️",
+"🙌🏿",
+"🌟",
+"🏁",
+"👑",
+"💰️",
+"😎"
+],
+"wind": [
+"🌬️",
+"🍃",
+"🎐"
+],
+"wind chime": [
+"🎐"
+],
+"wind face": [
+"🌬️"
+],
+"window": [
+"🪟"
+],
+"wine": [
+"🍷"
+],
+"wine glass": [
+"🍷"
+],
+"wing": [
+"🪽"
+],
+"wings": [
+"💸",
+"🧚"
+],
+"wink": [
+"😉",
+"😜"
+],
+"winking": [
+"😉",
+"😜"
+],
+"winking face": [
+"😉"
+],
+"winks": [
+"😉"
+],
+"winner": [
+"🏅"
+],
+"winning": [
+"🏆️"
+],
+"winter": [
+"🪾"
+],
+"wireless": [
+"🛜"
+],
+"wise": [
+"👴",
+"👵",
+"🦉",
+"🧓"
+],
+"wisent": [
+"🦬"
+],
+"wish": [
+"🤲"
+],
+"wishbone": [
+"🦴"
+],
+"wishes": [
+"🧞"
+],
+"witch": [
+"🧙",
+"🧹",
+"🪄"
+],
+"wizard": [
+"🧙",
+"🪄"
+],
+"wlan": [
+"🛜"
+],
+"woah": [
+"😯",
+"😱"
+],
+"wolf": [
+"🐺"
+],
+"woman dancing": [
+"💃"
+],
+"woman with headscarf": [
+"🧕"
+],
+"women holding hands": [
+"👭"
+],
+"won": [
+"😤"
+],
+"wonder": [
+"💭"
+],
+"wondering": [
+"🤔"
+],
+"woo": [
+"🥳"
+],
+"wood": [
+"🪵",
+"🪓",
+"🪾"
+],
+"woodwind": [
+"🪈"
+],
+"woohoo": [
+"🎉",
+"🎊"
+],
+"wool": [
+"🐑",
+"🦙"
+],
+"wooly": [
+"🦣"
+],
+"woozy": [
+"🥴"
+],
+"woozy face": [
+"🥴"
+],
+"work": [
+"💼",
+"🛠️"
+],
+"worker": [
+"👷"
+],
+"workout": [
+"🏋️",
+"💦"
+],
+"world": [
+"🌍️",
+"🌎️",
+"🌏️"
+],
+"world map": [
+"🗺️"
+],
+"worldwide": [
+"🌐"
+],
+"worm": [
+"🪱"
+],
+"worried": [
+"😟",
+"😨",
+"🫦"
+],
+"worried face": [
+"😟"
+],
+"worry": [
+"😟",
+"🫦"
+],
+"worship": [
+"🛐"
+],
+"wow": [
+"🤯",
+"😦",
+"😧",
+"😮",
+"😳",
+"🤩",
+"🫨"
+],
+"wrap": [
+"🌯"
+],
+"wrapped": [
+"🎁",
+"🫔"
+],
+"wrapped gift": [
+"🎁"
+],
+"wrapper": [
+"🍬"
+],
+"wrench": [
+"🔧",
+"🛠️"
+],
+"wrestle": [
+"🤼"
+],
+"wrestling": [
+"🤼"
+],
+"writing": [
+"✍️",
+"📔"
+],
+"writing hand": [
+"✍️"
+],
+"wry": [
+"😼"
+],
+"wtv": [
+"🫤",
+"🫥"
+],
+"xmas": [
+"🎅",
+"🤶"
+],
+"xray": [
+"🩻"
+],
+"yacht": [
+"⛵️"
+],
+"yang": [
+"☯️"
+],
+"yarn": [
+"🧶"
+],
+"yawn": [
+"😴",
+"🥱"
+],
+"yawning": [
+"🥱"
+],
+"yawning face": [
+"🥱"
+],
+"yay": [
+"🎉",
+"👏",
+"😃"
+],
+"yellow": [
+"💛",
+"🟡",
+"🟨",
+"🔰",
+"🚕",
+"🚖"
+],
+"yellow circle": [
+"🟡"
+],
+"yellow heart": [
+"💛"
+],
+"yellow square": [
+"🟨"
+],
+"yen": [
+"💴",
+"💹"
+],
+"yen banknote": [
+"💴"
+],
+"yes": [
+"✅️"
+],
+"yikes": [
+"😬",
+"😓",
+"😰"
+],
+"yin": [
+"☯️"
+],
+"yin yang": [
+"☯️"
+],
+"yinyang": [
+"☯️"
+],
+"yoga": [
+"🧘"
+],
+"yogi": [
+"🧘"
+],
+"yolo": [
+"⏳️",
+"🎆",
+"💀",
+"😜",
+"😝"
+],
+"york": [
+"🗽"
+],
+"younger": [
+"👦",
+"👧",
+"🧒"
+],
+"yum": [
+"🍴",
+"😋"
+],
+"yummy": [
+"🍴",
+"😋"
+],
+"yup": [
+"💯"
+],
+"yurt": [
+"🛖"
+],
+"zany": [
+"🤪"
+],
+"zany face": [
+"🤪"
+],
+"zap": [
+"⚡️"
+],
+"zebra": [
+"🦓"
+],
+"zen": [
+"😌",
+"🧘"
+],
+"zip": [
+"🤌",
+"🤐"
+],
+"zipper": [
+"🤐"
+],
+"zombie": [
+"🧟"
+],
+"zoo": [
+"🐃",
+"🐅",
+"🐆",
+"🐊",
+"🐏"
+],
+"zoom": [
+"🏎️"
+],
+"zzz": [
+"💤",
+"😴",
+"🛌",
+"🥱"
+]
+}
+}
