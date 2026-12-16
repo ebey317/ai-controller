@@ -333,11 +333,12 @@ MORE = {
     "💦": [_w("pi", "ss"), _w("pi", "ssed")],
     "💩": [_w("cr", "ap"), _w("cr", "appy")],
     "🔥": [_w("he", "ll")],
+    "🌱": [_w("h", "oe"), _w("h", "oes")],
 }
 SAFE = ["class", "classic", "assess", "assist", "assume", "grass", "pass", "mass", "bass", "glass", "assets",
         "hello", "shell", "helmet", "cockpit", "peacock", "hancock", "firecracker", "nutcracker", "crackerjack",
         "scunthorpe", "document", "damnation", "cuntry", "dickens", "pricker", "pissarro", "crapshoot",
-        "slave", "slaves", "enslaved", "master", "mother", "motherboard", "fuchsia", "luck", "duck", "truck", "puss"]
+        "hoeing", "shoe", "shoes", "horseshoe", "hope", "hoedown", "slave", "slaves", "enslaved", "master", "mother", "motherboard", "fuchsia", "luck", "duck", "truck", "puss"]
 
 
 @pytest.mark.parametrize("emoji,words", list(MORE.items()))

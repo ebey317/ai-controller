@@ -199,6 +199,16 @@
 ]
 },
 {
+"name": "hoe: the garden tool",
+"patterns": [
+"\\bhoes?\\b"
+],
+"emoji": [
+"🌱",
+"⛏️"
+]
+},
+{
 "name": "whore / slut / twat -> speak-no-evil monkey",
 "patterns": [
 "\\bwhores?\\b",

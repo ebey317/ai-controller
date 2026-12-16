@@ -112,6 +112,8 @@ REPLACE = [
      "patterns": [r"\b(?:god[\s-]?)?damn(?:ed|it)?\b"], "emoji": ["🤬"]},
     {"name": "hell: fire",
      "patterns": [r"\bhell\b"], "emoji": ["🔥"]},
+    {"name": "hoe: the garden tool",
+     "patterns": [r"\bhoes?\b"], "emoji": ["🌱", "⛏️"]},
     {"name": "whore / slut / twat -> speak-no-evil monkey",
      "patterns": [r"\bwhores?\b", r"\bsluts?\b", r"\btwats?\b"], "emoji": ["🙊"]},
 ]
