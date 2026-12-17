@@ -475,6 +475,31 @@ async def _groq_transcribe(client, fp, prompt: str):
         return r
 
 
+_LOCAL_WHISPER = None
+
+
+def _local_transcribe(path: str):
+    """Last-resort offline STT (faster-whisper base.en, int8 on CPU).
+
+    Used only after every Groq model answered 429. Returns the text, or None
+    when the local model is unavailable or fails, so the caller can report the
+    original Groq error instead.
+    """
+    global _LOCAL_WHISPER
+    try:
+        if _LOCAL_WHISPER is None:
+            from faster_whisper import WhisperModel
+
+            _LOCAL_WHISPER = WhisperModel(
+                "base.en", device="cpu", compute_type="int8", local_files_only=True
+            )
+        segments, _info = _LOCAL_WHISPER.transcribe(path, language="en")
+        return " ".join(seg.text.strip() for seg in segments).strip()
+    except Exception as exc:  # noqa: BLE001 - fallback must never crash the route
+        logger.error("Local Whisper fallback failed: %s", exc)
+        return None
+
+
 @app.post("/voice")
 async def voice(
     request: Request,
@@ -511,17 +536,30 @@ async def voice(
                             ),
                         )
                     except httpx.HTTPStatusError as exc:
-                        return JSONResponse(
-                            {"error": f"Groq STT HTTP {exc.response.status_code}"},
-                            status_code=502,
-                        )
+                        local_text = None
+                        if exc.response.status_code == 429:
+                            logger.warning(
+                                "All Groq STT models rate limited; using local Whisper"
+                            )
+                            local_text = await asyncio.get_running_loop().run_in_executor(
+                                None, _local_transcribe, tmp
+                            )
+                        if not local_text:
+                            return JSONResponse(
+                                {"error": f"Groq STT HTTP {exc.response.status_code}"},
+                                status_code=502,
+                            )
+                        r = None
                     except httpx.RequestError as exc:
                         logger.error("Groq STT request failed: %s", exc)
                         return JSONResponse(
                             {"error": f"Groq STT request failed: {exc}"},
                             status_code=502,
                         )
-            transcript = r.json().get("text", "").strip()[:MAX_TRANSCRIPT_CHARS]
+            if r is None:
+                transcript = local_text.strip()[:MAX_TRANSCRIPT_CHARS]
+            else:
+                transcript = r.json().get("text", "").strip()[:MAX_TRANSCRIPT_CHARS]
             logger.info("STT transcript: '%s'", transcript[:200])
         finally:
             os.unlink(tmp)

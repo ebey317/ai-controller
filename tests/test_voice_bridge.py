@@ -139,7 +139,27 @@ def test_stt_uses_the_next_whisper_model_when_groq_rate_limits(monkeypatch):
     assert asked == ["whisper-large-v3-turbo", "whisper-large-v3"]
 
 
+def test_stt_uses_local_whisper_when_every_groq_model_is_rate_limited(monkeypatch):
+    asked = _scripted_groq(
+        monkeypatch,
+        {
+            "whisper-large-v3-turbo": _FakeResponse(429, {}),
+            "whisper-large-v3": _FakeResponse(429, {}),
+        },
+    )
+    monkeypatch.setattr(vb, "_local_transcribe", lambda path: "heard offline")
+    r = client.post(
+        "/voice",
+        files={"audio": ("audio.wav", _FAKE_AUDIO, "audio/wav")},
+        data={"mode": "transcribe_only"},
+    )
+    assert r.status_code == 200
+    assert r.json()["text"] == "heard offline"
+    assert asked == ["whisper-large-v3-turbo", "whisper-large-v3"]
+
+
 def test_stt_fails_cleanly_when_every_model_is_rate_limited(monkeypatch):
+    monkeypatch.setattr(vb, "_local_transcribe", lambda path: None)
     asked = _scripted_groq(
         monkeypatch,
         {
