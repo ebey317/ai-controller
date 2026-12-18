@@ -102,3 +102,13 @@ def _no_real_terminal_windows(monkeypatch, quiet_terminal_dir):
     monkeypatch.setenv(
         "PATH", f"{quiet_terminal_dir}{os.pathsep}{os.environ.get('PATH', '')}"
     )
+
+
+@pytest.fixture(autouse=True)
+def _reset_stt_provider_skips(monkeypatch):
+    """Each test starts with no provider in the 60-second skip window."""
+    try:
+        import stt_chain
+    except ImportError:
+        return
+    monkeypatch.setattr(stt_chain, "_skipped_until", {})

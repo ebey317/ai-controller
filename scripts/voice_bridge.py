@@ -35,6 +35,7 @@ if SCRIPT_DIR not in sys.path:
 import tts_control  # noqa: E402
 import voice_goal_schema as vgs  # noqa: E402
 from ai_controller_paths import ai_controller_dir, config_dir, load_env
+import stt_chain  # noqa: E402  (MiMo -> Groq -> offline, with 60s skip)
 from speech_text import spoken_form  # noqa: E402  (shared with the goal runner)
 
 # -----------------------------------------------------------------------------
@@ -500,6 +501,54 @@ def _local_transcribe(path: str):
         return None
 
 
+STT_PROMPT = (
+    "Common terms: CLAF, Madam Mary, Hermes, Kimi, Groq, Whisper, STT, TTS, "
+    "PTT, Xbox, Microsoft, AI controller, AI Desktop, Fair Chance, Command "
+    "Center, Monday.com, Railway, Meta, Facebook, Indeed, ZipRecruiter, "
+    "Discord, Telegram, Sensei."
+)
+
+
+async def _transcribe_chain(path: str) -> tuple[str, str]:
+    """MiMo ASR first, then Groq's two models, then offline Whisper.
+
+    A failed, rate-limited or empty provider is skipped for 60 seconds and
+    never retried in this request. Returns (transcript, provider) or
+    (transcript, error_message) when nothing succeeded.
+    """
+    loop = asyncio.get_running_loop()
+    error = ""
+    seconds = stt_chain.audio_seconds(path)
+    for name in ("mimo", "groq", "offline"):
+        if stt_chain.is_skipped(name):
+            continue
+        stt_chain.log_audio_seconds(name, seconds)
+        try:
+            if name == "mimo":
+                text = await loop.run_in_executor(
+                    None, stt_chain.mimo_transcribe, path
+                )
+            elif name == "groq":
+                async with httpx.AsyncClient(timeout=GROQ_TIMEOUT) as client:
+                    with open(path, "rb") as fp:
+                        response = await _groq_transcribe(client, fp, prompt=STT_PROMPT)
+                text = str(response.json().get("text") or "").strip()
+            else:
+                text = await loop.run_in_executor(None, _local_transcribe, path)
+        except httpx.HTTPStatusError as exc:
+            error = f"Groq STT HTTP {exc.response.status_code}"
+            stt_chain.skip(name)
+            continue
+        except Exception:
+            stt_chain.skip(name)
+            continue
+        if not text:
+            stt_chain.skip(name)
+            continue
+        return text, name
+    return "", error
+
+
 @app.post("/voice")
 async def voice(
     request: Request,
@@ -522,45 +571,13 @@ async def voice(
             tmp = f.name
 
         try:
-            async with httpx.AsyncClient(timeout=GROQ_TIMEOUT) as client:
-                with open(tmp, "rb") as fp:
-                    try:
-                        r = await _groq_transcribe(
-                            client,
-                            fp,
-                            prompt=(
-                                "Common terms: CLAF, Madam Mary, Hermes, Kimi, "
-                                "Groq, Whisper, STT, TTS, PTT, Xbox, Microsoft, AI controller, "
-                                "AI Desktop, Fair Chance, Command Center, Monday.com, Railway, "
-                                "Meta, Facebook, Indeed, ZipRecruiter, Discord, Telegram, Sensei."
-                            ),
-                        )
-                    except httpx.HTTPStatusError as exc:
-                        local_text = None
-                        if exc.response.status_code == 429:
-                            logger.warning(
-                                "All Groq STT models rate limited; using local Whisper"
-                            )
-                            local_text = await asyncio.get_running_loop().run_in_executor(
-                                None, _local_transcribe, tmp
-                            )
-                        if not local_text:
-                            return JSONResponse(
-                                {"error": f"Groq STT HTTP {exc.response.status_code}"},
-                                status_code=502,
-                            )
-                        r = None
-                    except httpx.RequestError as exc:
-                        logger.error("Groq STT request failed: %s", exc)
-                        return JSONResponse(
-                            {"error": f"Groq STT request failed: {exc}"},
-                            status_code=502,
-                        )
-            if r is None:
-                transcript = local_text.strip()[:MAX_TRANSCRIPT_CHARS]
-            else:
-                transcript = r.json().get("text", "").strip()[:MAX_TRANSCRIPT_CHARS]
-            logger.info("STT transcript: '%s'", transcript[:200])
+            transcript, outcome = await _transcribe_chain(tmp)
+            if not transcript:
+                return JSONResponse(
+                    {"error": outcome or "Speech recognition unavailable"},
+                    status_code=502,
+                )
+            logger.info("STT transcript via %s", outcome)
         finally:
             os.unlink(tmp)
 
