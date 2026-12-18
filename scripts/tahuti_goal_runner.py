@@ -49,6 +49,7 @@ import sensei_model  # noqa: E402  (answer with the model selected in Sensei)
 import sensei_slash  # noqa: E402  (live Sensei TUI driver: slash commands)
 import tahuti_agent_pane  # noqa: E402  (his own headless Master AI)
 import tahuti_aoe  # noqa: E402  (supervising Agent of Empires sessions)
+import tahuti_attention  # noqa: E402  (own session idle -> attention.txt)
 import tahuti_operator  # noqa: E402  (what Tahuti already knows: city, folders)
 import voice_goal_schema as vgs  # noqa: E402
 from ptt_notify import notify_hermex as notify_hermex_bg
@@ -4418,6 +4419,29 @@ def _sleep_or_stop(seconds: float) -> None:
 
 MAX_CONCURRENT_GOALS = int(os.environ.get("TAHUTI_RUNNER_MAX_CONCURRENT", "3"))
 
+# Only the transition into idle/ended is reported, never every poll.
+_last_own_session_state = None
+
+
+def _check_own_session_idle(goals: list) -> None:
+    """Tell the overseer once when Tahuti's own session has nothing to do."""
+    global _last_own_session_state
+    session = os.environ.get("TAHUTI_OWN_SESSION", "067d86c4").strip()
+    try:
+        info = tahuti_aoe.resolve(session)
+        state = str(info.get("status") or "").lower()
+    except Exception:
+        return  # aoe hiccup is not an idle notice
+    if state in tahuti_aoe.ENDED:
+        if not goals:
+            if _last_own_session_state not in tahuti_aoe.ENDED:
+                tahuti_attention.note(tahuti_attention.idle_message(session, state, 0))
+            _last_own_session_state = state
+        # An ended session with a queued goal is still useful: keep the
+        # transition pending until the queue empties.
+    else:
+        _last_own_session_state = state
+
 
 def main() -> int:
     GOALS_DIR.mkdir(parents=True, exist_ok=True)
@@ -4446,6 +4470,7 @@ def main() -> int:
                 goals = sorted(
                     GOALS_DIR.glob("*.json"), key=lambda p: p.stat().st_mtime
                 )
+                _check_own_session_idle(goals)
                 if goals:
                     list(pool.map(_process_goal, goals))
             except Exception as exc:
