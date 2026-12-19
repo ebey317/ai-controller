@@ -103,6 +103,7 @@ if SCRIPT_DIR not in sys.path:
 # check that decides whether a card profile cycle is warranted. Imported after
 # SCRIPT_DIR is on sys.path (above) since it lives alongside this file.
 import tts_control  # noqa: E402
+from f13_debounce import should_accept  # noqa: E402  (one physical press counts once)
 from ai_controller_paths import config_dir, ensure_config_dir, load_env
 
 endpoint = "http://localhost:8002/voice"
@@ -1849,7 +1850,7 @@ def _stop_and_send_impl(was_agent_take: bool = False, take_id: int = 0):
 
 
 def on_press(key):
-    global _ctrl_held, _goal_take
+    global _ctrl_held, _goal_take, _last_f13_time
     log.debug("Key pressed: %s (vk=%s)", key, getattr(key, "vk", None))
     if key in (keyboard.Key.ctrl_l, keyboard.Key.ctrl_r):
         _ctrl_held = True
@@ -1866,8 +1867,13 @@ def on_press(key):
         # that same clock here (read-only, no lock -- a debounce heuristic
         # tolerates the tiny race with start_recording()'s write) keeps a
         # key-repeat flood from doing anything at all past the first press.
-        if (time.time() - _last_f13_time) * 1000 < _DEBOUNCE_MS:
+        now = time.time()
+        if not should_accept(now, _last_f13_time, _DEBOUNCE_MS):
             return
+        # Own the clock here: start_recording() is not called on a Ctrl+F13
+        # agent take, so without this the 40ms key-repeat events all passed
+        # the read-only check above (observed 3 Ctrl+F13 lines 40ms apart).
+        _last_f13_time = now
         # Dual trigger: L+R (Ctrl held) = agent take, R alone (F13) = text.
         # Ungated: Ctrl held during the press always routes to the agent
         # (bridge execute + spoken response + goal file). TAHUTI_GOALS=1 is
