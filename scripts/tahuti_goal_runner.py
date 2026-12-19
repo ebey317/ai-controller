@@ -3205,6 +3205,11 @@ def _archive(
     dest_dir = DONE_DIR if status == "done" else FAILED_DIR
     dest_dir.mkdir(parents=True, exist_ok=True)
     dest = dest_dir / f"{goal_id}.json"
+    if status == "done":
+        # Every answered goal ends the card's "working" state. The quick
+        # built-in answers (weather, time, ...) returned without doing this,
+        # so the avatar card stayed on "WORKING" for minutes after speaking.
+        _write_caption(response or "", "done")
     record = {
         "id": goal_id,
         "status": status,
