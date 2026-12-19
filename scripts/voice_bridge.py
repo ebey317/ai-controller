@@ -228,6 +228,21 @@ def _speak_bg(text: str) -> None:
     task.add_done_callback(_tts_tasks.discard)
 
 
+
+BARGE_FILE = "/tmp/ai_tts_barge"
+# A push-to-talk press right at the start of an answer is the same keystroke
+# that produced the question (a late key-repeat landed 2 ms after the
+# transcript and silenced a ready answer). Only a press this long after the
+# request began counts as the user interrupting.
+BARGE_GRACE_S = 0.75
+
+
+def _barge_suppresses(t0: float, path: str = BARGE_FILE) -> bool:
+    try:
+        return os.path.getmtime(path) >= t0 + BARGE_GRACE_S
+    except OSError:
+        return False
+
 def _generate_edge(spoken: str, mp3_path: str) -> None:
     """Generate speech via Edge TTS (AriaNeural) with tuned voice settings."""
     subprocess.run(
@@ -344,7 +359,7 @@ def _speak(text: str) -> None:
             _generate_edge(spoken, mp3_path)
 
         try:
-            if os.path.getmtime("/tmp/ai_tts_barge") >= t0:
+            if _barge_suppresses(t0):
                 logger.info("TTS suppressed: barge-in during generation window")
                 os.unlink(mp3_path)
                 return
