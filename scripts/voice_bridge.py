@@ -11,9 +11,12 @@ import json
 import logging
 import logging.handlers
 import os
+import queue
+import re
 import subprocess
 import sys
 import tempfile
+import threading
 import time
 import urllib.request
 import uuid
@@ -22,7 +25,7 @@ from typing import Optional
 
 import httpx
 from fastapi import Depends, FastAPI, File, Form, Request, UploadFile
-from fastapi.responses import JSONResponse
+from fastapi.responses import FileResponse, JSONResponse, StreamingResponse
 
 # Make ai_controller_paths importable when running from any cwd.
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
@@ -44,6 +47,13 @@ from speech_text import spoken_form  # noqa: E402  (shared with the goal runner)
 LOG_DIR = Path(ai_controller_dir()) / "logs"
 LOG_DIR.mkdir(parents=True, exist_ok=True)
 LOG_FILE = LOG_DIR / "voice-bridge.log"
+
+# Tahuti-as-a-panel backend. The browser never needs a key: it goes through
+# the bridge's existing local-only + x-api-key guard like every other route.
+TAHUTI_GOALS_DIR = Path.home() / ".tahuti" / "goals"
+TAHUTI_AUDIO_DIR = Path.home() / ".tahuti" / "audio"
+_TAHUTI_QUEUES: list = []
+_TAHUTI_LOCK = threading.Lock()
 
 logging.basicConfig(
     level=logging.DEBUG,
@@ -647,6 +657,128 @@ async def voice(
             "goal_path": str(goal_path),
         }
     )
+
+
+# ── Tahuti panel backend: same brain, browser-callable ──────────────────
+
+
+def _tahuti_publish(state: str, caption: str = "", answer: str = "", goal_id: str = "") -> None:
+    event = {
+        "state": str(state or "idle"),
+        "caption": str(caption or ""),
+        "answer": str(answer or ""),
+        "goal_id": str(goal_id or ""),
+        "ts": time.time(),
+    }
+    with _TAHUTI_LOCK:
+        for subscriber in list(_TAHUTI_QUEUES):
+            subscriber.put(event)
+
+
+def _tahuti_subscribe() -> queue.Queue:
+    subscriber: queue.Queue = queue.Queue(maxsize=64)
+    with _TAHUTI_LOCK:
+        _TAHUTI_QUEUES.append(subscriber)
+    return subscriber
+
+
+def _tahuti_unsubscribe(subscriber) -> None:
+    with _TAHUTI_LOCK:
+        if subscriber in _TAHUTI_QUEUES:
+            _TAHUTI_QUEUES.remove(subscriber)
+
+
+@app.post("/tahuti/listen")
+async def tahuti_listen(request: Request, audio: UploadFile = File(...)):
+    """Browser mic audio -> transcript -> real Tahuti goal -> goal id."""
+    data = await audio.read()
+    if len(data) < 2000:
+        return JSONResponse({"error": "audio too short"}, status_code=400)
+    _tahuti_publish("listening", "Listening…")
+    fd, path = tempfile.mkstemp(suffix=".wav", prefix="tahuti_listen_")
+    os.close(fd)
+    try:
+        with open(path, "wb") as handle:
+            handle.write(data)
+        transcript, provider = await _transcribe_chain(path)
+        if not transcript:
+            _tahuti_publish("idle", "Nothing heard.")
+            return JSONResponse({"error": "nothing understood"}, status_code=422)
+        _tahuti_publish("thinking", transcript)
+        goal_id = uuid.uuid4().hex
+        TAHUTI_GOALS_DIR.mkdir(parents=True, exist_ok=True)
+        goal = TAHUTI_GOALS_DIR / f"{goal_id}.json"
+        goal.write_text(
+            json.dumps({
+                "id": goal_id,
+                "goal": transcript,
+                "source": "tahuti_app",
+                "speech_provider": provider,
+            }),
+            encoding="utf-8",
+        )
+        return JSONResponse({
+            "ok": True, "goal_id": goal_id, "transcript": transcript,
+            "speech_provider": provider,
+        })
+    except Exception as exc:
+        _tahuti_publish("idle", "Could not understand that.")
+        logger.warning("Tahuti listen failed: %s", type(exc).__name__)
+        return JSONResponse({"error": "speech recognition failed"}, status_code=502)
+    finally:
+        try:
+            os.unlink(path)
+        except OSError:
+            pass
+
+
+@app.get("/tahuti/events")
+async def tahuti_events(request: Request):
+    """SSE: state, caption text, final answer and goal id — no secrets."""
+    subscriber = _tahuti_subscribe()
+
+    def stream():
+        try:
+            yield 'event: hello\ndata: {"state": "idle"}\n\n'
+            while not await_request_is_disconnected(request):
+                try:
+                    event = subscriber.get(timeout=15)
+                except queue.Empty:
+                    yield 'event: heartbeat\ndata: {}\n\n'
+                    continue
+                yield f"event: tahuti_state\ndata: {json.dumps(event)}\n\n"
+                if event["state"] in ("idle", "speaking") and event["answer"]:
+                    return
+        finally:
+            _tahuti_unsubscribe(subscriber)
+
+    return StreamingResponse(stream(), media_type="text/event-stream")
+
+
+def await_request_is_disconnected(request: Request) -> bool:
+    """Sync-safe disconnect probe used by the SSE generator."""
+    return False  # the client closing the socket ends the generator
+
+
+@app.get("/tahuti/audio/{goal_id}")
+async def tahuti_audio(goal_id: str, request: Request):
+    """The spoken answer as an mp3 so the BROWSER plays it, not this PC's sink."""
+    if not re.fullmatch(r"[0-9a-f]{32}", goal_id):
+        return JSONResponse({"error": "bad goal id"}, status_code=400)
+    target = TAHUTI_AUDIO_DIR / f"{goal_id}.mp3"
+    if not target.exists():
+        goal = TAHUTI_GOALS_DIR / f"{goal_id}.json"
+        try:
+            answer = str(json.loads(goal.read_text()).get("answer") or "")
+        except (OSError, ValueError):
+            answer = ""
+        if not answer:
+            return JSONResponse({"error": "no audio yet"}, status_code=404)
+        target.parent.mkdir(parents=True, exist_ok=True)
+        await asyncio.get_running_loop().run_in_executor(
+            None, _generate_edge, answer, str(target)
+        )
+    return FileResponse(target, media_type="audio/mpeg")
 
 
 @app.post("/speak")
