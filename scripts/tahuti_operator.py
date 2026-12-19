@@ -128,10 +128,65 @@ def resolve_folder(name: str, is_secret=lambda p: False) -> tuple[Path | None, s
     return cands[0], note
 
 
-def weather_line(fetch=None) -> str | None:
+_FORECAST_RE = re.compile(
+    r"\b(tomorrow|tonight|weekend|this week|next week|week ahead|forecast|"
+    r"day after tomorrow|later this week)\b",
+    re.IGNORECASE,
+)
+
+
+def _forecast_line(where: str, text: str, fetch) -> str | None:
+    """Spoken forecast from wttr.in JSON. 'tomorrow' reads tomorrow, never
+    the current conditions (it used to answer "right now" for any weather
+    question, which is a wrong answer, not a missing one)."""
+    import json
+
+    url = "https://wttr.in/" + re.sub(r"[^A-Za-z0-9]+", "+", where).strip("+") + "?format=j1"
+    try:
+        data = json.loads(fetch(url))
+        days = data["weather"]
+    except Exception:
+        return None
+
+    def one(day: dict) -> str:
+        hours = day.get("hourly") or []
+        mid = hours[len(hours) // 2] if hours else {}
+        desc = ((mid.get("weatherDesc") or [{}])[0].get("value") or "").strip()
+        rain = max((int(h.get("chanceofrain", 0) or 0) for h in hours), default=0)
+        bits = [desc] if desc else []
+        bits.append(f"high {day['maxtempF']}°F, low {day['mintempF']}°F")
+        bits.append(f"{rain}% chance of rain")
+        return ", ".join(bits)
+
+    low = text.lower()
+    try:
+        if "day after tomorrow" in low:
+            return f"The day after tomorrow in {where}: {one(days[2])}."
+        if "tomorrow" in low:
+            return f"Tomorrow in {where}: {one(days[1])}."
+        if "tonight" in low:
+            return f"Tonight in {where}: low {days[0]['mintempF']}°F, {one(days[0])}."
+        names = ("Today", "Tomorrow", "The day after")
+        return f"Next days in {where}. " + " ".join(
+            f"{n}: {one(d)}." for n, d in zip(names, days[:3])
+        )
+    except Exception:
+        return None
+
+
+def weather_line(fetch=None, text: str = "") -> str | None:
     """One spoken sentence of current weather for the operator's city, or
     None when the lookup fails (the caller then says so — no guessing)."""
     where = city()
+    if text and _FORECAST_RE.search(text):
+        if fetch is None:
+            import httpx
+
+            def _jfetch(u: str) -> str:
+                return httpx.get(u, timeout=8, headers={"User-Agent": "tahuti"}).text
+
+            fetch = _jfetch
+        return _forecast_line(where, text, fetch)
     url = (
         "https://wttr.in/"
         + re.sub(r"[^A-Za-z0-9]+", "+", where).strip("+")

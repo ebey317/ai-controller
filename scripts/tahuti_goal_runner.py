@@ -4251,7 +4251,7 @@ def _process_goal(path: Path) -> None:
     if tahuti_operator.is_weather_question(transcript):
         _routed()
         response = (
-            tahuti_operator.weather_line()
+            tahuti_operator.weather_line(text=transcript)
             or f"I couldn't reach the weather service for {tahuti_operator.city()} just now."
         )
         _save_conversation_turn(transcript, response)
