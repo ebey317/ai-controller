@@ -311,6 +311,14 @@ def _generate_elevenlabs(spoken: str, mp3_path: str) -> None:
     Path(mp3_path).write_bytes(body)
 
 
+def _play_output():
+    """Player stdout/stderr go to the bridge log, never silently to /dev/null."""
+    try:
+        return LOG_FILE.open("a", encoding="utf-8")
+    except OSError:
+        return subprocess.DEVNULL
+
+
 def _speak(text: str) -> None:
     """Speak text using the configured TTS_ENGINE (elevenlabs, falling back
     to Edge TTS/AriaNeural on failure; "edge" to use Edge TTS directly).
@@ -355,11 +363,12 @@ def _speak(text: str) -> None:
         # the sink's native format. Do NOT add a lowpass filter here: it does
         # not tune the device, it masks resampler aliasing by throwing away
         # everything above 3 kHz. See hermes_tts_play.sh for the full trace.
+        output = _play_output()
         if os.path.exists(HERMES_TTS_PLAY):
             subprocess.Popen(
                 [HERMES_TTS_PLAY, mp3_path],
-                stdout=subprocess.DEVNULL,
-                stderr=subprocess.DEVNULL,
+                stdout=output,
+                stderr=output,
             )
         else:
             # Fallback: direct mpv, used only when hermes_tts_play.sh is
@@ -386,8 +395,8 @@ def _speak(text: str) -> None:
                     "--audio-format=s16",
                     mp3_path,
                 ],
-                stdout=subprocess.DEVNULL,
-                stderr=subprocess.DEVNULL,
+                stdout=output,
+                stderr=output,
             )
     except Exception:
         # Ultimate fallback: speech-dispatcher. No -w — that blocks until the
