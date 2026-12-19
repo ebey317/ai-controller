@@ -136,6 +136,12 @@ run_mpv() {
 # mean someone deliberately stopped playback and we must stay stopped.
 play() {
     local rc
+    # stream-restore can remember 0% for "mpv Media Player"; force the tagged
+    # TTS stream to 100% unmuted as soon as it appears. Never wait on it —
+    # playback must remain fire-and-forget for the voice bridge.
+    if [ -f "$SCRIPT_DIR/tts_stream_guard.py" ]; then
+        "$PYTHON_BIN" "$SCRIPT_DIR/tts_stream_guard.py" >>"${TTS_LOG:-/dev/null}" 2>&1 &
+    fi
     run_mpv "${MPV_COMMON[@]}" "$@" "$AUDIO_FILE"
     rc=$?
     [[ $rc -eq 0 ]] && return 0

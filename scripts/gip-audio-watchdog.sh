@@ -24,7 +24,11 @@ CHECK_INTERVAL=20
 THRESHOLD=5
 DRIP_STREAK=3         # consecutive windows with >=1 failure = chronic low-rate wedge
 COOLDOWN=300
-ESCALATE_WINDOW=900   # shallow reset that recently "worked" + wedge back = go deep
+# The escalation window now comes from gip_watchdog_logic.py: 900s was shorter
+# than the observed ~1500s wedge recurrence, so shallow resets repeated forever.
+LOGIC="$HOME/ai-controller/scripts/gip_watchdog_logic.py"
+_PY="$(command -v python3 || echo /usr/bin/python3)"
+ESCALATE_WINDOW=$("$_PY" "$LOGIC" window 2>/dev/null || echo 1800)
 LONG_WINDOW=1200      # slow-drip look-back window (seconds)
 LONG_THRESHOLD=3      # failures inside LONG_WINDOW that count as a wedge
 RESET_SCRIPT="$HOME/ai-controller/scripts/reset-controller-audio.sh"
@@ -100,7 +104,7 @@ while true; do
         fi
         # Shallow reset already ran recently and the wedge is back → the
         # wedge is kernel-side; the sound-server reset can't hold it.
-        if [ "$last_shallow" -gt 0 ] && [ $((now - last_shallow)) -lt "$ESCALATE_WINDOW" ] \
+        if [ "$("$_PY" "$LOGIC" escalate "$last_shallow" "$now" 2>/dev/null)" = "yes" ] \
            && [ -x "$DEEP_RESET" ] && sudo -n -l "$DEEP_RESET" >/dev/null 2>&1; then
             log "$reason — wedge back within ${ESCALATE_WINDOW}s of shallow reset, escalating to deep reset (module reload)"
             # shellcheck disable=SC2024  # $LOG lives under $HOME and is
