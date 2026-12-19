@@ -42,6 +42,8 @@ def test_listen_writes_a_real_goal_and_returns_its_id(tmp_path, monkeypatch):
     assert len(body["goal_id"]) == 32
     goal = json.loads((tmp_path / "goals" / f"{body['goal_id']}.json").read_text())
     assert goal["source"] == "tahuti_app" and goal["goal"] == "open the inbox"
+    assert goal["transcript"] == "open the inbox" and goal["type"] == "task"
+    assert goal["time"] > 0
 
 
 def test_events_stream_state_without_secrets(tmp_path, monkeypatch):
@@ -61,8 +63,10 @@ def test_audio_endpoint_serves_mp3_and_rejects_bad_ids(tmp_path, monkeypatch):
     client = _client(tmp_path, monkeypatch)
     goal_id = "a" * 32
     goals = tmp_path / "goals"
-    goals.mkdir()
-    (goals / f"{goal_id}.json").write_text(json.dumps({"answer": "Here is the answer."}))
+    (goals / "done").mkdir(parents=True)
+    (goals / "done" / f"{goal_id}.json").write_text(
+        json.dumps({"response": "Here is the answer."})
+    )
 
     def fake_generate(text, out):
         Path(out).write_bytes(b"ID3" + text.encode())

@@ -726,7 +726,10 @@ async def tahuti_listen(request: Request, audio: UploadFile = File(...)):
         goal.write_text(
             json.dumps({
                 "id": goal_id,
+                "transcript": transcript,
                 "goal": transcript,
+                "type": "task",
+                "time": time.time(),
                 "source": "tahuti_app",
                 "speech_provider": provider,
             }),
@@ -782,11 +785,16 @@ async def tahuti_audio(goal_id: str, request: Request):
         return JSONResponse({"error": "bad goal id"}, status_code=400)
     target = TAHUTI_AUDIO_DIR / f"{goal_id}.mp3"
     if not target.exists():
-        goal = TAHUTI_GOALS_DIR / f"{goal_id}.json"
-        try:
-            answer = str(json.loads(goal.read_text()).get("answer") or "")
-        except (OSError, ValueError):
-            answer = ""
+        answer = ""
+        for folder in ("", "done", "failed"):
+            base = TAHUTI_GOALS_DIR if not folder else TAHUTI_GOALS_DIR / folder
+            try:
+                record = json.loads((base / f"{goal_id}.json").read_text())
+            except (OSError, ValueError):
+                continue
+            answer = str(record.get("answer") or record.get("response") or "")
+            if answer:
+                break
         if not answer:
             return JSONResponse({"error": "no audio yet"}, status_code=404)
         target.parent.mkdir(parents=True, exist_ok=True)
