@@ -642,6 +642,13 @@ class SlideKeyboard(Gtk.Window):
         self.voice_btn.connect("clicked", self._on_voice_toggle)
         self.mode_bar.pack_end(self.voice_btn, False, False, 0)
 
+        # TAHUTI: on/off for his own agent (a ~130 MB process). Off frees the
+        # memory and keeps it from restarting itself; on wakes him.
+        self.tahuti_btn = Gtk.Button(label=self._tahuti_label())
+        self.tahuti_btn.get_style_context().add_class("mode")
+        self.tahuti_btn.connect("clicked", self._on_tahuti_toggle)
+        self.mode_bar.pack_end(self.tahuti_btn, False, False, 0)
+
         # Input target toggle: type directly vs copy to clipboard only.
         self.target_btn = Gtk.Button(label=self._target_label())
         self.target_btn.get_style_context().add_class("mode")
@@ -898,6 +905,41 @@ class SlideKeyboard(Gtk.Window):
         if self._load_dictation_target() == "agent":
             return "AGENT"
         return "CLIPBOARD" if self._load_input_target() == "clipboard" else "TYPE"
+
+    TAHUTI_POWER_FILE = os.path.join(config_dir(), "tahuti_agent_power")
+    TAHUTI_POWER_CLI = os.path.expanduser("~/ai-controller/scripts/tahuti_power.py")
+
+    def _tahuti_label(self) -> str:
+        try:
+            with open(self.TAHUTI_POWER_FILE, encoding="utf-8") as fh:
+                off = fh.read().strip().lower() == "off"
+        except (OSError, ValueError):
+            off = False
+        return "TAHUTI OFF" if off else "TAHUTI ON"
+
+    def _on_tahuti_toggle(self, _widget):
+        # Start/stop takes a moment (tmux + Master AI boot), so run it off the
+        # GTK thread and refresh the label when it finishes.
+        self.tahuti_btn.set_sensitive(False)
+        self.tahuti_btn.set_label("TAHUTI …")
+
+        def work():
+            try:
+                subprocess.run(
+                    [os.path.expanduser("~/ai-controller/.venv/bin/python3"),
+                     self.TAHUTI_POWER_CLI, "toggle"],
+                    capture_output=True, timeout=60,
+                )
+            except Exception:
+                log.warning("tahuti power toggle failed", exc_info=True)
+            GLib.idle_add(self._tahuti_refresh)
+
+        threading.Thread(target=work, daemon=True).start()
+
+    def _tahuti_refresh(self):
+        self.tahuti_btn.set_label(self._tahuti_label())
+        self.tahuti_btn.set_sensitive(True)
+        return False
 
     def _on_target_toggle(self, _widget):
         # 3-state cycle: TYPE → CLIPBOARD → AGENT → TYPE. AGENT persists
