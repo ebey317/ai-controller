@@ -2744,6 +2744,18 @@ def _call_model(
     pinned provider can't answer, fall back to Muse and SAY so."""
     _turn_private.value = False
     t0 = time.time()
+    if tahuti_agent_pane.enabled() and not tahuti_agent_pane.powered_on():
+        # The keyboard's TAHUTI button is off: nothing is running to answer, and
+        # nothing may start it back up on its own.
+        _turn_private.value = True
+        return (
+            "I'm switched off to save memory. Tap the Tahuti button on the "
+            "keyboard to wake me.",
+            "master-ai-pane",
+            "0.0s",
+            0.0,
+            "pane-off",
+        )
     if tahuti_agent_pane.enabled():
         # The pane answers everything. If it will not take a message, bring it
         # back once; if it still will not, say so. Never answer around it: his

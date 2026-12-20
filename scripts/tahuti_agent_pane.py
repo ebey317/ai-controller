@@ -62,8 +62,35 @@ def enabled() -> bool:
     return os.environ.get("TAHUTI_PANE_AGENT", "1") != "0"
 
 
+def _power_file() -> Path:
+    return Path.home() / ".config" / "ai-controller" / "tahuti_agent_power"
+
+
+def powered_on() -> bool:
+    """The on/off button on the slide keyboard. On unless explicitly switched off,
+    so nothing changes for anyone who never touches it."""
+    try:
+        return _power_file().read_text(encoding="utf-8").strip().lower() != "off"
+    except (OSError, ValueError):
+        return True
+
+
+def set_power(on: bool) -> None:
+    """Off: stop the pane (frees its memory) and keep it from restarting itself.
+    On: bring it back."""
+    _power_file().parent.mkdir(parents=True, exist_ok=True)
+    _power_file().write_text("on" if on else "off", encoding="utf-8")
+    if on:
+        ensure()
+    else:
+        _tmux("kill-session", "-t", f"={SESSION}")
+        _working_file().unlink(missing_ok=True)  # its old job died with it
+
+
 def restart() -> None:
     """Take the pane down and bring it back up, for a pane that will not answer."""
+    if not powered_on():
+        raise NotDelivered("Tahuti is switched off")
     _tmux("kill-session", "-t", f"={SESSION}")
     _working_file().unlink(missing_ok=True)  # its old job died with it
     ensure()
@@ -100,6 +127,8 @@ def _command() -> str:
 
 def ensure() -> None:
     """Start the agent session if it is not already up."""
+    if not powered_on():
+        raise NotDelivered("Tahuti is switched off")
     if running():
         return
     if not MASTER_AI.exists():
