@@ -104,6 +104,7 @@ if SCRIPT_DIR not in sys.path:
 # SCRIPT_DIR is on sys.path (above) since it lives alongside this file.
 import tts_control  # noqa: E402
 from f13_debounce import should_accept  # noqa: E402  (one physical press counts once)
+from ctrl_state import live_ctrl_down  # noqa: E402  (L+R = Ctrl down right now)
 from ai_controller_paths import config_dir, ensure_config_dir, load_env
 
 endpoint = "http://localhost:8002/voice"
@@ -1878,7 +1879,9 @@ def on_press(key):
         # Ungated: Ctrl held during the press always routes to the agent
         # (bridge execute + spoken response + goal file). TAHUTI_GOALS=1 is
         # kept as a legacy alias for the same behavior.
-        _goal_take = _ctrl_held
+        # Ask the devices whether Ctrl is down now; the remembered flag can
+        # stick on after a missed release (ctrl_state.py, 2026-12-19).
+        _goal_take = live_ctrl_down(_find_antimicrox_keyboard, _ctrl_held)
         if _goal_take:
             # Repeat-press guard (2026-10-31): one physical hold fires ~6
             # on_press events; only the first may summon/reset anything.
