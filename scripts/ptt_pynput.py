@@ -1316,7 +1316,12 @@ def _warmup_mic():
         pass
 
 
-def start_recording():
+def start_recording(accepted_by_press: bool = False):
+    """accepted_by_press: on_press() already ran the repeat check and stamped
+    _last_f13_time for this very press. 2026-12-19: without this flag the
+    check below saw that fresh stamp, took the press for its own repeat and
+    returned before opening the mic -- no STT at all (live from the first
+    restart after 6015746, 12-18, which moved the stamp into on_press)."""
     global recording, rec_proc, rawfile, wavfile, _last_f13_time, _focus_window
     # Block until any in-flight stop_and_send completes. This is the
     # ghost-recording fix: without it, a rapid second press opens the
@@ -1328,7 +1333,7 @@ def start_recording():
             if recording:
                 return
             now = time.time()
-            if (now - _last_f13_time) * 1000 < _DEBOUNCE_MS:
+            if not accepted_by_press and (now - _last_f13_time) * 1000 < _DEBOUNCE_MS:
                 return
             _last_f13_time = now
             # Mute any agent TTS before we open the mic.
@@ -1956,7 +1961,9 @@ def on_press(key):
         # Ensure the recorder-ready gate is idle before starting, otherwise a
         # stale event from a previous failed take could let a ghost through.
         _recorder_ready.set()
-        threading.Thread(target=start_recording, daemon=True).start()
+        threading.Thread(
+            target=start_recording, kwargs={"accepted_by_press": True}, daemon=True
+        ).start()
 
 
 def on_release(key):
