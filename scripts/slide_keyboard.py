@@ -46,7 +46,6 @@ from gi.repository import Gdk, GLib, Gtk
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import focus_guard
-import pin_discovery_pref
 import voice_toggle
 from ai_controller_paths import config_dir, ensure_config_dir
 from text_styles import to_bold, to_cursive, to_old_english
@@ -643,13 +642,6 @@ class SlideKeyboard(Gtk.Window):
         self.voice_btn.connect("clicked", self._on_voice_toggle)
         self.mode_bar.pack_end(self.voice_btn, False, False, 0)
 
-        # AUTO-PIN: its own on/off for the model call that hunts a new pin's
-        # alternate launch modes (uses memory; off by default).
-        self.autopin_btn = Gtk.Button(label=pin_discovery_pref.label())
-        self.autopin_btn.get_style_context().add_class("mode")
-        self.autopin_btn.connect("clicked", self._on_autopin_toggle)
-        self.mode_bar.pack_end(self.autopin_btn, False, False, 0)
-
         # Input target toggle: type directly vs copy to clipboard only.
         self.target_btn = Gtk.Button(label=self._target_label())
         self.target_btn.get_style_context().add_class("mode")
@@ -906,10 +898,6 @@ class SlideKeyboard(Gtk.Window):
         if self._load_dictation_target() == "agent":
             return "AGENT"
         return "CLIPBOARD" if self._load_input_target() == "clipboard" else "TYPE"
-
-    def _on_autopin_toggle(self, _widget):
-        pin_discovery_pref.toggle()
-        self.autopin_btn.set_label(pin_discovery_pref.label())
 
     def _on_target_toggle(self, _widget):
         # 3-state cycle: TYPE → CLIPBOARD → AGENT → TYPE. AGENT persists
@@ -1255,12 +1243,11 @@ class SlideKeyboard(Gtk.Window):
         # immediately in its plain form; if the local model finds real
         # alternate launch modes it relabels itself a few seconds later.
         # Backgrounded so this never blocks the keyboard UI.
-        if pin_discovery_pref.enabled():
-            threading.Thread(
-                target=self._discover_variants_worker,
-                args=(label, text),
-                daemon=True,
-            ).start()
+        threading.Thread(
+            target=self._discover_variants_worker,
+            args=(label, text),
+            daemon=True,
+        ).start()
 
     def _remeasure_screen(self, screen=None):
         """Recenter if the screen size differs from what we last measured.
