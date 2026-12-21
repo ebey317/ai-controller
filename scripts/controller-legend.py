@@ -36,6 +36,11 @@ if SCRIPT_DIR not in sys.path:
     sys.path.insert(0, SCRIPT_DIR)
 from ai_controller_paths import config_dir, ensure_config_dir
 
+try:  # lights legend entries while their button is held; never fatal
+    import pad_state
+except Exception:  # pragma: no cover
+    pad_state = None
+
 ensure_config_dir()
 PROFILE_STATE = os.path.join(config_dir(), "controller_current_profile")
 PAGE_STATE = os.path.join(config_dir(), "controller_legend_page")
@@ -343,6 +348,12 @@ class Legend(Gtk.Window):
             self.act_labels.append(al)
 
         self._profile = ""
+        self._held = frozenset()
+        if pad_state is not None:
+            try:
+                pad_state.start_reader(self._on_held)
+            except Exception:
+                pass
         self._cx = 0  # cursor x relative to window for pointer
         self._current_page = 0
         self._current_layout = []
@@ -436,6 +447,15 @@ class Legend(Gtk.Window):
         end = start + BUTTONS_PER_PAGE
         return layout[start:end]
 
+    def _on_held(self, held):
+        """From the pad reader thread: repaint on the GTK thread."""
+        def apply():
+            if held != self._held:
+                self._held = held
+                self.update_content(self._profile, force=True)
+            return False
+        GLib.idle_add(apply)
+
     def update_content(self, profile, force=False):
         if profile == self._profile and not force:
             return
@@ -457,13 +477,19 @@ class Legend(Gtk.Window):
                 b, a = page_layout[i]
                 bl.show()
                 al.show()
+                # Pressed or held = lit: accent background, dark text (Lijah
+                # 2026-12-20: "anything on the floating legend should light
+                # up when I press it, and if I hold it, it should be held").
+                lit = pad_state is not None and pad_state.is_lit(b, self._held)
+                b_colors = f'foreground="#111111" background="{_ACCENT_HEX}"' if lit else f'foreground="{_ACCENT_HEX}"'
+                a_colors = f'foreground="#111111" background="{_ACCENT_HEX}"' if lit else 'foreground="#eeeeee"'
                 bl.set_markup(
                     f'<span font_family="monospace" weight="bold" '
-                    f'font_size="{int(9000 * LEGEND_FONT_SCALE)}" foreground="{_ACCENT_HEX}">{b}</span>'
+                    f'font_size="{int(9000 * LEGEND_FONT_SCALE)}" {b_colors}> {b} </span>'
                 )
                 al.set_markup(
-                    f'<span font_family="monospace" '
-                    f'font_size="{int(8000 * LEGEND_FONT_SCALE)}" foreground="#eeeeee">{a}</span>'
+                    f'<span font_family="monospace" weight="{"bold" if lit else "normal"}" '
+                    f'font_size="{int(8000 * LEGEND_FONT_SCALE)}" {a_colors}> {a} </span>'
                 )
             else:
                 bl.hide()
