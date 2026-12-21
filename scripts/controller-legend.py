@@ -201,7 +201,9 @@ def load_desktop_layout(path=LOCKED_PROFILE_PATH):
 
 # All button mappings organized by profile (can span multiple pages)
 ALL_LAYOUTS = {
-    "desktop": load_desktop_layout() or _DESKTOP_FALLBACK,
+    # + Alt (Lijah 2026-12-20): hold LT (Ctrl) and press D-pad down while the
+    # slide keyboard is open -- the controller has no Alt button of its own.
+    "desktop": (load_desktop_layout() or _DESKTOP_FALLBACK) + [("LT+▼", "Alt⌨")],
     "browser": [
         ("A", "Click"),
         ("B", "Back"),
