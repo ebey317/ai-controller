@@ -330,9 +330,17 @@ trap 'kill $WATCH_PID $XONE_WATCH_PID 2>/dev/null; pkill -f "journalctl -f -n0" 
 
 LOCK_FILE="${HOME}/.config/ai-controller/lock_desktop_profile"
 
+# Slide keyboard thumb-pad mode (2026-12-20): while the keyboard is open it
+# writes this mark, and the controller gets a layout where the D-pad and A do
+# nothing -- the keyboard reads them itself to move its highlight and type.
+PAD_MODE_MARK="/tmp/slide_keyboard_pad_mode"
+KEYBOARD_PROFILE="${PROFILE_DIR}/keyboard-mode.gamecontroller.amgp"
+
 while true; do
     if controller_present; then
-        if [[ -f "$LOCK_FILE" ]]; then
+        if [[ -f "$PAD_MODE_MARK" && -f "$KEYBOARD_PROFILE" ]]; then
+            load "$KEYBOARD_PROFILE" "Keyboard"
+        elif [[ -f "$LOCK_FILE" ]]; then
             # Launcher/user has requested the desktop profile stay loaded no
             # matter which window is focused.
             load "$DESKTOP_PROFILE" "Desktop (locked)"
