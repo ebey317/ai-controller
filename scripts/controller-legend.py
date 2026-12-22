@@ -35,6 +35,7 @@ SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 if SCRIPT_DIR not in sys.path:
     sys.path.insert(0, SCRIPT_DIR)
 from ai_controller_paths import config_dir, ensure_config_dir
+from keyboard_dock import dock_position, keyboard_rect
 
 try:  # lights legend entries while their button is held; never fatal
     import pad_state
@@ -355,6 +356,7 @@ class Legend(Gtk.Window):
             except Exception:
                 pass
         self._cx = 0  # cursor x relative to window for pointer
+        self._docked = False  # True while parked beside the open slide keyboard
         self._current_page = 0
         self._current_layout = []
         self._typing_active = False
@@ -392,23 +394,25 @@ class Legend(Gtk.Window):
         self._rounded_rect(cr, bx + 0.5, by + 0.5, bw - 1.0, bh - 1.0, 6)
         cr.stroke()
 
-        # Smoke triangle pointer — tip at cursor x, base on top of box
-        tip_x = max(16, min(self._cx, w - 16))
-        cr.set_source_rgba(0.05, 0.05, 0.11, 0.72)
-        cr.move_to(tip_x, 0)
-        cr.line_to(tip_x - 8, POINTER_H)
-        cr.line_to(tip_x + 8, POINTER_H)
-        cr.close_path()
-        cr.fill()
+        # Smoke triangle pointer — tip at cursor x, base on top of box.
+        # Not while docked beside the slide keyboard: there it points at nothing.
+        if not self._docked:
+            tip_x = max(16, min(self._cx, w - 16))
+            cr.set_source_rgba(0.05, 0.05, 0.11, 0.72)
+            cr.move_to(tip_x, 0)
+            cr.line_to(tip_x - 8, POINTER_H)
+            cr.line_to(tip_x + 8, POINTER_H)
+            cr.close_path()
+            cr.fill()
 
-        # Triangle outline
-        cr.set_source_rgba(*_ACCENT_RGB, 0.85)
-        cr.set_line_width(1.0)
-        cr.move_to(tip_x, 1)
-        cr.line_to(tip_x - 7, POINTER_H)
-        cr.move_to(tip_x + 7, POINTER_H)
-        cr.line_to(tip_x, 1)
-        cr.stroke()
+            # Triangle outline
+            cr.set_source_rgba(*_ACCENT_RGB, 0.85)
+            cr.set_line_width(1.0)
+            cr.move_to(tip_x, 1)
+            cr.line_to(tip_x - 7, POINTER_H)
+            cr.move_to(tip_x + 7, POINTER_H)
+            cr.line_to(tip_x, 1)
+            cr.stroke()
 
         # Page navigation arrows (if multiple pages exist)
         total_pages = self._get_total_pages(self._current_layout)
@@ -544,14 +548,21 @@ class Legend(Gtk.Window):
         OFFSET_X = 60  # pixels right of cursor
         OFFSET_Y = 2  # keep legend tight under the cursor
 
-        # If legend would go off the bottom, flip it above the cursor.
-        if cy + OFFSET_Y + h + 4 > sh:
-            py = max(4, cy - h - 10)
+        # While the slide keyboard is open the pointer is over its keys, so
+        # following the pointer would cover them: dock beside the keyboard.
+        kb = keyboard_rect()
+        self._docked = kb is not None
+        if kb is not None:
+            px, py = dock_position(kb, w, h, sw, sh)
         else:
-            py = cy + OFFSET_Y
+            # If legend would go off the bottom, flip it above the cursor.
+            if cy + OFFSET_Y + h + 4 > sh:
+                py = max(4, cy - h - 10)
+            else:
+                py = cy + OFFSET_Y
 
-        px = min(cx + OFFSET_X, sw - w - 4)
-        px = max(0, px)
+            px = min(cx + OFFSET_X, sw - w - 4)
+            px = max(0, px)
 
         self._cx = cx - px  # pointer offset within window
         self.move(px, py)
