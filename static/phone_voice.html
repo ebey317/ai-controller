@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Phone voice — Hermes</title>
+<link rel="stylesheet" href="/phone_voice.css">
+</head>
+<body>
+<main class="pv">
+  <h1 class="pv-title">Phone voice</h1>
+  <div class="pv-orb" id="pvOrb" data-state="idle" aria-hidden="true"></div>
+  <p class="pv-status" id="pvStatus" role="status" aria-live="polite">Hold to talk, or press Space.</p>
+  <p class="pv-caption" id="pvCaption"></p>
+  <div class="pv-buttons">
+    <button type="button" class="pv-talk" id="pvTalk" aria-label="Hold to talk">Hold to talk</button>
+    <button type="button" class="pv-mute" id="pvMute" aria-pressed="false">Mute</button>
+    <button type="button" class="pv-stop" id="pvStop">Stop</button>
+  </div>
+</main>
+<script src="/phone_voice.js"></script>
+</body>
+</html>
