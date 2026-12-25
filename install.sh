@@ -101,7 +101,7 @@ fi
 echo "→ Platform: Linux (package manager: ${PKG_MANAGER})"
 
 # ── 1b. WAYLAND CHECK ────────────────────────────────────────────────────────
-if [[ "$XDG_SESSION_TYPE" == "wayland" ]]; then
+if [[ "${XDG_SESSION_TYPE:-}" == "wayland" ]]; then
     echo "⚠️  WARNING: Wayland session detected."
     echo "   AI Controller uses xdotool and xclip, which require X11."
     echo "   On Wayland, text injection and clipboard may not work."
@@ -175,6 +175,10 @@ fi
 # ── 3. COPY REPO TO INSTALL LOCATION ─────────────────────────────────────────
 echo "→ Installing AI Controller to ${INSTALL_DIR}..."
 mkdir -p "${INSTALL_DIR}"
+if [[ "${REPO_DIR}" == "${INSTALL_DIR}" ]]; then
+    echo "ERROR: installer source and destination are identical; refusing destructive copy." >&2
+    exit 1
+fi
 # Use rsync if available, otherwise copy core files.
 if command -v rsync &>/dev/null; then
     rsync -a --delete \

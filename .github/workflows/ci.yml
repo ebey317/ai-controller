@@ -10,12 +10,18 @@ on:
 jobs:
   test:
     runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        # Both are promised: pyproject.toml says requires-python >=3.9, and
+        # the README badge says Python 3.10+. Test both until they agree.
+        python-version: ['3.9', '3.10']
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
-      - name: Set up Python 3.9
+      - name: Set up Python ${{ matrix.python-version }}
         uses: actions/setup-python@0b93645e9fea7318ecaed2b359559ac225c90a2b # v5.3.0
         with:
-          python-version: '3.9'
+          python-version: ${{ matrix.python-version }}
       - name: Install system libraries for the GTK tests
         # tests/test_slide_keyboard_screen.py (added 2026-12-05) imports
         # scripts/slide_keyboard.py, which imports cairo and gi (GTK 3) when
