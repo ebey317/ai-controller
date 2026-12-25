@@ -1,0 +1,5 @@
+#!/bin/sh
+# Open Tahuti's own agent in this terminal. Detach with Ctrl+B then D.
+cd "$HOME/ai-controller" || exit 1
+.venv/bin/python -c 'import sys; sys.path.insert(0, "scripts"); import tahuti_agent_pane as p; p.ensure()' || exit 1
+TMUX= exec tmux attach -t =tahuti-agent

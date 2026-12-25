@@ -10,12 +10,36 @@ on:
 jobs:
   test:
     runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        # Both are promised: pyproject.toml says requires-python >=3.9, and
+        # the README badge says Python 3.10+. Test both until they agree.
+        python-version: ['3.9', '3.10']
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
-      - name: Set up Python 3.10
+      - name: Set up Python ${{ matrix.python-version }}
         uses: actions/setup-python@0b93645e9fea7318ecaed2b359559ac225c90a2b # v5.3.0
         with:
-          python-version: '3.10'
+          python-version: ${{ matrix.python-version }}
+      - name: Install system libraries for the GTK tests
+        # tests/test_slide_keyboard_screen.py (added 2026-12-05) imports
+        # scripts/slide_keyboard.py, which imports cairo and gi (GTK 3) when
+        # it loads. Without them the test file fails to import, and pytest
+        # stops before running ANY test ("Interrupted: 1 error during
+        # collection", all 5 runs on release/v1.0.1-rc-validate, 2026-12-12 to 15).
+        # pycairo and PyGObject have no Linux wheels, so pip builds them, and
+        # the build needs these headers first; gir1.2-gtk-3.0 is the GTK 3
+        # type library gi loads. Once gi imports, tests/test_setup_panel.py
+        # stops skipping, and some of its tests build real GTK widgets; with
+        # no screen, GTK aborts the whole pytest process (Trace/breakpoint
+        # trap, found in a container copy of this job 2026-12-24). xvfb gives
+        # the tests an invisible in-memory screen; see "Run tests". xvfb-run
+        # needs xauth, which --no-install-recommends leaves out.
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            pkg-config libcairo2-dev libgirepository1.0-dev gir1.2-gtk-3.0 xvfb xauth
       - name: Install dependencies
         run: |
           python -m pip install --upgrade pip
@@ -25,18 +49,38 @@ jobs:
           # 2026-10-19: latest 0.16.7 flagged 17 files; the pinned version is
           # the single source of truth, same doctrine as master-ai-cli's CI).
           pip install pytest pytest-cov "ruff==0.1.1" black isort shellcheck-py pre-commit
-          # Runtime deps the test suite imports transitively:
-          # tests/test_voice_bridge.py imports voice_bridge, which imports
-          # httpx and fastapi, and registers File()/Form() routes (TestClient
-          # also needs httpx). Missing any of these made test collection fail.
-          pip install httpx fastapi python-multipart
+          # Runtime deps the test suite imports transitively. All of these
+          # are plain-pip packages with prebuilt wheels on ubuntu-24.04 --
+          # no system libraries to install first. tests/test_voice_bridge.py
+          # imports voice_bridge (needs httpx/fastapi; TestClient also
+          # needs python-multipart for File()/Form() routes).
+          # tests/test_voice_fx.py, tests/test_controller_setup.py, and
+          # tests/test_voice_loop.py import numpy/scipy for real signal
+          # processing. tests/test_controller_setup.py's edge-tts doctor
+          # checks need edge-tts actually importable to exercise their OK
+          # path, not just their already-covered WARN/missing path.
+          #
+          # pycairo and PyGObject: see "Install system libraries for the GTK
+          # tests" above (pycairo failed with "Dependency cairo not found"
+          # on a bare runner, 2026-11-02, before that step existed).
+          # PyGObject is held below 3.51: newer releases build against
+          # girepository-2.0, and the step above installs girepository-1.0.
+          #
+          # Deliberately NOT installed, even though requirements.txt lists
+          # them: evdev and pynput. They are used only by X11/input desktop
+          # scripts (controller-legend.py, a_button_double_tap_enter.py)
+          # that no test file imports.
+          pip install httpx fastapi python-multipart numpy scipy edge-tts
+          pip install pycairo "PyGObject<3.51"
       - name: Run linters
         run: |
           ruff check .
           shellcheck scripts/*.sh
       - name: Run tests
+        # xvfb-run: an invisible screen for the GTK tests (see the system
+        # libraries step). -a picks a free display number.
         run: |
-          pytest --tb=short -v --cov=scripts --cov=tests --cov-report=term-missing --cov-report=xml --cov-report=html
+          xvfb-run -a pytest --tb=short -v --cov=scripts --cov=tests --cov-report=term-missing --cov-report=xml --cov-report=html
       - name: Upload coverage report
         uses: codecov/codecov-action@0565863a31f2c772f9f0395002a31e3f06189574 # v3.1.1
         with:

@@ -51,7 +51,44 @@ class _FakeGate:
         return self.verdict
 
     def set_explicit_callback(self, cb):
-        pass
+        self.callback = cb
+
+
+class _AvatarModule:
+    """Mirrors tahuti_avatar.py's real public surface, including the
+    voice_profiles-backed settings _install_tahuti_callback reads to
+    decide whether to register a callback at all (2026-11-01)."""
+
+    def __init__(self, approval_box=True, popup_on_approval=True):
+        self._settings = {
+            "approval_box": approval_box,
+            "popup_on_approval": popup_on_approval,
+        }
+
+    def load_profiles(self):
+        return {}
+
+    def get_avatar_settings(self, _profiles):
+        return self._settings
+
+    TIMEOUT_SECONDS = 120
+
+    @staticmethod
+    def card_details(pattern_key, description, extra):
+        return {
+            "who": "Tahuti — your AI Controller",
+            "what": description,
+            "where": "Your active Linux desktop",
+            "when": "Immediately after you choose Yes",
+            "why": "test",
+            "how": "test",
+            "effect": "test",
+            "pattern_key": pattern_key,
+        }
+
+    @staticmethod
+    def prompt(pattern_key, description, **extra):
+        return "once"
 
 
 @pytest.fixture
@@ -64,6 +101,62 @@ def gate(monkeypatch):
 # ──────────────────────────────────────────────────────────────────────
 # Approval gate
 # ──────────────────────────────────────────────────────────────────────
+
+
+def test_native_callback_installs_on_existing_gate(monkeypatch):
+    """Falls back to the standalone box when the real floating avatar
+    (ninja.avatar_approval, a separate repo) isn't available -- which is
+    always true in CI, and is forced here via the _ask_ninja_avatar seam
+    so this test never reaches real GTK code even on a dev box where
+    ~/master-ai-cli genuinely exists (found live 2026-11-02: without this
+    mock the test opened a real window and hung waiting for a click)."""
+    gate = _FakeGate()
+    monkeypatch.setenv("DISPLAY", ":0")
+    monkeypatch.setattr(desktop, "_import_from_path", lambda *_: _AvatarModule())
+    monkeypatch.setattr(
+        desktop,
+        "_ask_ninja_avatar",
+        lambda *_a, **_kw: (_ for _ in ()).throw(
+            RuntimeError("ninja not available in tests")
+        ),
+    )
+    desktop._install_tahuti_callback(gate)
+    assert (
+        gate.callback("cua:type:foreground", "Type 1 character", action="type")
+        == "once"
+    )
+
+
+def test_native_callback_skipped_when_approval_popup_disabled(monkeypatch):
+    """Regression: disabling the avatar's approval popup must leave NO
+    callback installed, not one that always denies -- a hijacked explicit
+    callback would override approval_gate.request_approval()'s own
+    per-call fail_closed_when_no_human policy for every pattern, including
+    a caller that explicitly opted into permissive no-human behavior.
+    Found and fixed 2026-11-01."""
+    gate = _FakeGate()
+    monkeypatch.setenv("DISPLAY", ":0")
+    monkeypatch.setattr(
+        desktop,
+        "_import_from_path",
+        lambda *_: _AvatarModule(approval_box=False, popup_on_approval=True),
+    )
+    desktop._install_tahuti_callback(gate)
+    assert not hasattr(gate, "callback")
+
+
+def test_native_callback_skipped_when_popup_on_approval_disabled(monkeypatch):
+    """Same regression, the other flag: either setting disabled must
+    skip installing a callback."""
+    gate = _FakeGate()
+    monkeypatch.setenv("DISPLAY", ":0")
+    monkeypatch.setattr(
+        desktop,
+        "_import_from_path",
+        lambda *_: _AvatarModule(approval_box=True, popup_on_approval=False),
+    )
+    desktop._install_tahuti_callback(gate)
+    assert not hasattr(gate, "callback")
 
 
 def test_pattern_key_is_scoped_by_action_and_mode():
@@ -295,6 +388,68 @@ def test_notification_gets_no_response():
     assert (
         mcp._handle({"jsonrpc": "2.0", "method": "notifications/initialized"}) is None
     )
+
+
+# ── coordinate mapping: the model answers in image space, xdotool needs pixels ──
+
+
+def test_screen_point_is_identity_without_a_downscaled_capture(monkeypatch):
+    monkeypatch.setattr(desktop, "_CAPTURE_SCALE", 1.0)
+    assert desktop._screen_point(750, 15) == (750, 15)
+
+
+def test_screenshot_records_the_downscale_ratio(gate, monkeypatch):
+    """A 1920-wide capture shown to the model as 1280 must record 1.5."""
+    raw, shrunk = _fake_png(1920, 1080), _fake_png(1280, 720)
+
+    def fake_run(cmd, **kwargs):
+        Path(cmd[2]).write_bytes(raw)
+
+        class R:
+            returncode = 0
+            stderr = b""
+
+        return R()
+
+    monkeypatch.setattr(desktop.shutil, "which", lambda name: f"/usr/bin/{name}")
+    monkeypatch.setattr(desktop.subprocess, "run", fake_run)
+    # Pillow is not a declared dependency; pin the ratio without needing it.
+    monkeypatch.setattr(desktop, "_downscale_png", lambda data, w: shrunk)
+
+    shot = desktop.screenshot()
+    assert shot["width"] == 1280
+    assert shot["screen_width"] == 1920
+    assert desktop._CAPTURE_SCALE == pytest.approx(1.5)
+
+
+def test_click_maps_image_coords_back_to_screen_pixels(monkeypatch):
+    """The Muse Spark probe answered (750,15) on a 1280x720 image.
+
+    On a 1920x1080 panel the pointer must actually land at (1125,23) --
+    before this mapping existed it clicked (750,15), 375px off target.
+    """
+    monkeypatch.setattr(desktop, "_CAPTURE_SCALE", 1.5)
+    monkeypatch.setattr(desktop, "_require_approval", lambda *a, **k: None)
+    monkeypatch.setattr(desktop, "_require", lambda name: f"/usr/bin/{name}")
+    seen: list[list[str]] = []
+
+    def fake_run(cmd, **kwargs):
+        seen.append(list(cmd))
+
+        class R:
+            returncode = 0
+            stderr = b""
+
+        return R()
+
+    monkeypatch.setattr(desktop.subprocess, "run", fake_run)
+    out = desktop.left_click(750, 15)
+
+    moves = [c for c in seen if "mousemove" in c]
+    assert moves, "no pointer move was issued"
+    # 15 * 1.5 = 22.5 -> round() half-to-even gives 22
+    assert moves[0][-2:] == ["1125", "22"]
+    assert out["x"] == 1125 and out["y"] == 22
 
 
 if __name__ == "__main__":

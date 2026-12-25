@@ -10,14 +10,16 @@ Features:
 - Check for and install updates
 - Show current version and service status
 """
+
 import os
 import shutil
 import subprocess
 
 import gi
 
-gi.require_version('Gtk', '3.0')
+gi.require_version("Gtk", "3.0")
 from gi.repository import GLib, Gtk
+from theme import load_theme
 
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 INSTALL_DIR = os.path.dirname(SCRIPT_DIR)
@@ -35,32 +37,33 @@ SERVICES = [
     "ai-slide-keyboard.service",
 ]
 
-HUD_ORANGE = "#FF6A00"
+_THEME = load_theme()
+HUD_ORANGE = _THEME.accent
 
-CSS = b"""
-window { background-color: rgba(13,13,18,0.94); }
-#panel {
-    background-color: rgba(13,13,18,0.94);
-    border: 2px solid #FF6A00;
+CSS = f"""
+window {{ background-color: {_THEME.background}; }}
+#panel {{
+    background-color: {_THEME.background};
+    border: 2px solid {HUD_ORANGE};
     border-radius: 16px;
     padding: 16px;
-}
-button {
+}}
+button {{
     background-image: none;
-    background-color: #23232b;
-    color: #e8e8e8;
-    border: 1px solid #3a3a44;
+    background-color: {_THEME.surface};
+    color: {_THEME.text};
+    border: 1px solid {_THEME.border};
     border-radius: 8px;
     font-size: 14px;
     padding: 10px 16px;
-}
-button:hover { background-color: #2f2f3a; }
-button.action { background-color: #2a1a0a; color: #FF6A00; border-color: #FF6A00; font-weight: bold; }
-button.danger { background-color: #2a0a0a; color: #ff4a4a; border-color: #ff4a4a; font-weight: bold; }
-label { color: #e8e8e8; font-size: 13px; }
-label.title { color: #FF6A00; font-size: 18px; font-weight: bold; }
-label.status { color: #a0a0a8; font-size: 12px; }
-"""
+}}
+button:hover {{ background-color: {_THEME.border}; }}
+button.action {{ background-color: {_THEME.surface}; color: {HUD_ORANGE}; border-color: {HUD_ORANGE}; font-weight: bold; }}
+button.danger {{ background-color: #2a0a0a; color: #ff4a4a; border-color: #ff4a4a; font-weight: bold; }}
+label {{ color: {_THEME.text}; font-size: 13px; }}
+label.title {{ color: {HUD_ORANGE}; font-size: 18px; font-weight: bold; }}
+label.status {{ color: {_THEME.text_secondary}; font-size: 12px; }}
+""".encode()
 
 
 class Launcher(Gtk.Window):
@@ -80,7 +83,8 @@ class Launcher(Gtk.Window):
         css = Gtk.CssProvider()
         css.load_from_data(CSS)
         Gtk.StyleContext.add_provider_for_screen(
-            screen, css, Gtk.STYLE_PROVIDER_PRIORITY_APPLICATION)
+            screen, css, Gtk.STYLE_PROVIDER_PRIORITY_APPLICATION
+        )
 
         panel = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=12)
         panel.set_name("panel")
@@ -168,7 +172,9 @@ class Launcher(Gtk.Window):
         for svc in SERVICES:
             r = subprocess.run(
                 ["systemctl", "--user", "is-active", svc],
-                stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+                stdout=subprocess.DEVNULL,
+                stderr=subprocess.DEVNULL,
+            )
             if r.returncode == 0:
                 running += 1
         locked = " | Desktop LOCKED" if os.path.exists(LOCK_FILE) else ""
@@ -189,26 +195,38 @@ class Launcher(Gtk.Window):
     # not race against it.
     def _on_fix(self, _widget):
         subprocess.Popen(
-            ["bash", "-c", f"bash {os.path.join(SCRIPT_DIR, 'fix-controller-driver.sh')} && bash {os.path.join(SCRIPT_DIR, 'start-all.sh')}"],
-            stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+            [
+                "bash",
+                "-c",
+                f"bash {os.path.join(SCRIPT_DIR, 'fix-controller-driver.sh')} && bash {os.path.join(SCRIPT_DIR, 'start-all.sh')}",
+            ],
+            stdout=subprocess.DEVNULL,
+            stderr=subprocess.DEVNULL,
+        )
         self.status_label.set_text("Fixing controller + starting services...")
 
     def _on_start(self, _widget):
         subprocess.Popen(
             ["bash", os.path.join(SCRIPT_DIR, "start-all.sh")],
-            stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+            stdout=subprocess.DEVNULL,
+            stderr=subprocess.DEVNULL,
+        )
         self.status_label.set_text("Starting services...")
 
     def _on_restart_audio(self, _widget):
         subprocess.Popen(
             ["bash", os.path.join(SCRIPT_DIR, "reset-controller-audio.sh")],
-            stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+            stdout=subprocess.DEVNULL,
+            stderr=subprocess.DEVNULL,
+        )
         self.status_label.set_text("Restarting controller audio...")
 
     def _on_stop(self, _widget):
         subprocess.Popen(
             ["bash", os.path.join(SCRIPT_DIR, "stop-all.sh")],
-            stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+            stdout=subprocess.DEVNULL,
+            stderr=subprocess.DEVNULL,
+        )
         self.status_label.set_text("Stopping services...")
 
     def _on_lock(self, _widget):
@@ -242,8 +260,7 @@ Categories=Utility;Accessibility;
         if widget.get_active():
             os.makedirs(self.AUTOSTART_DIR, exist_ok=True)
             with open(self.AUTOSTART_FILE, "w") as f:
-                f.write(self.AUTOSTART_DESKTOP.format(
-                    install_dir=INSTALL_DIR))
+                f.write(self.AUTOSTART_DESKTOP.format(install_dir=INSTALL_DIR))
             self.status_label.set_text("Autostart on boot: ON")
         else:
             try:
@@ -257,8 +274,15 @@ Categories=Utility;Accessibility;
             self.status_label.set_text("Update script not found.")
             return
         self.status_label.set_text("Checking for updates...")
-        subprocess.Popen(["x-terminal-emulator", "-e", UPDATE_SCRIPT] if shutil.which("x-terminal-emulator") else ["bash", UPDATE_SCRIPT],
-                         stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        subprocess.Popen(
+            (
+                ["x-terminal-emulator", "-e", UPDATE_SCRIPT]
+                if shutil.which("x-terminal-emulator")
+                else ["bash", UPDATE_SCRIPT]
+            ),
+            stdout=subprocess.DEVNULL,
+            stderr=subprocess.DEVNULL,
+        )
 
 
 if __name__ == "__main__":

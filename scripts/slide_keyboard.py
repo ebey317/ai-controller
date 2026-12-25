@@ -16,6 +16,7 @@ styled to match the controller-legend HUD (same dark/orange theme, rounded
 panel) so it reads as part of the same floating-overlay family instead of
 a separate full-width dock. Press F14 again to pop it back down.
 """
+
 import json
 import logging
 import os
@@ -39,8 +40,8 @@ warnings.filterwarnings("ignore", category=DeprecationWarning)
 import cairo
 import gi
 
-gi.require_version('Gtk', '3.0')
-gi.require_version('Gdk', '3.0')
+gi.require_version("Gtk", "3.0")
+gi.require_version("Gdk", "3.0")
 from gi.repository import Gdk, GLib, Gtk
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -48,11 +49,13 @@ import focus_guard
 import voice_toggle
 from ai_controller_paths import config_dir, ensure_config_dir
 from text_styles import to_bold, to_cursive, to_old_english
+from theme import load_theme, next_theme, save_theme
 
 # Shared with ptt_pynput.py: PRO = plain text, BUBBLY = cursive + emoji
 ensure_config_dir()
 PTT_MODE_FILE = os.path.join(config_dir(), "ptt_mode")
 INPUT_TARGET_FILE = os.path.join(config_dir(), "ai_controller_input_target")
+DICTATION_TARGET_FILE = os.path.join(config_dir(), "ai_controller_dictation_target")
 TYPING_STATE_FILE = "/tmp/ptt_typing_state"
 
 # Persistent snippet pins — separate from the OS clipboard (which a single
@@ -64,13 +67,17 @@ PINS_FILE = os.path.join(config_dir(), "pinned_snippets.json")
 # = 15 columns, same width as row 0's number row.
 PIN_SLOTS = 7
 DEFAULT_PINS = [
-    {"label": "hermes", "text": "hermes --tui"},
-    {"label": "claude", "text": "claude"},
-    {"label": "desktop", "text": "hermes desktop"},
-    {"label": "files", "text": "xdg-open ~"},
-    {"label": "qwen", "text": "qwen"},
-    {"label": "terminal", "text": "x-terminal-emulator", "exec": True},
-    {"label": "sensei", "text": "~/scripts/update_master_ai.sh", "exec": True},
+    {"label": "hermes", "text": "gnome-terminal -- hermes --tui", "exec": True},
+    {"label": "claude", "text": "gnome-terminal -- claude", "exec": True},
+    {"label": "desktop", "text": "gnome-terminal -- hermes desktop", "exec": True},
+    {"label": "sensei", "text": "xdg-open http://127.0.0.1:8796/", "exec": True},
+    {"label": "qwen", "text": "gnome-terminal -- qwen", "exec": True},
+    {"label": "dashboard", "text": "xdg-open http://127.0.0.1:8796/", "exec": True},
+    {
+        "label": "update",
+        "text": "gnome-terminal -- bash -c \"python3 ~/ai-controller/scripts/whats_new.py; read -rp 'Press Enter to close '\"",
+        "exec": True,
+    },
 ]
 
 # 2026-09-24: automatic per-pin variant discovery (Elijah: "we don't want to
@@ -108,15 +115,31 @@ ROWS_UPPER = [
 
 # keys that send a named X11 key (xdotool key ...) instead of a literal char
 SPECIAL = {
-    "esc": "Escape", "bksp": "BackSpace", "tab": "Tab", "enter": "Return",
-    "space": "space", "left": "Left", "right": "Right", "up": "Up", "down": "Down",
+    "esc": "Escape",
+    "bksp": "BackSpace",
+    "tab": "Tab",
+    "enter": "Return",
+    "space": "space",
+    "left": "Left",
+    "right": "Right",
+    "up": "Up",
+    "down": "Down",
     "⇧tab": "shift+Tab",
 }
 LABELS = {
-    "esc": "Esc", "bksp": "⌫", "tab": "Tab ⇥", "enter": "Enter ↵",
-    "space": "Space", "left": "←", "right": "→", "up": "↑", "down": "↓",
-    "shift": "⇧", "⇧tab": "⇧Tab\n(cycle)",
+    "esc": "Esc",
+    "bksp": "⌫",
+    "tab": "Tab ⇥",
+    "enter": "Enter ↵",
+    "space": "Space",
+    "left": "←",
+    "right": "→",
+    "up": "↑",
+    "down": "↓",
+    "shift": "⇧",
+    "⇧tab": "⇧Tab\n(cycle)",
 }
+
 
 # Same dark/orange family as controller-legend.py's HUD, so the two read as
 # one floating-overlay system instead of unrelated widgets.
@@ -131,63 +154,76 @@ def _modifier_state():
     """
     try:
         import Xlib.display
+
         disp = Xlib.display.Display()
         keymap = disp.query_keymap()
         # Standard X11 modifier keycodes:
         #   Control_L = 37, Control_R = 109
         #   Shift_L = 50, Shift_R = 62
         #   Alt_L (Mod1) = 64, Alt_R = 108
-        ctrl = bool(keymap[37 >> 3] & (1 << (37 & 7))) or bool(keymap[109 >> 3] & (1 << (109 & 7)))
-        shift = bool(keymap[50 >> 3] & (1 << (50 & 7))) or bool(keymap[62 >> 3] & (1 << (62 & 7)))
-        alt = bool(keymap[64 >> 3] & (1 << (64 & 7))) or bool(keymap[108 >> 3] & (1 << (108 & 7)))
+        ctrl = bool(keymap[37 >> 3] & (1 << (37 & 7))) or bool(
+            keymap[109 >> 3] & (1 << (109 & 7))
+        )
+        shift = bool(keymap[50 >> 3] & (1 << (50 & 7))) or bool(
+            keymap[62 >> 3] & (1 << (62 & 7))
+        )
+        alt = bool(keymap[64 >> 3] & (1 << (64 & 7))) or bool(
+            keymap[108 >> 3] & (1 << (108 & 7))
+        )
         disp.close()
         return ctrl, alt, shift
     except Exception:
         return False, False, False
 
 
-HUD_ORANGE = "#FF6A00"
+HUD_ORANGE = load_theme().accent  # used by the "Typing…" markup strings
 
-CSS = b"""
-window { background-color: transparent; }
-#panel {
-    background-color: rgba(13,13,18,0.94);
-    border: 2px solid #FF6A00;
+
+def _build_css(theme):
+    hud = theme.accent
+    return f"""
+window {{ background-color: transparent; }}
+#panel {{
+    background-color: {theme.background};
+    border: 2px solid {hud};
     border-radius: 16px;
-}
-#drag-handle {
-    background-color: rgba(26,26,32,0.85);
-    border: 1px solid #3a3a44;
+}}
+#drag-handle {{
+    background-color: {theme.surface};
+    border: 1px solid {theme.border};
     border-radius: 8px;
-}
-.handle-label {
-    color: #8a8a92;
+}}
+.handle-label {{
+    color: {theme.text_secondary};
     font-family: monospace;
     font-size: 9px;
-}
-button {
+}}
+button {{
     background-image: none;
-    background-color: #23232b;
-    color: #e8e8e8;
-    border: 1px solid #3a3a44;
+    background-color: {theme.surface};
+    color: {theme.text};
+    border: 1px solid {theme.border};
     border-radius: 5px;
     font-family: monospace;
     font-size: 11px;
     min-width: 26px;
     min-height: 26px;
     padding: 2px;
-}
-button:hover { background-color: #2f2f3a; }
-button.special { background-color: #1a2226; color: #FF6A00; border-color: #4a3318; }
-button.mode { background-color: #2a1a0a; color: #FF6A00; border-color: #FF6A00; font-weight: bold; padding: 1px 7px; }
-button.mode-active { background-color: #FF6A00; color: #0d0d12; border-color: #FF6A00; font-weight: bold; padding: 1px 7px; }
-button.mode-toggle { background-color: #2a1a0a; color: #FF6A00; border-color: #FF6A00; font-weight: bold; font-size: 20px; letter-spacing: 2px; min-width: 100px; min-height: 34px; padding: 3px 10px; }
-.shelf-title { color: #FF6A00; font-weight: bold; font-size: 9px; margin-bottom: 3px; }
-button.pin { background-color: #0f2a24; color: #3ddc97; border-color: #1f5c4a; font-size: 9px; }
-button.pin:hover { background-color: #163a30; }
-button.pin-add { background-color: #23232b; color: #6a6a72; border-color: #3a3a44; }
-button.pin-add:hover { background-color: #2f2f3a; color: #3ddc97; }
-"""
+}}
+button:hover {{ background-color: {theme.border}; }}
+button.special {{ background-color: {theme.surface}; color: {hud}; border-color: {hud}; }}
+button.mode {{ background-color: {theme.surface}; color: {hud}; border-color: {hud}; font-weight: bold; padding: 1px 7px; }}
+button.mode-active {{ background-color: {hud}; color: {theme.surface}; border-color: {hud}; font-weight: bold; padding: 1px 7px; }}
+button.mode-toggle {{ background-color: {theme.surface}; color: {hud}; border-color: {hud}; font-weight: bold; font-size: 20px; letter-spacing: 2px; min-width: 100px; min-height: 34px; padding: 3px 10px; }}
+.shelf-title {{ color: {hud}; font-weight: bold; font-size: 9px; margin-bottom: 3px; }}
+button.pin {{ background-color: {theme.surface}; color: {theme.pin}; border-color: {theme.border}; font-size: 9px; }}
+button.pin:hover {{ background-color: {theme.border}; }}
+button.pin-add {{ background-color: {theme.surface}; color: {theme.text_secondary}; border-color: {theme.border}; }}
+button.pin-add:hover {{ background-color: {theme.border}; color: {theme.pin}; }}
+""".encode()
+
+
+CSS = _build_css(load_theme())
 
 
 _AUTH_PROMPT_CLASSES = {"gcr-prompter", "polkit-gnome-authentication-agent-1"}
@@ -207,7 +243,8 @@ def _window_wm_classes(window_id):
         out = subprocess.check_output(
             ["xprop", "-id", window_id, "WM_CLASS"],
             env={**os.environ, "DISPLAY": os.environ.get("DISPLAY", ":0")},
-            stderr=subprocess.DEVNULL, timeout=2,
+            stderr=subprocess.DEVNULL,
+            timeout=2,
         ).decode()
     except Exception:
         return set()
@@ -234,7 +271,9 @@ def _resolve_target(frozen_win):
     matched = _window_wm_classes(current) & _AUTH_PROMPT_CLASSES
     if not matched:
         return frozen_win
-    log.info(f"Auth prompt appeared while keyboard open ({next(iter(matched))}) — retargeting")
+    log.info(
+        f"Auth prompt appeared while keyboard open ({next(iter(matched))}) — retargeting"
+    )
     return current
 
 
@@ -254,7 +293,11 @@ def send(key, ctrl=False, alt=False, shift=False, target_win=None):
         return
     try:
         if ctrl or alt or shift:
-            prefix = ("ctrl+" if ctrl else "") + ("alt+" if alt else "") + ("shift+" if shift else "")
+            prefix = (
+                ("ctrl+" if ctrl else "")
+                + ("alt+" if alt else "")
+                + ("shift+" if shift else "")
+            )
             key_spec = prefix + (SPECIAL[key] if key in SPECIAL else key.lower())
             focus_guard.guarded_key(target_win, key_spec)
         elif key in SPECIAL:
@@ -263,6 +306,77 @@ def send(key, ctrl=False, alt=False, shift=False, target_win=None):
             focus_guard.guarded_type(target_win, key)
     except focus_guard.FocusLostError as exc:
         log.warning(f"{exc} — key '{key}' not sent")
+
+
+# tmux's named-key spellings differ from xdotool's (SPECIAL above uses
+# xdotool names, e.g. "Return"/"BackSpace") -- only maps the keys SPECIAL
+# already defines, plus the one modifier combo it already handles.
+_TMUX_KEY_NAMES = {
+    "Escape": "Escape",
+    "BackSpace": "BSpace",
+    "Tab": "Tab",
+    "Return": "Enter",
+    "space": "Space",
+    "Left": "Left",
+    "Right": "Right",
+    "Up": "Up",
+    "Down": "Down",
+    "shift+Tab": "S-Tab",
+}
+
+
+def _agent_session_name() -> str:
+    """Same lookup order as master_ai_autostart.sh, so this always targets
+    whichever session that script actually started Sensei in."""
+    name = os.environ.get("SENSEI_SESSION_NAME", "").strip()
+    if name:
+        return name
+    try:
+        with open(
+            os.path.expanduser("~/.master_ai_session_name"), "r", encoding="utf-8"
+        ) as f:
+            name = f.read().strip()
+            if name:
+                return name
+    except Exception:
+        pass
+    return "master-ai"
+
+
+def _send_to_agent(key, ctrl=False, alt=False, shift=False) -> None:
+    """Forward a slide-keyboard keystroke into the Sensei terminal (a tmux
+    session, see _agent_session_name) instead of injecting it into
+    whatever X11 window has focus -- the 'agent' input-target mode.
+
+    tmux send-keys uses its own C-/M-/S- modifier syntax, not xdotool's
+    "ctrl+"/"alt+"/"shift+" prefixes send() above uses, so this builds its
+    own key-spec rather than reusing send()'s. Plain text (a single
+    character, or a whole pinned snippet) goes through -l so tmux treats
+    it as literal typed text and never tries to interpret it as a key
+    name.
+    """
+    if key == "shift":
+        return
+    session = _agent_session_name()
+    try:
+        if key in SPECIAL or ctrl or alt:
+            if key in SPECIAL:
+                name = _TMUX_KEY_NAMES.get(SPECIAL[key], SPECIAL[key])
+            elif shift:
+                name = key.upper()
+            else:
+                name = key.lower()
+            prefix = ("C-" if ctrl else "") + ("M-" if alt else "")
+            subprocess.run(
+                ["tmux", "send-keys", "-t", session, prefix + name], check=False
+            )
+        else:
+            text = key.upper() if shift and len(key) == 1 else key
+            subprocess.run(
+                ["tmux", "send-keys", "-t", session, "-l", "--", text], check=False
+            )
+    except Exception:
+        log.warning("agent-target send failed", exc_info=True)
 
 
 _VARIANT_DISCOVERY_PROMPT = """Task: read a CLI tool's --help text and pull out its alternate launch
@@ -316,9 +430,7 @@ def _discover_pin_variants(base_cmd):
     help_text = ""
     for flag in ("--help", "-h"):
         try:
-            r = subprocess.run(
-                [exe, flag], capture_output=True, text=True, timeout=10
-            )
+            r = subprocess.run([exe, flag], capture_output=True, text=True, timeout=10)
             help_text = (r.stdout or "") + (r.stderr or "")
             if help_text.strip():
                 break
@@ -410,10 +522,11 @@ class SlideKeyboard(Gtk.Window):
         if visual:
             self.set_visual(visual)
 
-        css = Gtk.CssProvider()
-        css.load_from_data(CSS)
+        self.css_provider = Gtk.CssProvider()
+        self.css_provider.load_from_data(CSS)
         Gtk.StyleContext.add_provider_for_screen(
-            screen, css, Gtk.STYLE_PROVIDER_PRIORITY_APPLICATION)
+            screen, self.css_provider, Gtk.STYLE_PROVIDER_PRIORITY_APPLICATION
+        )
 
         self.shift_on = False
 
@@ -472,10 +585,21 @@ class SlideKeyboard(Gtk.Window):
         # which left no room for Olde's Fraktur glyphs to actually be
         # readable. Now there's one button sized like the old "casual"
         # button, showing only the active mode at full size.
-        self.mode_btn = Gtk.Button(label=self._mode_display_label(self._load_ptt_mode()))
+        self.mode_btn = Gtk.Button(
+            label=self._mode_display_label(self._load_ptt_mode())
+        )
         self.mode_btn.get_style_context().add_class("mode-toggle")
         self.mode_btn.connect("clicked", self._on_mode_cycle)
         self.mode_bar.pack_start(self.mode_btn, False, False, 0)
+
+        # SETUP: same wide toggle shape as the other mode-bar buttons.
+        # Reopens the setup wizard (controller_setup.py) in a terminal --
+        # voice tuning on the shared profile, avatar settings, Telegram --
+        # so setup is one tap from the keyboard, never a hunt for a command.
+        self.setup_btn = Gtk.Button(label="SETUP")
+        self.setup_btn.get_style_context().add_class("mode")
+        self.setup_btn.connect("clicked", self._on_setup)
+        self.mode_bar.pack_start(self.setup_btn, False, False, 0)
 
         # Voice toggle: cycles between unlocked voice packs (aria ↔ joe).
         self.voice_btn = Gtk.Button(label=self._voice_label())
@@ -488,6 +612,12 @@ class SlideKeyboard(Gtk.Window):
         self.target_btn.get_style_context().add_class("mode")
         self.target_btn.connect("clicked", self._on_target_toggle)
         self.mode_bar.pack_end(self.target_btn, False, False, 0)
+
+        # Theme toggle: cycles through the 7 belts live (no restart).
+        self.theme_btn = Gtk.Button(label="🎨 " + load_theme().name)
+        self.theme_btn.get_style_context().add_class("mode")
+        self.theme_btn.connect("clicked", self._on_theme_toggle)
+        self.mode_bar.pack_end(self.theme_btn, False, False, 0)
 
         self.grid = Gtk.Grid(column_spacing=4, row_spacing=4)
         self.grid.set_margin_start(6)
@@ -539,9 +669,19 @@ class SlideKeyboard(Gtk.Window):
         # every click/hover under its footprint (whatever app that happens to
         # be) silently never reached the real target. Same bug class as the
         # controller-legend HUD, just never fixed here in the first place.
-        self.connect("realize", lambda *_: self._apply_input_passthrough(not self.visible_state))
-        self.connect("map-event", lambda *_: self._apply_input_passthrough(not self.visible_state))
+        self.connect(
+            "realize", lambda *_: self._apply_input_passthrough(not self.visible_state)
+        )
+        self.connect(
+            "map-event",
+            lambda *_: self._apply_input_passthrough(not self.visible_state),
+        )
         self._apply_input_passthrough(True)
+
+        # The screen can change size after we start (a TV settling its mode at
+        # boot, a resolution change), which left the keyboard parked off-screen.
+        screen.connect("size-changed", self._remeasure_screen)
+        screen.connect("monitors-changed", self._remeasure_screen)
 
         # Poll typing state from ptt_pynput.py so the keyboard can transform
         # into a typing indicator while Unicode modes emit.
@@ -550,7 +690,11 @@ class SlideKeyboard(Gtk.Window):
         # Mouse events on the popup itself handle window dragging (since
         # override-redirect windows have no WM titlebar). Any drag that doesn't
         # land on a clickable widget (button, etc.) moves the whole keyboard.
-        self.add_events(Gdk.EventMask.BUTTON_PRESS_MASK | Gdk.EventMask.BUTTON_RELEASE_MASK | Gdk.EventMask.BUTTON_MOTION_MASK)
+        self.add_events(
+            Gdk.EventMask.BUTTON_PRESS_MASK
+            | Gdk.EventMask.BUTTON_RELEASE_MASK
+            | Gdk.EventMask.BUTTON_MOTION_MASK
+        )
         self.connect("button-press-event", self._on_window_button_press)
         self.connect("button-release-event", self._on_window_button_release)
         self.connect("motion-notify-event", self._on_window_motion)
@@ -698,13 +842,56 @@ class SlideKeyboard(Gtk.Window):
         with open(INPUT_TARGET_FILE, "w", encoding="utf-8") as f:
             f.write(target)
 
+    def _load_dictation_target(self) -> str:
+        # Shared with ptt_pynput.py: 'agent' routes takes to the agent
+        # (bridge execute + spoken response); anything else types.
+        try:
+            with open(DICTATION_TARGET_FILE, "r", encoding="utf-8") as f:
+                t = f.read().strip().lower()
+                if t in ("type", "agent"):
+                    return t
+        except Exception:
+            pass
+        return "type"
+
+    def _save_dictation_target(self, target: str) -> None:
+        os.makedirs(os.path.dirname(DICTATION_TARGET_FILE), exist_ok=True)
+        with open(DICTATION_TARGET_FILE, "w", encoding="utf-8") as f:
+            f.write(target)
+
     def _target_label(self) -> str:
+        if self._load_dictation_target() == "agent":
+            return "AGENT"
         return "CLIPBOARD" if self._load_input_target() == "clipboard" else "TYPE"
 
     def _on_target_toggle(self, _widget):
-        new_target = "clipboard" if self._load_input_target() == "type" else "type"
-        self._save_input_target(new_target)
+        # 3-state cycle: TYPE → CLIPBOARD → AGENT → TYPE. AGENT persists
+        # ai_controller_dictation_target (ptt_pynput.py routes takes to the
+        # agent); TYPE/CLIPBOARD persist ai_controller_input_target and clear
+        # the dictation file back to type.
+        if self._load_dictation_target() == "agent":
+            self._save_dictation_target("type")
+            self._save_input_target("type")
+        elif self._load_input_target() == "clipboard":
+            self._save_dictation_target("agent")
+        else:
+            self._save_input_target("clipboard")
         self.target_btn.set_label(self._target_label())
+
+    def _on_theme_toggle(self, _widget):
+        """Cycle to the next belt, re-apply the keyboard CSS live, and sync the legend."""
+        nxt = next_theme(load_theme())
+        save_theme(nxt.name)
+        self.css_provider.load_from_data(_build_css(nxt))
+        self.theme_btn.set_label("🎨 " + nxt.name)
+        # The legend HUD is a separate process that resolves its colors at
+        # startup — restart it so it picks up the same belt (brief flicker).
+        try:
+            subprocess.Popen(
+                ["systemctl", "--user", "restart", "controller-legend.service"]
+            )
+        except Exception as exc:
+            logging.warning("legend theme sync failed: %s", exc)
 
     def _voice_label(self) -> str:
         """Show the active voice name with a speaker icon."""
@@ -716,15 +903,62 @@ class SlideKeyboard(Gtk.Window):
             name = "?"
         return f"🔊 {name}"
 
+    def _on_setup(self, _widget):
+        """Open the setup wizard (controller_setup.py) in a terminal.
+
+        The terminal wizard is the full-featured setup experience: avatar
+        selection, voice tuning, Telegram, doctor checks, and the graphical
+        voice board. The GTK Setup Center (setup_panel.py) is available from
+        the wizard's option 6 or the launcher's Diagnostics button.
+        """
+        script = os.path.join(
+            os.path.dirname(os.path.abspath(__file__)), "controller_setup.py"
+        )
+        # Launch in a terminal so the interactive menus work
+        for term_cmd in (
+            [
+                "gnome-terminal",
+                "--",
+                "bash",
+                "-lc",
+                f"{shlex.quote(sys.executable)} {shlex.quote(script)}; exec bash",
+            ],
+            [
+                "x-terminal-emulator",
+                "-e",
+                "bash",
+                "-lc",
+                f"{shlex.quote(sys.executable)} {shlex.quote(script)}; exec bash",
+            ],
+            [
+                "xterm",
+                "-e",
+                "bash",
+                "-lc",
+                f"{shlex.quote(sys.executable)} {shlex.quote(script)}; exec bash",
+            ],
+        ):
+            if shutil.which(term_cmd[0]):
+                try:
+                    subprocess.Popen(term_cmd)
+                    return
+                except Exception as exc:
+                    log.warning(
+                        "SETUP wizard failed to open in %s: %s", term_cmd[0], exc
+                    )
+        # Fallback: run without a terminal (won't be interactive)
+        try:
+            subprocess.Popen([sys.executable, script])
+        except Exception as exc:
+            log.warning("SETUP wizard failed to open: %s", exc)
+
     def _on_voice_toggle(self, _widget):
         """Cycle to the next unlocked voice and speak a confirmation."""
         try:
             new_voice = voice_toggle.toggle()
             if new_voice:
                 self.voice_btn.set_label(self._voice_label())
-                voice_toggle.speak(
-                    f"Switched to {new_voice}.", voice_id=new_voice
-                )
+                voice_toggle.speak(f"Switched to {new_voice}.", voice_id=new_voice)
         except Exception:
             pass
 
@@ -764,8 +998,14 @@ class SlideKeyboard(Gtk.Window):
             self._build_keys()
             return
         ctrl, alt, shift = _modifier_state()
-        target = _resolve_target(self._focus_target_win)
-        send(key, ctrl=ctrl, alt=alt, shift=shift, target_win=target)
+        # Same toggle state the mode button already cycles (see
+        # _on_target_toggle): "agent" routes keystrokes -- Ctrl+C and all
+        # -- into the Sensei terminal instead of the X11-focused window.
+        if self._load_dictation_target() == "agent":
+            _send_to_agent(key, ctrl=ctrl, alt=alt, shift=shift)
+        else:
+            target = _resolve_target(self._focus_target_win)
+            send(key, ctrl=ctrl, alt=alt, shift=shift, target_win=target)
         if self.shift_on:
             self.shift_on = False
             self._build_keys()
@@ -877,11 +1117,20 @@ class SlideKeyboard(Gtk.Window):
                 try:
                     # Run exec pins with shell=False and a tokenized command to
                     # avoid shell-injection if the pin file is ever tampered.
+                    # Popen, not run(): this fires on the GTK main thread, so a
+                    # blocking wait (even with a timeout) freezes the whole
+                    # keyboard -- unclosable, undraggable -- for as long as the
+                    # command takes. Fire-and-forget matches what every exec
+                    # pin actually needs (launch and move on), the same way
+                    # gnome-terminal itself returns immediately regardless of
+                    # how long the thing inside the new window runs.
                     cmd = shlex.split(os.path.expanduser(text))
                     if cmd:
-                        subprocess.run(cmd, shell=False, check=False, timeout=60)
+                        subprocess.Popen(cmd, start_new_session=True)
                 except Exception:
                     log.warning("exec pin failed", exc_info=True)
+            elif self._load_dictation_target() == "agent":
+                _send_to_agent(text)
             else:
                 target = _resolve_target(self._focus_target_win)
                 send(text, target_win=target)
@@ -934,7 +1183,9 @@ class SlideKeyboard(Gtk.Window):
         try:
             proc = subprocess.run(
                 ["xclip", "-selection", "clipboard", "-o"],
-                stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, timeout=3,
+                stdout=subprocess.PIPE,
+                stderr=subprocess.DEVNULL,
+                timeout=3,
             )
             text = proc.stdout.decode("utf-8", errors="replace").strip()
         except Exception:
@@ -963,12 +1214,32 @@ class SlideKeyboard(Gtk.Window):
             daemon=True,
         ).start()
 
+    def _remeasure_screen(self, screen=None):
+        """Recenter if the screen size differs from what we last measured.
+        An unchanged size keeps wherever the user dragged the keyboard."""
+        screen = screen or self.get_screen()
+        size = (screen.get_width(), screen.get_height())
+        if size == (self.sw, self.sh):
+            return
+        self.sw, self.sh = size
+        self.center_x = (self.sw - self.WIDTH) // 2
+        self.center_y = (self.sh - self.HEIGHT) // 2
+        self.hidden_y = self.center_y + self.POP_OFFSET
+        # Typing mode returns to this anchor afterwards; the old one is stale.
+        self._anchor_x, self._anchor_y = self.center_x, self.center_y
+        if self._anim_id:
+            GLib.source_remove(self._anim_id)
+            self._anim_id = None
+        self.move(self.center_x, self.center_y if self.visible_state else self.hidden_y)
+        self.set_opacity(1.0 if self.visible_state else 0.0)
+
     def toggle(self):
         GLib.idle_add(self._toggle_main_thread)
 
     def _toggle_main_thread(self):
         opening = not self.visible_state
         if opening:
+            self._remeasure_screen()  # in case a change signal was missed
             # Snapshot whatever's focused right now -- this is where every
             # keystroke should land for as long as the keyboard stays open,
             # since the keyboard itself never takes focus (set_accept_focus).
@@ -1039,7 +1310,7 @@ class SlideKeyboard(Gtk.Window):
         }
         self.typing_indicator.set_markup(
             f'<span font="16" weight="bold" color="{HUD_ORANGE}">'
-            f'{labels.get(mode, "Typing...")}</span>'
+            f"{labels.get(mode, 'Typing...')}</span>"
         )
         self.mode_bar.hide()
         self.grid.hide()
@@ -1062,7 +1333,7 @@ class SlideKeyboard(Gtk.Window):
         self.mode_bar.show()
         self.grid.show()
         # Return to the last user-anchored position if we were in typing mode.
-        if hasattr(self, '_anchor_x'):
+        if hasattr(self, "_anchor_x"):
             self.center_x = self._anchor_x
             self.center_y = self._anchor_y
             self.hidden_y = self.center_y + self.POP_OFFSET

@@ -21,7 +21,45 @@ SERVICES=(
     ai-slide-keyboard.service
     a-button-double-tap-enter.service
     gip-audio-watchdog.service
+    # Headless twins (opt-in, installed disabled like everything else — the
+    # launcher starts either the GUI pair or the headless pair, never both).
+    ptt-pynput-headless.service
+    voice-bridge-headless.service
+    # Tahuti runner (opt-in, installed disabled — start it to drain the goal
+    # queue with Muse Wonder; the launcher owns enablement like the rest).
+    ai-controller-goal-runner.service
 )
+
+# Optional services are only advertised/installed when their unit templates
+# are present in this checkout. This keeps a partial source tree honest while
+# preserving launcher-only startup for every installed unit.
+OPTIONAL_SERVICES=(
+    ptt-pynput-headless.service
+    voice-bridge-headless.service
+    ai-controller-goal-runner.service
+)
+for svc in "${OPTIONAL_SERVICES[@]}"; do
+    if [[ -f "${REPO_DIR}/systemd/${svc}" ]]; then
+        # already in SERVICES above; only add if somehow missing
+        [[ " ${SERVICES[*]} " == *" ${svc} "* ]] || SERVICES+=("${svc}")
+    else
+        case "${svc}" in
+            ai-controller-goal-runner.service)
+                echo "WARNING: Tahuti goal runner not installed: missing systemd/${svc}; this checkout does not provide the service unit." >&2
+                ;;
+            *)
+                echo "WARNING: optional headless service not installed: missing systemd/${svc}." >&2
+                ;;
+        esac
+    fi
+done
+
+for svc in "${SERVICES[@]}"; do
+    if [[ ! -f "${REPO_DIR}/systemd/${svc}" ]]; then
+        echo "ERROR: required systemd template missing: systemd/${svc}" >&2
+        exit 1
+    fi
+done
 
 echo "======================================"
 echo "  AI Controller Installer"
@@ -153,15 +191,15 @@ if command -v rsync &>/dev/null; then
         --exclude='scripts/push-to-talk.sh' \
         "${REPO_DIR}/" "${INSTALL_DIR}/"
 else
-    rm -rf "${INSTALL_DIR:?}/"{scripts,profiles,systemd,docs,voices,README.md,install.sh}
+    rm -rf "${INSTALL_DIR:?}/"{scripts,profiles,systemd,docs,voices,assets,README.md,install.sh}
     cp -r "${REPO_DIR}/scripts" "${INSTALL_DIR}/"
     cp -r "${REPO_DIR}/profiles" "${INSTALL_DIR}/"
     cp -r "${REPO_DIR}/systemd" "${INSTALL_DIR}/"
     cp -r "${REPO_DIR}/docs" "${INSTALL_DIR}/" 2>/dev/null || true
-    # 2026-09-09: voices/ was in the rm -rf set above but never recopied
-    # here (only the rsync branch restored it) -- every Piper voice model
-    # was silently absent on any install where rsync isn't on PATH.
     cp -r "${REPO_DIR}/voices" "${INSTALL_DIR}/" 2>/dev/null || true
+    # 2026-11-02: assets/ (avatar portraits) must be copied so the avatar
+    # picker in setup can find tahuti, seba, kunoichi, ogun portraits.
+    cp -r "${REPO_DIR}/assets" "${INSTALL_DIR}/" 2>/dev/null || true
     cp "${REPO_DIR}/README.md" "${INSTALL_DIR}/" 2>/dev/null || true
 fi
 
@@ -233,6 +271,31 @@ GROQ_API_KEY=${GROQ_KEY}
 EOF
 chmod 600 "${CONFIG_FILE}"
 
+# ── 6b. FIRST-RUN VOICE & AVATAR SETUP ────────────────────────────────────────
+# Offer the user a chance to pick their avatar and tune voices before first use.
+# This runs the setup wizard in a focused "first-run" mode.
+echo ""
+echo "── First-Run Voice & Avatar Setup ──"
+echo "AI Controller includes a roster of avatar portraits (Tahuti, Seba, Kunoichi,"
+echo "Ogun) and lets you tune the voice for each. The default is Tahuti (Kokoro"
+echo "engine, am_onyx voice). You can change this now or later via the SETUP"
+echo "button on the floating keyboard."
+echo ""
+read -rp "Run first-run avatar & voice setup now? [Y/n] " first_run_setup
+if [[ ! "$first_run_setup" =~ ^[Nn]$ ]]; then
+    echo "→ Launching setup wizard..."
+    # Set up environment so the wizard finds the installed files
+    export AI_CONTROLLER_DIR="${INSTALL_DIR}"
+    export AI_CONTROLLER_VOICE_PROFILES="${CONFIG_DIR}/voice-profiles.json"
+    export AI_CONTROLLER_AVATARS_DIR="${INSTALL_DIR}/assets/avatars"
+    # Run the wizard interactively - user navigates menus themselves
+    "${INSTALL_DIR}/.venv/bin/python3" "${INSTALL_DIR}/scripts/controller_setup.py"
+else
+    echo "→ Skipped. Run setup anytime with:"
+    echo "  ${INSTALL_DIR}/.venv/bin/python3 ${INSTALL_DIR}/scripts/controller_setup.py"
+    echo "  Or click SETUP on the floating keyboard (View button on controller)."
+fi
+
 # ── 7. INSTALL ANTIDOTE PROFILES ─────────────────────────────────────────────
 # NOTE: the layout consolidated to a single general-purpose profile — every
 # mode (desktop/browser/IPTV/YouTube TV) points at the same .amgp file, per
@@ -282,9 +345,60 @@ else
     echo "→ Skipped xone driver enforcement. You can install it later with:"
     echo "  sudo cp '${REPO_DIR}/config/xone-blacklist.conf' /etc/modprobe.d/xone-blacklist.conf"
     echo "  sudo ${INITRAMFS_CMD}"
+fi
+
+# ── 8b. UDEV RULE + DEVICE ACCESS ─────────────────────────────────────────────
+# AntiMicroX creates uinput devices that need per-user ACLs so systemd user
+# services (ptt-pynput) can read/write them. Without the uaccess tag + input
+# group membership, evdev.list_devices() silently drops them and PTT breaks.
+echo "→ Installing udev rule + device access for antimicrox virtual devices..."
+DISPLAY="${DISPLAY:-:0}" pkexec bash -c "
+    cp '${REPO_DIR}/udev/90-antimicrox.rules' /etc/udev/rules.d/90-antimicrox.rules &&
+    usermod -aG input '$(whoami)' &&
+    udevadm control --reload-rules &&
+    udevadm trigger --action=add --subsystem-match=input
+" || echo "WARNING: udev rule install failed — PTT may not see antimicrox devices" >&2
+
+# ── 10. INSTALL SYSTEMD SERVICES ──────────────────────────────────────────────
+echo "→ Installing systemd user services..."
+mkdir -p "${SERVICE_DIR}"
 for svc in "${SERVICES[@]}"; do
-    systemctl --user disable --now "${svc}" 2>/dev/null || true
+    cp "${INSTALL_DIR}/systemd/${svc}" "${SERVICE_DIR}/"
 done
+
+systemctl --user daemon-reload
+# Services are DISABLED after install so they start/stop ONLY from the AI
+# Controller desktop launcher.  The launcher app has a "Start on boot"
+# checkbox (it writes a .desktop autostart entry for the launcher itself),
+# which is the ONLY sanctioned auto-start path.  Enabling the individual
+# services directly would bypass the launcher and is not supported.
+# ONE EXCEPTION (round-5 review #6): the tahuti-readme-nudge TIMER — enabled
+# here on purpose (see section 10a) because it lives OUTSIDE the launcher: a
+# self-offering card ("Turn off") for voice-agent onboarding, quiet while you
+# are busy, and the launcher does not manage it.
+for svc in "${SERVICES[@]}"; do
+    systemctl --user disable "${svc}" 2>/dev/null || true
+done
+
+# ── 10a. README NUDGE TIMER (voice-agent onboarding reminder) ────────────────
+# The avatar card ("Want to learn more?") fires from a user timer, not from
+# the launcher-managed services: tahuti_nudge.py stays quiet while you are
+# busy, and the card itself offers "Turn off", so it is safe to enable at
+# install. Disable later with:
+#   systemctl --user disable --now tahuti-readme-nudge.timer
+if [[ -f "${INSTALL_DIR}/systemd/tahuti-readme-nudge.service" && \
+      -f "${INSTALL_DIR}/systemd/tahuti-readme-nudge.timer" ]]; then
+    cp "${INSTALL_DIR}/systemd/tahuti-readme-nudge.service" "${SERVICE_DIR}/"
+    cp "${INSTALL_DIR}/systemd/tahuti-readme-nudge.timer" "${SERVICE_DIR}/"
+    # round-4 review #4: under `set -euo pipefail` a headless run (ssh/sudo/CI,
+    # no user D-Bus) aborted the WHOLE install right here. Warn, don't stop.
+    systemctl --user daemon-reload 2>/dev/null || \
+        echo "WARNING: systemctl daemon-reload failed (no user D-Bus?) — the nudge timer may not activate until you re-run it as your desktop user" >&2
+    systemctl --user enable --now tahuti-readme-nudge.timer 2>/dev/null || \
+        echo "WARNING: could not enable tahuti-readme-nudge.timer — enable it manually: systemctl --user enable --now tahuti-readme-nudge.timer" >&2
+else
+    echo "WARNING: README nudge templates missing — reminder card not wired." >&2
+fi
 
 # ── 11. INSTALL DESKTOP LAUNCHER (launcher app controls services) ──
 echo "→ Installing desktop launcher..."
@@ -317,5 +431,24 @@ echo ""
 echo "Check status with:"
 echo "  systemctl --user status ${SERVICES[*]}"
 echo ""
-echo "The AI Controller launcher is in your applications menu. Click it to start/stop services."
-echo "Plug in your controller, put on headphones, and press Right Trigger to talk."
+
+echo "── NEXT STEPS ──"
+echo "1. Log out and back in (for input group membership to take effect)."
+echo "2. Plug in your wired Xbox Series X/S controller."
+echo "3. Put on headphones."
+echo "4. Open the AI Controller launcher from your applications menu,"
+echo "   or run: ${INSTALL_DIR}/scripts/ai-controller-launcher.sh"
+echo "5. Click **Fix Controller + Start Services** (recommended first run)."
+echo "6. Press **Right Trigger** and talk — text appears at your cursor."
+echo "7. Press **View** button (left of Guide) for the floating keyboard."
+echo "8. Press **Guide** button (center Xbox logo) for the controller legend HUD."
+echo ""
+echo "── VOICE & AVATAR SETUP ──"
+echo "If you skipped first-run setup, or want to change voices later:"
+echo "  ${INSTALL_DIR}/.venv/bin/python3 ${INSTALL_DIR}/scripts/controller_setup.py"
+echo "  Or click SETUP on the floating keyboard (View button)."
+echo ""
+echo "Avatar roster: Tahuti (default, Kokoro/am_onyx), Seba, Kunoichi, Ogun."
+echo "Each has its own portrait and voice profile (engine, voice ID, rate, pitch)."
+echo ""
+echo "Documentation: ${INSTALL_DIR}/README.md and ${INSTALL_DIR}/INSTALL.md"
