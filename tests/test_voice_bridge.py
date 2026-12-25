@@ -1,4 +1,5 @@
 """Tests for the voice bridge."""
+
 import json
 import os
 import sys
@@ -27,6 +28,7 @@ class _FakeResponse:
     def raise_for_status(self) -> None:
         if self.status_code >= 400:
             import httpx
+
             raise httpx.HTTPStatusError(
                 f"HTTP {self.status_code}",
                 request=None,
@@ -36,6 +38,7 @@ class _FakeResponse:
 
 def _set_mock_response(response: _FakeResponse) -> None:
     """Patch voice_bridge's httpx.AsyncClient so all posts return `response`."""
+
     class _FakeClient:
         def __init__(self, *args, **kwargs):
             pass
@@ -86,6 +89,93 @@ def test_stt_groq_error():
     )
     assert r.status_code == 502
     assert "Groq STT HTTP 500" in r.json()["error"]
+
+
+def _scripted_groq(monkeypatch, outcomes: dict) -> list:
+    """Fake Groq: answer each model with its scripted response; return the models asked."""
+    asked: list = []
+
+    class _Client:
+        def __init__(self, *args, **kwargs):
+            pass
+
+        async def __aenter__(self):
+            return self
+
+        async def __aexit__(self, *args):
+            return False
+
+        async def post(self, url, **kwargs):
+            model = kwargs["data"]["model"]
+            asked.append(model)
+            return outcomes[model]
+
+    monkeypatch.setattr(vb.httpx, "AsyncClient", _Client)
+    return asked
+
+
+_FAKE_AUDIO = b"RIFF" + b"\x00" * 3000
+
+
+def test_stt_uses_the_next_whisper_model_when_groq_rate_limits(monkeypatch):
+    """Groq counts requests per model per day (observed live 2026-12-15: turbo 429 while
+    whisper-large-v3 answered 200), so a 429 on turbo must not kill dictation."""
+    asked = _scripted_groq(
+        monkeypatch,
+        {
+            "whisper-large-v3-turbo": _FakeResponse(429, {}),
+            "whisper-large-v3": _FakeResponse(
+                200, {"text": " second model heard you "}
+            ),
+        },
+    )
+    r = client.post(
+        "/voice",
+        files={"audio": ("audio.wav", _FAKE_AUDIO, "audio/wav")},
+        data={"mode": "transcribe_only"},
+    )
+    assert r.status_code == 200
+    assert r.json()["text"] == "second model heard you"
+    assert asked == ["whisper-large-v3-turbo", "whisper-large-v3"]
+
+
+def test_stt_fails_cleanly_when_every_model_is_rate_limited(monkeypatch):
+    asked = _scripted_groq(
+        monkeypatch,
+        {
+            "whisper-large-v3-turbo": _FakeResponse(429, {}),
+            "whisper-large-v3": _FakeResponse(429, {}),
+        },
+    )
+    r = client.post(
+        "/voice",
+        files={"audio": ("audio.wav", _FAKE_AUDIO, "audio/wav")},
+        data={"mode": "transcribe_only"},
+    )
+    assert r.status_code == 502
+    assert "Groq STT HTTP 429" in r.json()["error"]
+    assert asked == [
+        "whisper-large-v3-turbo",
+        "whisper-large-v3",
+    ]  # no loop, no third try
+
+
+def test_stt_does_not_fall_back_on_errors_other_than_rate_limits(monkeypatch):
+    asked = _scripted_groq(
+        monkeypatch,
+        {
+            "whisper-large-v3-turbo": _FakeResponse(500, {}),
+            "whisper-large-v3": _FakeResponse(200, {"text": "must not be used"}),
+        },
+    )
+    r = client.post(
+        "/voice",
+        files={"audio": ("audio.wav", _FAKE_AUDIO, "audio/wav")},
+        data={"mode": "transcribe_only"},
+    )
+    assert r.status_code == 502
+    assert "Groq STT HTTP 500" in r.json()["error"]
+    assert asked == ["whisper-large-v3-turbo"]
 
 
 def test_empty_transcript_returns_400():

@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "ai-controller"
-version = "1.0.0"
+version = "1.0.1"
 description = "Xbox controller to keyboard/mouse/voice mapping for desktop accessibility"
 readme = "README.md"
 requires-python = ">=3.9"
@@ -43,3 +43,7 @@ omit = ["tests/*", "__pycache__/*"]
 [tool.coverage.report]
 show_missing = true
 skip_covered = false
+
+[tool.isort]
+profile = "black"
+line_length = 88

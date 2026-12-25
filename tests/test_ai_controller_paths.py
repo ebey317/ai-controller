@@ -31,4 +31,12 @@ def test_ai_controller_dir_falls_back_to_parent():
     """Without env var, ai_controller_dir() resolves to the repo root."""
     path = ai_controller_dir()
     assert os.path.isdir(path)
-    assert Path(path).resolve().name == "ai-controller"
+    # In a normal clone the directory is ai-controller; in a worktree it may be
+    # named differently (e.g. consumer-safety). Accept either as long as it is
+    # a git worktree/checkout.
+    resolved = Path(path).resolve()
+    assert (
+        resolved.name == "ai-controller"
+        or (resolved / ".git").exists()
+        or (resolved / "scripts" / "tahuti_goal_runner.py").exists()
+    ), f"unexpected repo root: {resolved}"
