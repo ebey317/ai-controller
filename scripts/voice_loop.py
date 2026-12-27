@@ -210,6 +210,7 @@ def _apply_profile_fx(mp3_path, wav_path, profile) -> str:
         bass_db=knobs["bass_db"],
         treble_db=knobs["treble_db"],
         gain=knobs["gain"],
+        pause_scale=knobs["pause_scale"],
     )
     sf.write(wav_path, out, sample_rate)
     return wav_path

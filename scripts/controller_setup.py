@@ -938,6 +938,7 @@ def _apply_fx(raw, out, profile):
         and not knobs["bass_db"]
         and not knobs["treble_db"]
         and knobs["gain"] == 1.0
+        and knobs["pause_scale"] == 1.0
     ):
         if os.path.abspath(raw) != os.path.abspath(out):
             shutil.copyfile(raw, out)
@@ -957,6 +958,8 @@ def _apply_fx(raw, out, profile):
             f"{knobs['treble_db']}",
             "--gain",
             f"{knobs['gain']}",
+            "--pause",
+            f"{knobs['pause_scale']}",
         ],
         capture_output=True,
         text=True,

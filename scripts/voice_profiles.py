@@ -68,6 +68,11 @@ section (keyboard + each avatar) may also carry:
   wrapper exposes no equivalent, so it is stored but inert there.
 - noise_w: Piper phoneme-width noise 0.0..1.0 (engine default 0.8)
   -- passed as --noise-w-scale; same Kokoro note.
+- pause_scale: breathing-room multiplier 0.3..3.0 (1.0 = natural),
+  applied in the voice_fx render chain by finding the quiet gaps
+  already in the render and lengthening or shortening them -- never
+  the words themselves. Works the same on every engine, so it is the
+  one engine-agnostic knob in this list.
 Missing knob keys are neutral (KNOB_DEFAULTS below): older files
 without them load and render exactly as before.
 
@@ -114,14 +119,21 @@ NOISE_SCALE_MIN, NOISE_SCALE_MAX = 0.0, 1.0
 NOISE_SCALE_DEFAULT = 0.667  # the piper binary's own default
 NOISE_W_MIN, NOISE_W_MAX = 0.0, 1.0
 NOISE_W_DEFAULT = 0.8  # the piper binary's own default
+PAUSE_MIN, PAUSE_MAX, PAUSE_DEFAULT = 0.3, 3.0, 1.0
+# pause_scale: multiplier on the quiet gaps between words/sentences --
+# 1.0 natural, <1 tighter/less breath, >1 more breathing room. Applied
+# in voice_fx.stretch_pauses the same way on every engine (Kokoro,
+# Piper, Edge), so "breath" feels the same no matter which voice is
+# talking, rather than depending on an engine-specific silence flag.
 
-KNOB_FIELDS = ("gain", "bass_db", "treble_db", "noise_scale", "noise_w")
+KNOB_FIELDS = ("gain", "bass_db", "treble_db", "noise_scale", "noise_w", "pause_scale")
 KNOB_DEFAULTS = {
     "gain": GAIN_DEFAULT,
     "bass_db": BASS_DEFAULT,
     "treble_db": TREBLE_DEFAULT,
     "noise_scale": NOISE_SCALE_DEFAULT,
     "noise_w": NOISE_W_DEFAULT,
+    "pause_scale": PAUSE_DEFAULT,
 }
 KNOB_BOUNDS = {
     "gain": (GAIN_MIN, GAIN_MAX),
@@ -129,6 +141,7 @@ KNOB_BOUNDS = {
     "treble_db": (TREBLE_MIN, TREBLE_MAX),
     "noise_scale": (NOISE_SCALE_MIN, NOISE_SCALE_MAX),
     "noise_w": (NOISE_W_MIN, NOISE_W_MAX),
+    "pause_scale": (PAUSE_MIN, PAUSE_MAX),
 }
 
 # ── avatar overlay (the "avatar" section) ────────────────────────────

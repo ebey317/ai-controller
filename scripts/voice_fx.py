@@ -76,6 +76,57 @@ def _lowpass(samples, sr, cutoff_hz):
     return out
 
 
+def stretch_pauses(samples, sr, pause_scale=1.0, min_gap_s=0.08, quiet_rms=0.02):
+    """Lengthen or shorten the quiet gaps between words/sentences.
+
+    Finds runs of near-silence at least min_gap_s long (a 20ms RMS
+    envelope below quiet_rms) and resizes each one by pause_scale --
+    by repeating or truncating the actual quiet samples found there,
+    never by generating synthetic silence or touching the speech
+    itself. 1.0 is a no-op so a profile that never opens this knob
+    renders exactly as before.
+    """
+    if pause_scale == 1.0:
+        return samples
+    mono = samples if samples.ndim == 1 else samples.mean(axis=1)
+    n = len(mono)
+    win = max(1, int(sr * 0.02))
+    is_quiet = np.zeros(n, dtype=bool)
+    for start in range(0, n, win):
+        chunk = mono[start:start + win]
+        if len(chunk) and np.sqrt(np.mean(chunk.astype(np.float64) ** 2)) < quiet_rms:
+            is_quiet[start:start + win] = True
+    min_gap = max(1, int(sr * min_gap_s))
+    runs = []
+    i = 0
+    while i < n:
+        if is_quiet[i]:
+            j = i
+            while j < n and is_quiet[j]:
+                j += 1
+            if j - i >= min_gap:
+                runs.append((i, j))
+            i = j
+        else:
+            i += 1
+    if not runs:
+        return samples
+    parts = []
+    cursor = 0
+    for start, end in runs:
+        parts.append(samples[cursor:start])
+        gap = samples[start:end]
+        new_len = max(1, int(round((end - start) * pause_scale)))
+        if new_len <= len(gap):
+            parts.append(gap[:new_len])
+        else:
+            reps = int(np.ceil(new_len / len(gap)))
+            parts.append(np.concatenate([gap] * reps, axis=0)[:new_len])
+        cursor = end
+    parts.append(samples[cursor:])
+    return np.concatenate(parts, axis=0)
+
+
 def apply_tone(samples, sr, bass_db=0.0, treble_db=0.0):
     """Two-band EQ: bass shelf band ~200 Hz, treble band ~4 kHz."""
     if not bass_db and not treble_db:
@@ -91,9 +142,11 @@ def apply_tone(samples, sr, bass_db=0.0, treble_db=0.0):
     return out.astype(np.float32)
 
 
-def apply_fx(samples, sr, pitch_semitones=0.0, bass_db=0.0, treble_db=0.0, gain=1.0):
+def apply_fx(samples, sr, pitch_semitones=0.0, bass_db=0.0, treble_db=0.0, gain=1.0,
+             pause_scale=1.0):
     """The full chain, in render order. Returns float32 samples."""
     out = np.asarray(samples, dtype=np.float32)
+    out = stretch_pauses(out, sr, pause_scale)
     out = pitch_shift(out, pitch_semitones)
     out = apply_tone(out, sr, bass_db, treble_db)
     if gain != 1.0:
@@ -101,8 +154,9 @@ def apply_fx(samples, sr, pitch_semitones=0.0, bass_db=0.0, treble_db=0.0, gain=
     return np.clip(out, -1.0, 1.0).astype(np.float32)
 
 
-def is_neutral(pitch_semitones=0.0, bass_db=0.0, treble_db=0.0, gain=1.0):
-    return not pitch_semitones and not bass_db and not treble_db and gain == 1.0
+def is_neutral(pitch_semitones=0.0, bass_db=0.0, treble_db=0.0, gain=1.0, pause_scale=1.0):
+    return (not pitch_semitones and not bass_db and not treble_db and gain == 1.0
+            and pause_scale == 1.0)
 
 
 def main(argv=None):
@@ -113,6 +167,8 @@ def main(argv=None):
     ap.add_argument("--bass", type=float, default=0.0, help="bass gain in dB")
     ap.add_argument("--treble", type=float, default=0.0, help="treble gain in dB")
     ap.add_argument("--gain", type=float, default=1.0, help="volume multiplier")
+    ap.add_argument("--pause", type=float, default=1.0,
+                     help="breathing-room multiplier on the quiet gaps")
     args = ap.parse_args(argv)
     import soundfile as sf
 
@@ -124,6 +180,7 @@ def main(argv=None):
         bass_db=args.bass,
         treble_db=args.treble,
         gain=args.gain,
+        pause_scale=args.pause,
     )
     sf.write(args.out_wav, out, sr)
     return 0
