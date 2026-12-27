@@ -374,5 +374,11 @@ while true; do
             echo "$(date '+%H:%M:%S') → controller unplugged, stopped"
         fi
     fi
-    sleep 1
+    # Was `sleep 1`: up to a full second of pure waiting before this loop
+    # even notices the slide keyboard's pad-mode mark changed, on top of
+    # the antimicrox kill+relaunch itself (load()'s own ~1.5-2s, which
+    # stays as-is -- it's there on purpose, see kill_antimicrox/load()
+    # comments on stuck keys and duplicate instances). This just shortens
+    # the "waiting to notice" part so a keyboard toggle registers sooner.
+    sleep 0.2
 done
