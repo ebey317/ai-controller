@@ -5,12 +5,24 @@
 #   Media player     → dont delete .gamecontroller.amgp  (TV remote)
 #   YouTube TV       → dont delete .gamecontroller.amgp  (media controls)
 #   Anything else    → dont delete .gamecontroller.amgp  (dictation + mouse/keyboard)
+#   Slide keyboard   → keyboard-mode.gamecontroller.amgp (D-pad/A disabled, keyboard reads them)
 #
 # Run via: nohup DISPLAY=:0 bash ~/scripts/controller-profile-switcher.sh &
 # Or as the systemd user service antimicrox-autoload (swap ExecStart to this).
 #
 # ACTIVE PROFILE: <PROFILE_DIR>/dont delete .gamecontroller.amgp
-# This is the ONLY profile in use - all modes use the same general-purpose layout.
+#
+# REVERTED 2026-12-26: this briefly merged into one file with the keyboard
+# layout as AntiMicroX Set 2 (--startSet), switched via the same kill +
+# relaunch this file already used for every other mode. Logs proved the
+# relaunch itself was fast and already on Set 2 well before any keypress,
+# yet the D-pad's Left/Right still leaked into the chat box — i.e. an empty
+# <slots></slots> block in a non-default Set may not behave like an empty
+# block in a standalone single-set file. Reverted to two separate files
+# (the pre-merge, previously-used configuration) rather than keep
+# experimenting on the only input device. See
+# controller-profile-switcher.sh.bak.pre-revert-* for the merged version if
+# this needs revisiting once Set-vs-file behavior is actually confirmed.
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 INSTALL_DIR="$(dirname "$SCRIPT_DIR")"
